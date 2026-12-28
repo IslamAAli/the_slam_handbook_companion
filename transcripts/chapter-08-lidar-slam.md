@@ -1,6 +1,6 @@
 # Chapter 8 — LiDAR SLAM: Precise Range, Sparse World
 
-*SLAM Handbook Companion · 10 min 33 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 10 min 46 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch8) · [All transcripts](README.md)*
 
 ---
@@ -45,7 +45,7 @@
 
 **Alex:** And the environment fights back in other ways. Rain, fog, snow, dust.
 
-**Za3bola:** Each return that bounces off a raindrop or a dust cloud is a point floating where no surface is. Exhaust plumes, spray from tyres, and vegetation all produce soft, unstable geometry. Glass is worse in the opposite way. It can reflect the beam away or let it through, so a glass facade may be invisible or may show the room behind it. Calibration underlies everything. If the extrinsic transform between the LiDAR and the vehicle, or between multiple LiDARs, is off by a degree, the map doubles walls and registration residuals grow in ways that look like sensor noise. Time synchronization errors do the same damage through the deskewing step.
+**Za3bola:** Each return that bounces off a raindrop or a dust cloud is a point floating where no surface is. Exhaust plumes, spray from tyres, and vegetation all produce soft, unstable geometry. One more failure mode from practice, beyond what the chapter itself covers, is glass. It is worse in the opposite way. It can reflect the beam away or let it through, so a glass facade may be invisible or may show the room behind it. Calibration underlies everything. If the extrinsic transform between the LiDAR and the vehicle, or between multiple LiDARs, is off by a degree, the map ghosts and bends, walls smear, and registration residuals grow in ways that look like sensor noise. Time synchronization errors do the same damage through the deskewing step.
 
 **Alex:** So why does LiDAR still dominate where accuracy matters most?
 

@@ -1,6 +1,6 @@
 # Chapter 18 — The Computational Structure of Spatial AI: The Answer Must Arrive on Time
 
-*SLAM Handbook Companion · 10 min 15 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 10 min 13 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch18) · [All transcripts](README.md)*
 
 ---

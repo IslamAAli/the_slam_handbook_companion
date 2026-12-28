@@ -339,7 +339,7 @@
         <ul>
           <li><strong>MAP estimation becomes least squares.</strong> Each measurement contributes a residual; the estimate is the state that makes the total weighted residual smallest.</li>
           <li><strong>Sparsity is the superpower.</strong> Every factor touches only a few variables, so the normal equations stay sparse and large problems stay solvable.</li>
-          <li><strong>Residuals are diagnostics, not leftovers.</strong> After optimizing, the per-factor chi-square tells you exactly which piece of evidence the estimator is struggling to believe.</li>
+          <li><strong>Residuals are diagnostics, not leftovers.</strong> In general practice (beyond the chapter), after optimizing, the per-factor chi-square tells you which piece of evidence the estimator is struggling to believe.</li>
         </ul>
       </div>
 
@@ -397,7 +397,7 @@
 
       <div class="demo">
         <h3>Play: why Euler angles break at pitch = 90°</h3>
-        <p class="how">With yaw–pitch–roll angles, pitching toward vertical swings the yaw and roll axes into alignment — two knobs start doing the same job, and the angle rates needed to represent a motion blow up like 1/cos(pitch). Drag the pitch.</p>
+        <p class="how"><strong>Supplemental demo — beyond the chapter:</strong> Euler angles are a concrete illustration of why the chapter prefers manifold coordinates. With yaw–pitch–roll angles, pitching toward vertical swings the yaw and roll axes into alignment — two knobs start doing the same job, and the angle rates needed to represent a motion blow up like 1/cos(pitch). Drag the pitch.</p>
         <canvas id="ch2cv" width="720" height="400" role="img" aria-label="Diagram of yaw and roll axes converging as pitch approaches 90 degrees"></canvas>
         <label class="slider-label" for="ch2p">Pitch θ</label>
         <input id="ch2p" type="range" min="0" max="89.9" step="0.1" value="30" />
@@ -425,8 +425,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 3 — Robust SLAM: What Breaks and How to Survive It</div>
-        <div class="d">8 min 37 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e32c1546-4088-42c4-b209-2224153004df.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-03-robust-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep3.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e32c1546-4088-42c4-b209-2224153004df.mp3"></audio>
+        <div class="d">9 min 04 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-504c0421-068c-4e81-854d-2a68b50b7611.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-03-robust-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep3.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-504c0421-068c-4e81-854d-2a68b50b7611.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -434,15 +434,15 @@
         <h3>The idea</h3>
         <p>Gaussian noise is the easy enemy. The dangerous failures are <strong>wrong associations</strong>: a loop closure matched to the wrong place, a feature tracked onto a different object. Those residuals aren’t large samples from the tail — they’re lies, and least squares believes lies quadratically.</p>
         <ul>
-          <li><strong>Robust kernels reprice evidence.</strong> Swap the quadratic cost for one that grows slowly — or saturates — and a single bad factor can no longer outvote everything else.</li>
-          <li><strong>Redescending kernels can fully reject.</strong> Cauchy and Geman–McClure costs flatten out, so beyond a point a worse residual costs no more: the factor is effectively ignored. The price is non-convexity — initialization starts to matter.</li>
+          <li><strong>Robust kernels reprice evidence.</strong> Swap the quadratic cost for one that grows more slowly, and a single bad factor can no longer outvote everything else.</li>
+          <li><strong>Redescending kernels can fully reject.</strong> For Cauchy, the cost keeps growing, but only logarithmically, while its influence (the derivative) redescends toward zero — the factor is effectively ignored. Only Geman–McClure saturates: beyond a point a worse residual costs no more. The price is non-convexity — initialization starts to matter.</li>
           <li><strong>Graduated strategies tame the non-convexity.</strong> Start with a convex-ish surrogate and tighten it gradually, so the optimizer settles into the right basin before outliers are fully rejected.</li>
         </ul>
       </div>
 
       <div class="demo">
         <h3>Play: what a residual costs under four kernels</h3>
-        <p class="how">Same residual, four price tags. Drag r and watch the quadratic cost run away while the redescending kernels cap the damage.</p>
+        <p class="how">Same residual, four price tags. Drag r and watch the quadratic cost run away while Cauchy grows only logarithmically and Geman–McClure saturates.</p>
         <canvas id="ch3cv" width="720" height="400" role="img" aria-label="Plot of cost versus residual for quadratic, Huber, Cauchy, and Geman-McClure kernels"></canvas>
         <label class="slider-label" for="ch3r">Residual r (in units of σ)</label>
         <input id="ch3r" type="range" min="0" max="8" step="0.05" value="4" />
@@ -478,8 +478,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 4 — Differentiable Optimization: When the Solver Becomes the Teacher</div>
-        <div class="d">8 min 02 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-9f132c8b-6fa9-4ac3-bf0c-579141cb771c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-04-differentiable-optimization.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep4.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-9f132c8b-6fa9-4ac3-bf0c-579141cb771c.mp3"></audio>
+        <div class="d">8 min 00 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4cb43c6d-eea1-4e30-bf0f-9e807a2bb132.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-04-differentiable-optimization.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep4.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4cb43c6d-eea1-4e30-bf0f-9e807a2bb132.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -506,7 +506,7 @@
           <span>dx*/da = <b id="ch4dx">0.363</b></span>
           <span>warm start = <b id="ch4w">0.791</b></span>
         </div>
-        <p class="note" id="ch4note">At a = 0.2 the verified values are x* = 0.7914254764 and dx*/da = 0.3625650553. The fold sits at |a| = 0.2721655270.</p>
+        <p class="note" id="ch4note">At the current a = 0.200, the global optimum is x* = 0.791425 and dx*/da = 0.362565. The fold sits at |a| = 0.2721655270.</p>
         <div class="demo-actions">
           <button class="small-btn" type="button" id="ch4reset">Reset warm start to global optimum</button>
         </div>
@@ -528,8 +528,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 5 — Dense Maps: Every Voxel Earns Its Place</div>
-        <div class="d">7 min 27 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-1f7c6ef5-d343-4d58-8bb9-61e145f2c8cc.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-05-dense-maps.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep5.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-1f7c6ef5-d343-4d58-8bb9-61e145f2c8cc.mp3"></audio>
+        <div class="d">7 min 47 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ffb38831-5ba9-4328-870b-41e3274f3e64.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-05-dense-maps.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep5.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ffb38831-5ba9-4328-870b-41e3274f3e64.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -573,8 +573,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 6 — What SLAM Can and Cannot Know</div>
-        <div class="d">9 min 12 s · Published Dec 18, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a7d62c0d-8b81-483d-81a2-7a74f617286a.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-06-what-slam-can-and-cannot-know.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep6.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a7d62c0d-8b81-483d-81a2-7a74f617286a.mp3"></audio>
+        <div class="d">9 min 13 s · Published Dec 18, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2381494f-b23b-44b2-9e37-e0cba162ec19.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-06-what-slam-can-and-cannot-know.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep6.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2381494f-b23b-44b2-9e37-e0cba162ec19.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -583,9 +583,9 @@
         <p>Relative measurements — odometry, loop closures, bearing observations — constrain how states relate to each other, but say nothing about where the whole map sits in the world. That unconstrained direction is the <strong>gauge freedom</strong>, and it shapes everything from covariance to consistency.</p>
         <ul>
           <li><strong>Gauge freedom is a convention, not information.</strong> Metric 3D SLAM has six unobservable degrees — where the map sits and how it is oriented; monocular SLAM adds a seventh, scale. Anchoring a pose or frame fixes the gauge by choice, not by measurement.</li>
-          <li><strong>Observability can be weak, not just absent.</strong> Small eigenvalues of the information matrix amplify noise along barely-constrained directions, so the trajectory you drive is part of the measurement design.</li>
+          <li><strong>Observability can be weak, not just absent</strong> <em>(beyond the chapter — companion extension).</em> Small eigenvalues of the information matrix amplify noise along barely-constrained directions, so the trajectory you drive is part of the measurement design.</li>
           <li><strong>The Cramér–Rao bound is the floor.</strong> No unbiased estimator beats the inverse Fisher information; if your covariance claims less, the estimator — not the bound — is wrong.</li>
-          <li><strong>Consistency is earned in the linearization.</strong> EKF-SLAM grows overconfident when Jacobians are evaluated at inconsistent points, gaining phantom information along unobservable directions. First-estimates Jacobian discipline and NEES-style checks keep reported uncertainty honest.</li>
+          <li><strong>Consistency is earned in the linearization</strong> <em>(beyond the chapter — companion extension).</em> EKF-SLAM grows overconfident when Jacobians are evaluated at inconsistent points, gaining phantom information along unobservable directions. First-estimates Jacobian discipline and NEES-style checks keep reported uncertainty honest.</li>
           <li><strong>Convergence has a basin.</strong> Nonlinear least squares only finds the right optimum from a good enough start; outside the basin of attraction, more iterations just polish the wrong answer.</li>
           <li><strong>Sparse information, dense covariance.</strong> The information matrix inherits the factor graph’s sparsity, while its inverse — the covariance — is generally dense. That asymmetry is why SLAM solvers work in information form.</li>
         </ul>
@@ -621,8 +621,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 7 — Visual SLAM: Geometry from Bearings Alone</div>
-        <div class="d">10 min 37 s · Published Dec 19, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-60ee574a-329a-476b-bc44-b381dd3a8e68.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-07-visual-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep7.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-60ee574a-329a-476b-bc44-b381dd3a8e68.mp3"></audio>
+        <div class="d">10 min 37 s · Published Dec 19, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-f5515527-66e4-4913-925d-f9748155178f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-07-visual-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep7.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-f5515527-66e4-4913-925d-f9748155178f.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -675,8 +675,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 8 — LiDAR SLAM: Precise Range, Sparse World</div>
-        <div class="d">10 min 32 s · Published Dec 20, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ddcd7fd6-5673-4a1e-b493-683d41f4d87d.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-08-lidar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep8.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ddcd7fd6-5673-4a1e-b493-683d41f4d87d.mp3"></audio>
+        <div class="d">10 min 46 s · Published Dec 20, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-eea9bf63-95bc-4cb0-b806-b3c6597fbcdb.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-08-lidar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep8.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-eea9bf63-95bc-4cb0-b806-b3c6597fbcdb.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -697,7 +697,7 @@
 
       <div class="demo">
         <h3>Play: precise range, spreading points</h3>
-        <p class="how">Definition: neighbouring beams are separated by a fixed azimuth step θ = 0.2°. On a wall at distance Z, adjacent points sit s = 2Z·sin(θ/2) apart. Drag Z and watch the sampling spread — range stays precise, spatial resolution does not.</p>
+        <p class="how">Definition: neighbouring beams are separated by a fixed azimuth step θ = 0.2°. On a wall at distance Z, adjacent points sit s = 2Z·sin(θ/2) apart. Drag Z (the slider runs 5–100 m) and watch the sampling spread — range stays precise, spatial resolution does not.</p>
         <canvas id="ch8cv" width="720" height="380" role="img" aria-label="LiDAR beams striking a wall, with point spacing growing as the wall moves farther away"></canvas>
         <label class="slider-label" for="ch8s">Wall distance Z</label>
         <input id="ch8s" type="range" min="5" max="100" step="1" value="10" />
@@ -727,8 +727,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 9 — Radar SLAM: Sharp in Range, Blurry in Angle</div>
-        <div class="d">8 min 16 s · Published Dec 21, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-49636863-87b1-4bd7-bc10-ecc857469d71.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-09-radar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep9.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-49636863-87b1-4bd7-bc10-ecc857469d71.mp3"></audio>
+        <div class="d">8 min 16 s · Published Dec 21, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2a04fcf8-e931-4767-8d14-c93ad777f759.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-09-radar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep9.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2a04fcf8-e931-4767-8d14-c93ad777f759.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -740,6 +740,7 @@
           <li><strong>Bandwidth sets range resolution.</strong> At 1 GHz of chirp bandwidth, two reflectors about 15 cm apart in range separate cleanly — at every distance, near or far.</li>
           <li><strong>Beamwidth sets cross-range footprint, and it grows.</strong> With a 2° azimuth beam, the footprint is 2R·tan(1°): about 0.35 m at 10 m, 1.75 m at 50 m, 3.49 m at 100 m. Sharp in range, blurry in angle — estimators should carry that wedge-shaped covariance, not a circular one.</li>
           <li><strong>Doppler gives radial velocity for free.</strong> Each detection carries its closing speed, so a single scan can yield ego-velocity — once aliasing is handled and genuinely moving objects are rejected from the fit.</li>
+          <li><strong>Direct vs feature-based matching.</strong> Aligning whole scans or submaps can outperform point-feature methods, especially where stable reflectors are scarce — but that is not a universal ranking. Direct methods lean on assumptions such as stationary returns, which dynamic objects and radar noise artifacts can violate.</li>
           <li><strong>The failure modes are structured.</strong> Multipath bounces create ghost objects in plausible-looking places, and speckle makes weak detections flicker in and out between scans.</li>
           <li><strong>Radar’s value is robustness plus velocity.</strong> It keeps working in rain, fog, and darkness that defeat cameras and degrade LiDAR — which is why it earns its place fused with IMU, camera, and LiDAR geometry rather than replacing them.</li>
         </ul>
@@ -784,8 +785,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 10 — Event-based SLAM: The Camera That Reports Change</div>
-        <div class="d">9 min 40 s · Published Dec 22, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0cee7218-6450-4d60-959c-bf83161bc994.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-10-event-based-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep10.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0cee7218-6450-4d60-959c-bf83161bc994.mp3"></audio>
+        <div class="d">9 min 40 s · Published Dec 22, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0c6c619c-db68-4c40-8dbc-3ca56ffa7397.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-10-event-based-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep10.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0c6c619c-db68-4c40-8dbc-3ca56ffa7397.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -840,8 +841,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 11 — Inertial Odometry: The Fast Witness with a Wandering Memory</div>
-        <div class="d">9 min 26 s · Published Dec 23, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-719774d3-9770-4b00-b072-362f48bf1975.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-11-inertial-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep11.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-719774d3-9770-4b00-b072-362f48bf1975.mp3"></audio>
+        <div class="d">9 min 27 s · Published Dec 23, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-bc3eb8d6-c41e-4a17-b63c-e1eb6e9ceb42.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-11-inertial-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep11.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-bc3eb8d6-c41e-4a17-b63c-e1eb6e9ceb42.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -853,18 +854,19 @@
           <li><strong>Double integration punishes small lies.</strong> Integrate acceleration twice and a constant bias b becomes position error ½·b·t². Worse, a gyro bias tilts the estimated gravity direction, leaking a fraction of g into horizontal acceleration — that error grows roughly as <strong>t³</strong>.</li>
           <li><strong>Biases are states, not constants.</strong> Accelerometer and gyro biases wander with temperature and time, so estimators carry them as online-estimated <strong>random-walk states</strong>, corrected whenever another sensor disagrees.</li>
           <li><strong>Preintegration tames the rate.</strong> Hundreds of IMU samples between two keyframes are compressed into one relative-motion factor (with its covariance and bias Jacobians), so the optimizer sees a sparse graph instead of a sample per node.</li>
-          <li><strong>Filtering vs optimization.</strong> MSCKF-style filters keep a sliding window of past camera poses and marginalize features out; optimization-based visual-inertial systems keep keyframes and relinearize. Same physics, different bookkeeping.</li>
+          <li><strong>Filtering vs optimization</strong> <em>(beyond the chapter).</em> MSCKF-style filters keep a sliding window of past camera poses and marginalize features out; optimization-based visual-inertial systems keep keyframes and relinearize. Same physics, different bookkeeping.</li>
           <li><strong>Loosely vs tightly coupled.</strong> Loose coupling fuses finished pose estimates; tight coupling puts raw visual residuals and IMU factors in one estimator, so each measurement constrains the state directly.</li>
           <li><strong>What vision + IMU can know.</strong> The accelerometer’s sense of gravity fixes roll, pitch, and metric scale — monocular scale ambiguity dies. Yaw about gravity and global position remain <strong>gauge freedom</strong>: unobservable, fixed by convention.</li>
           <li><strong>Initialization and calibration decide the start.</strong> Visual-inertial initialization must recover velocity, gravity direction, scale, and biases before the estimator can run; camera–IMU extrinsics and time offset, if wrong, masquerade as motion.</li>
-          <li><strong>Know your noise: Allan variance.</strong> A long static log, plotted as deviation vs averaging time, separates white noise, bias instability, and random walk — the numbers that set the estimator’s process noise.</li>
+          <li><strong>Know your noise: Allan variance</strong> <em>(beyond the chapter).</em> A long static log, plotted as deviation vs averaging time, separates white noise, bias instability, and random walk — the numbers that set the estimator’s process noise.</li>
+          <li><strong>De-skewing</strong> <em>(beyond the chapter).</em> In LiDAR-inertial systems the IMU also helps undo motion during a scan sweep, referring each point to a common instant.</li>
           <li><strong>Failure modes are physical.</strong> Vibration rectifies into false acceleration, shocks saturate the sensors’ range, and temperature swings drag the biases — the fast witness testifies confidently about all of it.</li>
         </ul>
       </div>
 
       <div class="demo">
         <h3>Play: double integration — tiny bias, runaway position</h3>
-        <p class="how">Definition: an accelerometer with a constant bias b (in milli-g; 1 mg = 0.00981 m/s²), integrated with no corrections from any other sensor. Velocity error grows as b·t and position error as ½·b·t². This isolates the bias term only; gyro bias and gravity leakage make real drift grow even faster (~t³). Drag both sliders.</p>
+        <p class="how">Definition: an accelerometer with a constant bias b (in milli-g; 1 mg = 0.00980665 m/s²), integrated with no corrections from any other sensor. Velocity error grows as b·t and position error as ½·b·t². This isolates the bias term only; gyro bias and gravity leakage make real drift grow even faster (~t³). Drag both sliders.</p>
         <svg id="ch11svg" viewBox="0 0 720 230" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Position error curve ½·b·t² over 60 seconds, auto-scaled, with the current integration time marked">
           <text x="24" y="36" font-size="21" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">position error ½·b·t² over 60 s (auto-scaled)</text>
           <polyline id="ch11curve" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linejoin="round" points="" />
@@ -899,21 +901,21 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 12 — Leg Odometry: Trusting the Foot That Stands Still</div>
-        <div class="d">10 min 25 s · Published Dec 24, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0d526809-2fee-4fab-a7cb-621c7a99451c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-12-leg-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep12.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0d526809-2fee-4fab-a7cb-621c7a99451c.mp3"></audio>
+        <div class="d">10 min 24 s · Published Dec 24, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c213c58a-fcb5-4b4f-9bc4-2214318baeb5.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-12-leg-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep12.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c213c58a-fcb5-4b4f-9bc4-2214318baeb5.mp3"></audio>
     </div>
 
     <div class="cols">
       <div class="keyideas">
         <h3>The idea</h3>
         <p>A legged robot carries its own ruler. If the foot planted on the ground truly <strong>stands still in the world</strong>, then however fast that foot moves relative to the body, the body must be moving the opposite way — body velocity falls out of joint angles alone.</p>
-        <div class="formula">v<sub>body</sub> = − J(q) · q̇ &nbsp;(stance foot assumed fixed)</div>
+        <div class="formula">v<sub>body</sub> = − ω × f<sub>p</sub>(q) − J<sub>v</sub>(q) · q̇ &nbsp;(stance foot assumed fixed)</div>
         <ul>
-          <li><strong>Kinematics is the sensor.</strong> Forward kinematics gives the stance foot’s position relative to the body; the Jacobian J(q) turns joint rates q̇ into foot velocity, and negating it gives body velocity. Integrate, and you have odometry.</li>
+          <li><strong>Kinematics is the sensor.</strong> Forward kinematics gives the stance foot’s position f<sub>p</sub>(q) relative to the body; the Jacobian J<sub>v</sub>(q) turns joint rates q̇ into foot velocity relative to the body. With the foot fixed in the world, body velocity is −ω × f<sub>p</sub>(q) − J<sub>v</sub>(q)·q̇, where ω is body angular velocity — the first term is the lever-arm effect of body rotation. Integrate, and you have odometry.</li>
           <li><strong>Proprioception sees in the dark.</strong> Joint encoders, torque/force/contact sensing, and the IMU need no light, texture, or features — leg odometry keeps working in darkness, dust, and featureless places where cameras and LiDAR struggle.</li>
           <li><strong>The errors are systematic, not random.</strong> Contact-detection mistakes, foot slip, deformable terrain, and calibration errors all bias the same way step after step, so drift grows with distance travelled rather than averaging out.</li>
           <li><strong>Feet as temporary landmarks.</strong> A contact foot can enter the estimator as a landmark state for the duration of stance, and invariant filtering (on the symmetry group of the dynamics) keeps the estimator consistent where naive linearization invents information.</li>
-          <li><strong>Gravity anchors tilt, nothing anchors yaw.</strong> Roll and pitch are observable from the gravity direction; absolute position and yaw are not — they remain gauge freedom, fixed only by convention or another sensor.</li>
+          <li><strong>Gravity anchors tilt, nothing anchors yaw</strong> <em>(general context beyond the chapter).</em> Roll and pitch are observable from the gravity direction; absolute position and yaw are not — they remain gauge freedom, fixed only by convention or another sensor.</li>
           <li><strong>Backbone, not the whole skeleton.</strong> Leg odometry is the high-rate backbone that carries the estimate between corrections; LiDAR or visual SLAM supplies the absolute fixes that arrest its drift.</li>
         </ul>
       </div>
@@ -956,8 +958,8 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 13 — Boosting SLAM with Deep Learning: Priors That Learned to See</div>
-        <div class="d">8 min 13 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c0db8112-839d-4c9c-bf64-a36fcb540088.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-13-boosting-slam-with-deep-learning.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
-      <audio controls preload="none" src="assets/ep13.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c0db8112-839d-4c9c-bf64-a36fcb540088.mp3"></audio>
+        <div class="d">8 min 20 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-17e04253-7e78-4486-878a-1364dafdce16.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-13-boosting-slam-with-deep-learning.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+      <audio controls preload="none" src="assets/ep13.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-17e04253-7e78-4486-878a-1364dafdce16.mp3"></audio>
     </div>
 
     <div class="cols">
@@ -967,8 +969,8 @@
         <div class="formula">fused = w · prior + (1 − w) · geometry</div>
         <ul>
           <li><strong>Learned features see where hand-crafted ones starve.</strong> Learned detectors/descriptors and attention-based matching hold up in low texture, motion blur, and wide viewpoint change — exactly where classical matching gives up.</li>
-          <li><strong>Monocular depth is a prior, not a measurement.</strong> Learned depth and depth completion fill in what geometry cannot see, but under domain shift they can be <strong>systematically biased</strong> — wrong the same way, every frame, so the error doesn’t average out.</li>
-          <li><strong>Place recognition proposes, geometry disposes.</strong> Learned global descriptors nominate loop-closure candidates; geometric verification still decides whether the closure factor enters the graph.</li>
+          <li><strong>Monocular depth is a prior, not a measurement.</strong> Learned depth fills in what geometry cannot see, and methods such as MonoRec densify sparse SLAM reconstructions, but under domain shift they can be <strong>systematically biased</strong> — wrong the same way, every frame, so the error doesn’t average out.</li>
+          <li><strong>Place recognition proposes, geometry disposes</strong> <em>(beyond the chapter — broader field context).</em> Learned global descriptors are one widely used way to nominate loop-closure candidates; geometric verification still decides whether the closure factor enters the graph.</li>
           <li><strong>Semantics flags what to ignore.</strong> Segmentation marks dynamic objects — people, cars — so their points never become landmarks the static-world estimator has to explain.</li>
           <li><strong>The design rule:</strong> weight every learned output by its <strong>demonstrated uncertainty</strong>, and keep a geometric referee on the field.</li>
         </ul>
@@ -1027,7 +1029,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 14 — Differentiable Volume Rendering: The Map That Renders Itself</div>
-        <div class="d">8 min 24 s · Published Dec 26, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a0f53217-2b27-403a-962b-d9c6d3471d20.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-14-differentiable-volume-rendering.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 29 s · Published Dec 26, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b8f321d7-0988-4c12-87cd-702dbdd6afbf.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-14-differentiable-volume-rendering.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep14.mp3"></audio>
     </div>
 
@@ -1099,7 +1101,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 15 — Dynamic and Deformable SLAM: When the World Won’t Sit Still</div>
-        <div class="d">8 min 34 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4e77dd33-8003-4f19-9cca-1c8aabb1e246.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-15-dynamic-and-deformable-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 27 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-5426e265-0e15-4ef6-a29b-04c72641158b.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-15-dynamic-and-deformable-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep15.mp3"></audio>
     </div>
 
@@ -1137,7 +1139,7 @@
           <span><i class="swatch" style="background:rgba(230,140,40,.85)"></i>Points on the moving person</span>
         </div>
         <label class="slider-label" for="ch15f">Fraction of points on the moving person</label>
-        <input id="ch15f" type="range" min="0" max="90" step="1" value="20" />
+        <input id="ch15f" type="range" min="0" max="100" step="1" value="20" />
         <label class="slider-label" for="ch15v">Person’s speed</label>
         <input id="ch15v" type="range" min="0.2" max="3" step="0.1" value="1.4" />
         <div class="readouts">
@@ -1167,7 +1169,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 16 — Metric-Semantic SLAM: A Map That Knows What Things Are</div>
-        <div class="d">9 min 35 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e3efbe74-ce4c-4da5-991f-ab4e27b36828.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-16-metric-semantic-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 33 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e83332d5-64bb-4636-abe8-229a0effa417.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-16-metric-semantic-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep16.mp3"></audio>
     </div>
 
@@ -1182,7 +1184,7 @@
           <li><strong>Correlated errors break the maths.</strong> Bayesian fusion assumes views are independent, but the same network looking from nearly the same angle repeats the same bias. The map then becomes <strong>certain and wrong</strong>: confidence grows with view count while the underlying mistake never gets a chance to be corrected.</li>
           <li><strong>Voxel-level vs object-level meaning.</strong> Per-voxel labels are flexible and handle unknown shapes, but they are noisy and memory-hungry. Object-level maps store one label, pose, and extent per thing — compact and queryable, but they must first decide where one object ends and the next begins.</li>
           <li><strong>Semantics constraining geometry.</strong> Meaning flows back the other way too: a tabletop should be planar, a door should swing on a hinge, and recognising the same labelled object helps data association and loop closure. Labels become priors that make the geometry estimate itself better.</li>
-          <li><strong>Open-vocabulary embeddings.</strong> Instead of a fixed class list, store a feature vector from a vision–language model in each voxel or object. The map can then be queried in words it was never explicitly trained on — at the cost of far more memory per cell.</li>
+          <li><strong>Open-vocabulary embeddings</strong> <em>(flagged here as a next step; Chapter 17 takes it up).</em> Instead of a fixed class list, store a feature vector from a vision–language model in each voxel or object. The map can then be queried in words it was never explicitly trained on — at the cost of far more memory per cell.</li>
           <li><strong>Semantic staleness.</strong> Geometry goes stale when furniture moves; semantics go stale faster — the chair is still there but is now a laundry pile. Labels need timestamps and decay, so old certainty fades unless the world re-confirms it.</li>
           <li><strong>The caution:</strong> a semantic map’s confidence is only as honest as its independence assumptions. Agreement is evidence only when the views could have disagreed.</li>
         </ul>
@@ -1234,7 +1236,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 17 — Towards Open-World Spatial AI: The Map That Admits Surprise</div>
-        <div class="d">9 min 29 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ebed3ea3-0550-498e-b79e-0003e241bc4f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-17-towards-open-world-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 38 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a4d88a4f-88c5-48ff-8b01-ac1de442153f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-17-towards-open-world-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep17.mp3"></audio>
     </div>
 
@@ -1245,13 +1247,13 @@
         <div class="formula">accept ⇔ similarity(query, embedding) ≥ τ &nbsp;·&nbsp; τ trades precision against recall</div>
         <ul>
           <li><strong>Closed worlds label confidently and wrongly.</strong> A classifier with a fixed class list must pick one of its classes, so an unseen object gets the nearest known label — stated with full confidence. The map doesn’t say “unknown”; it says “chair”, and downstream planning believes it.</li>
-          <li><strong>Give the map an explicit unknown.</strong> “None of the above” has to be a representable state, with its own probability mass. A region the robot cannot classify is still mapped geometrically — it is just honestly unlabelled, rather than mislabelled.</li>
+          <li><strong>Give the map an explicit unknown.</strong> <em>(Companion extension beyond the chapter.)</em> “None of the above” has to be a representable state, with its own probability mass. A region the robot cannot classify is still mapped geometrically — it is just honestly unlabelled, rather than mislabelled.</li>
           <li><strong>Open-vocabulary embeddings.</strong> Instead of storing a verdict from a fixed list, store a feature vector from a vision–language model. The map can then be queried in words — “the red mug”, “something to sit on” — including categories nobody thought to enumerate when the map was built.</li>
           <li><strong>The threshold is a policy choice.</strong> A query returns similarity scores, and somewhere a cutoff decides what counts as a match. Lower it and you find more of what you want plus more impostors; raise it and the results are clean but incomplete. Precision against recall is not a property of the model — it is a decision about which error you prefer, as the demo below shows.</li>
-          <li><strong>Novelty is information.</strong> A thing that fits no known category is not a failure to discard; it is the most informative observation in the room. Flagging surprise tells the system where its model of the world is incomplete — and where a human, or a closer look, is worth spending.</li>
-          <li><strong>Active perception.</strong> When the map is unsure, the robot need not guess: it can move. Choosing viewpoints to disambiguate an unknown object — circling it, getting closer, changing the light — turns perception from passive recording into deliberate questioning.</li>
-          <li><strong>Hierarchy with a dumb, dependable safety layer.</strong> Clever semantic layers can reason, query, and speculate, but collision avoidance should rest on a simple geometric layer that treats every unknown blob as solid. Semantics may be wrong; the safety layer must not need them to be right.</li>
-          <li><strong>Evaluate on held-out categories.</strong> Testing only on classes the system was trained on measures memorisation, not openness. Honest evaluation withholds whole categories and checks whether the system says “unknown” — or confidently invents a label. The caution: an open-world claim is only as good as the surprises it was tested against.</li>
+          <li><strong>Novelty is information.</strong> <em>(Companion extension beyond the chapter.)</em> A thing that fits no known category is not a failure to discard; it is the most informative observation in the room. Flagging surprise tells the system where its model of the world is incomplete — and where a human, or a closer look, is worth spending.</li>
+          <li><strong>Active perception.</strong> <em>(Companion extension beyond the chapter.)</em> When the map is unsure, the robot need not guess: it can move. Choosing viewpoints to disambiguate an unknown object — circling it, getting closer, changing the light — turns perception from passive recording into deliberate questioning.</li>
+          <li><strong>Hierarchy with a dumb, dependable safety layer.</strong> <em>(Companion extension beyond the chapter.)</em> Clever semantic layers can reason, query, and speculate, but collision avoidance should rest on a simple geometric layer that treats every unknown blob as solid. Semantics may be wrong; the safety layer must not need them to be right.</li>
+          <li><strong>Evaluate on held-out categories.</strong> <em>(Companion extension beyond the chapter.)</em> Testing only on classes the system was trained on measures memorisation, not openness. Honest evaluation withholds whole categories and checks whether the system says “unknown” — or confidently invents a label. The caution: an open-world claim is only as good as the surprises it was tested against.</li>
         </ul>
       </div>
 
@@ -1301,7 +1303,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 18 — The Computational Structure of Spatial AI: The Answer Must Arrive on Time</div>
-        <div class="d">10 min 15 s · Published Dec 27, 2026 · Final chapter of the series · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2d9e84d7-180e-4286-968d-43435ecf499c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-18-computational-structure-of-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">10 min 13 s · Published Dec 27, 2026 · Final chapter of the series · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cc3a0de9-e622-4c5e-aba4-445f241f24f4.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-18-computational-structure-of-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep18.mp3"></audio>
     </div>
 
@@ -1326,7 +1328,7 @@
 
       <div class="demo">
         <h3>Play: can the back end keep up?</h3>
-        <p class="how"><strong>Definition:</strong> keyframes arrive at the back end at 2 per second, so 120 arrive in 60 s. The slider sets how long the optimizer spends on each keyframe. Utilization = optimization time × arrival rate. Processed in 60 s = min(120, 60 / optimization time); backlog = 120 − processed; oldest waiting time ≈ backlog × optimization time. Drag the slider.</p>
+        <p class="how"><strong>Definition:</strong> keyframes arrive at the back end at 2 per second, so 120 arrive in 60 s. The slider sets how long the optimizer spends on each keyframe. Utilization = optimization time × arrival rate. Processed in 60 s = min(120, 60 / optimization time); backlog = 120 − processed; backlog drain time ≈ backlog × optimization time (how long the queued work would take to clear). Drag the slider.</p>
         <label class="slider-label" for="ch18t">Optimization time per keyframe: <span id="ch18tv">0.30</span> s</label>
         <input id="ch18t" type="range" min="0.10" max="1.00" step="0.05" value="0.30" />
         <div class="queue-bar" role="img" aria-label="Bar of keyframes processed versus backlog in 60 seconds">
@@ -1337,8 +1339,8 @@
           <span><i class="swatch" style="background:#4c78a8"></i>Keyframes processed in 60 s</span>
           <span><i class="swatch" style="background:#e45756"></i>Backlog still waiting</span>
         </div>
-        <p class="queue-out" id="ch18out">Utilization 60%. Processed 120 of 120 keyframes in 60 s, backlog 0, oldest waiting about 0 s. The back end keeps up.</p>
-        <p class="note">Verified numbers: at <strong>0.30 s</strong> per keyframe, utilization is <strong>60%</strong> and all <strong>120</strong> keyframes are processed with <strong>0 backlog</strong>; at <strong>0.50 s</strong> the back end is exactly <strong>100%</strong> busy — a knife edge with no slack for a slow frame; at <strong>0.80 s</strong>, utilization is <strong>160%</strong>, only <strong>75</strong> are processed, <strong>45</strong> wait in the backlog, and the oldest has waited about <strong>36 s</strong>; at <strong>1.00 s</strong> (200%), the backlog is <strong>60</strong> and the oldest wait about <strong>60 s</strong>. Past the knife edge nothing crashes — the queue simply grows forever and the map describes an ever-older world.</p>
+        <p class="queue-out" id="ch18out">Utilization 60%. Processed 120 of 120 keyframes in 60 s, backlog 0, so the backlog takes about 0 s to drain. The back end keeps up.</p>
+        <p class="note">Verified numbers: at <strong>0.30 s</strong> per keyframe, utilization is <strong>60%</strong> and all <strong>120</strong> keyframes are processed with <strong>0 backlog</strong>; at <strong>0.50 s</strong> the back end is exactly <strong>100%</strong> busy — a knife edge with no slack for a slow frame; at <strong>0.80 s</strong>, utilization is <strong>160%</strong>, only <strong>75</strong> are processed, <strong>45</strong> wait in the backlog, and the backlog would take about <strong>36 s</strong> to drain; at <strong>1.00 s</strong> (200%), the backlog is <strong>60</strong> and would take about <strong>60 s</strong> to drain. Past the knife edge nothing crashes — the queue simply grows forever and the map describes an ever-older world.</p>
       </div>
     </div>
   </section>
@@ -1373,25 +1375,25 @@
           <span class="e-num">3</span>
           <span class="e-title">Robustness</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">8:37</span>
+          <span class="e-dur">9:04</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch4" aria-pressed="false" aria-label="Show Chapter 4: Differentiable Optimization">
           <span class="e-num">4</span>
           <span class="e-title">Differentiable Optimization</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">8:02</span>
+          <span class="e-dur">8:00</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch5" aria-pressed="false" aria-label="Show Chapter 5: Dense Map Representation">
           <span class="e-num">5</span>
           <span class="e-title">Dense Map Representation</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">7:27</span>
+          <span class="e-dur">7:47</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch6" aria-pressed="false" aria-label="Show Chapter 6: Theoretical Properties">
           <span class="e-num">6</span>
           <span class="e-title">Theoretical Properties</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">9:12</span>
+          <span class="e-dur">9:13</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch7" aria-pressed="false" aria-label="Show Chapter 7: Visual SLAM">
           <span class="e-num">7</span>
@@ -1403,7 +1405,7 @@
           <span class="e-num">8</span>
           <span class="e-title">LiDAR SLAM</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">10:32</span>
+          <span class="e-dur">10:46</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch9" aria-pressed="false" aria-label="Show Chapter 9: Radar SLAM">
           <span class="e-num">9</span>
@@ -1421,49 +1423,49 @@
           <span class="e-num">11</span>
           <span class="e-title">Inertial Odometry</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">9:26</span>
+          <span class="e-dur">9:27</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch12" aria-pressed="false" aria-label="Show Chapter 12: Leg Odometry">
           <span class="e-num">12</span>
           <span class="e-title">Leg Odometry</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">10:25</span>
+          <span class="e-dur">10:24</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch13" aria-pressed="false" aria-label="Show Chapter 13: Boosting SLAM with Deep Learning">
           <span class="e-num">13</span>
           <span class="e-title">Boosting SLAM with Deep Learning</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">8:13</span>
+          <span class="e-dur">8:20</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch14" aria-pressed="false" aria-label="Show Chapter 14: Map Representations with Differentiable Volume Rendering">
           <span class="e-num">14</span>
           <span class="e-title">Map Representations with Differentiable Volume Rendering</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">8:24</span>
+          <span class="e-dur">8:29</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch15" aria-pressed="false" aria-label="Show Chapter 15: Dynamic and Deformable SLAM">
           <span class="e-num">15</span>
           <span class="e-title">Dynamic and Deformable SLAM</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">8:34</span>
+          <span class="e-dur">8:27</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch16" aria-pressed="false" aria-label="Show Chapter 16: Metric-Semantic SLAM">
           <span class="e-num">16</span>
           <span class="e-title">Metric-Semantic SLAM</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">9:35</span>
+          <span class="e-dur">9:33</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch17" aria-pressed="false" aria-label="Show Chapter 17: Towards Open-World Spatial AI">
           <span class="e-num">17</span>
           <span class="e-title">Towards Open-World Spatial AI</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">9:29</span>
+          <span class="e-dur">9:38</span>
         </button></li>
       <li><button type="button" class="ep-row" data-chapter="ch18" aria-pressed="false" aria-label="Show Chapter 18: The Computational Structure of Spatial AI Systems">
           <span class="e-num">18</span>
           <span class="e-title">The Computational Structure of Spatial AI Systems</span>
           <span class="e-tag">Now showing</span>
-          <span class="e-dur">10:15</span>
+          <span class="e-dur">10:13</span>
         </button></li>
     </ol>
   </section>
@@ -1821,7 +1823,7 @@
       if (pitch < 60) note.textContent = "Comfortable territory: yaw and roll are clearly different motions.";
       else if (pitch < 80) note.textContent = "The axes are converging — Euler rates must work " + amp.toFixed(1) + "× harder to represent the same motion.";
       else if (pitch < 88) note.textContent = "Nearly singular: yaw and roll are almost the same knob, and angle rates amplify " + amp.toFixed(1) + "×.";
-      else note.textContent = "Gimbal lock: the axes coincide, one degree of freedom vanishes from the parametrization, and 1/cos θ → ∞. The rotation is fine — the coordinates are not. That is why optimizers work on the manifold.";
+      else note.textContent = "Near gimbal lock: the axes nearly coincide, one degree of freedom is nearly lost from the parametrization, and 1/cos θ grows without bound as pitch approaches 90° (this slider stops at 89.9°). The rotation is fine — the coordinates are not. That is why optimizers work on the manifold.";
     }
     sl.addEventListener("input", draw);
     redraws.push(draw); draw();
@@ -1932,7 +1934,7 @@
       } else if (Math.abs(Math.abs(a) - 0.2721655270) < 0.01){
         note.innerHTML = "<strong>Near the fold</strong> (|a| = 0.2721655270): a minimum and the saddle are about to annihilate. Sensitivities blow up here — dx*/da is not a polite number at a fold.";
       } else {
-        note.textContent = "At a = 0.2 the verified values are x* = 0.7914254764 and dx*/da = 0.3625650553. The fold sits at |a| = 0.2721655270. Sweep a across zero and back to feel the hysteresis.";
+        note.textContent = "At the current a = " + a.toFixed(3) + ", the global optimum is x* = " + g.toFixed(6) + " and dx*/da = " + dxda.toFixed(6) + ". The fold sits at |a| = 0.2721655270. Sweep a across zero and back to feel the hysteresis.";
       }
     }
     sl.addEventListener("input", draw);
@@ -2345,10 +2347,12 @@
       var digits = post > 0.999 ? 2 : 1;
       document.getElementById("ch16pv").textContent = sp.value + "%";
       document.getElementById("ch16nv").textContent = n;
+      var chairPct = Math.min(post * 100, 99.99);
+      var tablePct = Math.max((1 - post) * 100, 0.01);
       document.getElementById("ch16chair").textContent =
-        (post * 100).toFixed(digits) + "% chair";
+        chairPct.toFixed(digits) + "% chair";
       document.getElementById("ch16table").textContent =
-        ((1 - post) * 100).toFixed(digits) + "% table";
+        tablePct.toFixed(digits) + "% table";
       var bc = document.getElementById("ch16barChair");
       var bt = document.getElementById("ch16barTable");
       bc.setAttribute("width", post * 680);
@@ -2422,7 +2426,7 @@
       document.getElementById("ch18out").textContent =
         "Utilization " + util.toFixed(0) + "%. Processed " + Math.round(processed) +
         " of 120 keyframes in 60 s, backlog " + Math.round(backlog) +
-        ", oldest waiting about " + wait.toFixed(0) + " s." +
+        ", so the backlog takes about " + wait.toFixed(0) + " s to drain." +
         (backlog > 0
           ? " The queue grows without bound."
           : (util >= 100

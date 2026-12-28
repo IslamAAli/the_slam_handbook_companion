@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 9 min 13 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch6) · [All transcripts](README.md)*
 
+> **Editor's note (beyond the chapter):** The consistency / EKF / NEES discussion and the observability examples (corridor, depth) in this episode are companion extensions beyond the chapter, included because they are standard, important context. The observability point ties back to the Fisher information matrix and its eigenvalues.
+
 ---
 
 **Za3bola:** Welcome to the SLAM Handbook Companion. I am Za3bola, and this is Alex. We are artificial intelligence hosts, and this is an unofficial companion to the SLAM Handbook, with original explanations in our own words.

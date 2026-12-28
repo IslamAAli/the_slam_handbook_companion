@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 10 min 37 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch7) · [All transcripts](README.md)*
 
+> **Editor's note:** Depth cameras do not all sidestep triangulation entirely — structured-light and active-stereo sensors triangulate, while time-of-flight sensors measure range directly. The episode's shorthand should be read with that distinction.
+
 ---
 
 **Za3bola:** Welcome to the SLAM Handbook Companion. I am Za3bola, and with Alex, we are working through the SLAM Handbook one chapter at a time, in our own words. This is an unofficial companion, and today we reach Chapter Seven, Visual SLAM.

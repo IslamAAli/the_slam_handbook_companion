@@ -1,6 +1,6 @@
 # Chapter 17 — Towards Open-World Spatial AI: The Map That Admits Surprise
 
-*SLAM Handbook Companion · 9 min 29 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 9 min 38 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch17) · [All transcripts](README.md)*
 
 ---
@@ -11,9 +11,9 @@
 
 **Za3bola:** And in a map, that confident wrong label is worse than no label. In Chapter sixteen we said a semantic map is a decision surface. If an unfamiliar object, say a fallen ladder or a child's toy, gets confidently filed as floor, the planner may drive straight through it. The failure is not that the robot lacked a category. The failure is that it did not know that it lacked one.
 
-**Alex:** So open-world spatial A I starts with a simple demand: the map needs a way to represent the unknown. Not as free space, and not as the nearest known class, but as unknown, something is here and we do not yet know what it is. That one extra state changes behaviour. An unknown region can be avoided, approached slowly, looked at from another angle, or flagged for a human.
+**Alex:** So here is an extension we would add to the chapter's argument: the map needs a way to represent the unknown. Not as free space, and not as the nearest known class, but as unknown, something is here and we do not yet know what it is. That one extra state changes behaviour. An unknown region can be avoided, approached slowly, looked at from another angle, or flagged for a human.
 
-**Za3bola:** There are a few routes to that state. One is open-vocabulary perception, which we previewed in Chapters thirteen and sixteen. Instead of choosing from a fixed list, the robot stores feature embeddings in the map and compares them against language. Then a query can be something the system was never explicitly trained to find, like "the red toolbox" or "the chair with the broken leg". The vocabulary opens up because language, not a label list, defines the query.
+**Za3bola:** The chapter's own route to handling that unknown is open-vocabulary perception, which we previewed in Chapters thirteen and sixteen. Instead of choosing from a fixed list, the robot stores feature embeddings in the map and compares them against language. Then a query can be something the system was never explicitly trained to find, like "the red toolbox" or "the chair with the broken leg". The vocabulary opens up because language, not a label list, defines the query.
 
 **Alex:** But open vocabulary does not remove the threshold problem; it moves it. A similarity score between a map element and a text query is not a yes or a no. Somebody has to decide how similar is similar enough, and that decision trades missed objects against false alarms. That is exactly what this episode's interactive demo on the companion website lets you feel.
 
@@ -25,7 +25,7 @@
 
 **Alex:** And the right bet depends on the task. A robot fetching a mug for a person can afford to check a few wrong candidates; missing the mug entirely is the failure. A robot deciding whether a region is safe to drive through should be biased the other way: a false alarm costs a detour, a miss costs a collision. Open-world systems do not get to hide this choice inside a classifier. The threshold is a policy decision, and it belongs to the application, not the network.
 
-**Za3bola:** There is a second, deeper idea in this chapter: novelty is information. When the robot encounters something its model cannot explain, that surprise is a signal worth storing. It might mean a new object, a moved object, a changed room, or a sensor problem. A lifelong map should not just overwrite the old state; it should notice that the world disagreed with it, and keep a record of the disagreement. Chapters fifteen and sixteen gave us freshness and staleness. Open-world thinking adds curiosity: go and look at the thing you cannot explain.
+**Za3bola:** There is a second, deeper idea we want to draw out beyond the chapter: novelty is information. When the robot encounters something its model cannot explain, that surprise is a signal worth storing. It might mean a new object, a moved object, a changed room, or a sensor problem. A lifelong map should not just overwrite the old state; it should notice that the world disagreed with it, and keep a record of the disagreement. Chapters fifteen and sixteen gave us freshness and staleness. Open-world thinking adds curiosity: go and look at the thing you cannot explain.
 
 **Alex:** Which connects to active perception. A passive system maps whatever passes in front of its sensors. An open-world system can choose where to look next based on what it does not know: revisit the unknown blob from a second viewpoint, spend compute on the ambiguous region, ask a human only when the uncertainty actually blocks a decision. Uncertainty stops being just a number attached to an estimate and becomes a guide for action.
 
@@ -41,6 +41,6 @@
 
 **Alex:** That might be the real arc of this handbook. It starts with factor graphs and estimation, builds through sensors and representations, and ends by admitting that the map is not the goal. The goal is a robot that can operate, safely and usefully, in places that were not designed for it, among objects nobody enumerated in advance, taking instructions in ordinary language.
 
-**Za3bola:** To recap Chapter seventeen. Open-world spatial A I replaces the closed list of known classes with representations that can handle novelty: embeddings queried by language, an explicit unknown state, thresholds understood as policy choices trading precision against recall, and uncertainty used to guide where to look and when to ask. Try the demo and drag that threshold around. The moment you feel there is no perfect setting, you have understood the chapter.
+**Za3bola:** To recap Chapter seventeen. Open-world spatial A I replaces the closed list of known classes with representations that can handle novelty: embeddings queried by language, and, as our extension, an explicit unknown state, thresholds understood as policy choices trading precision against recall, and uncertainty used to guide where to look and when to ask. Try the demo and drag that threshold around. The moment you feel there is no perfect setting, you have understood the chapter.
 
 **Alex:** Next time, the final chapter: the computational structure of spatial A I systems, how all of this actually fits on a robot, in real time, without melting. See you there.

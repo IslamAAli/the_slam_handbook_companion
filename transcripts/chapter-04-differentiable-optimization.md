@@ -1,6 +1,6 @@
 # Chapter 4 — Differentiable Optimization: When the Solver Becomes the Teacher
 
-*SLAM Handbook Companion · 8 min 03 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 8 min 00 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch4) · [All transcripts](README.md)*
 
 ---
@@ -61,7 +61,7 @@
 
 **Alex:** Then the inner problem had better be the real estimator.
 
-**Za3bola:** Yes. With its robust kernels and manifold updates from Chapter Two. Train through a simplified stand-in, and the network learns to please the stand-in. Transfer to the real system becomes a gamble. Damping matters too. Levenberg-Marquardt changes the unrolled gradient, while implicit differentiation ideally ignores damping at convergence. But real-time solvers stop early, the gradient there is not zero, and the implicit formula is only an approximation. Checking how small that gradient is, is a diagnostic people skip too often.
+**Za3bola:** Yes. With its robust kernels from Chapter Three and manifold updates from Chapter Two. Train through a simplified stand-in, and the network learns to please the stand-in. Transfer to the real system becomes a gamble. Damping matters too. Levenberg-Marquardt changes the unrolled gradient, while implicit differentiation ideally ignores damping at convergence. But real-time solvers stop early, the gradient there is not zero, and the implicit formula is only an approximation. Checking how small that gradient is, is a diagnostic people skip too often.
 
 **Alex:** And constraints, like poses on manifolds?
 

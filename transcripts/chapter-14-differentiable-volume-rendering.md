@@ -1,6 +1,6 @@
 # Chapter 14 — Differentiable Volume Rendering: The Map That Renders Itself
 
-*SLAM Handbook Companion · 8 min 24 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 8 min 29 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch14) · [All transcripts](README.md)*
 
 ---

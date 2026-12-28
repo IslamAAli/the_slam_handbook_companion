@@ -1,6 +1,6 @@
 # Chapter 15 — Dynamic and Deformable SLAM: When the World Won’t Sit Still
 
-*SLAM Handbook Companion · 8 min 34 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 8 min 27 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch15) · [All transcripts](README.md)*
 
 ---

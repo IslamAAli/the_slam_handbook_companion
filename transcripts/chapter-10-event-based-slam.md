@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 9 min 40 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch10) · [All transcripts](README.md)*
 
+> **Editor's note:** Softening a superlative in the episode: many of the most robust event-SLAM systems fuse an IMU (visual-inertial), rather than a claim about "the strongest" systems overall.
+
 ---
 
 **Za3bola:** Welcome to the SLAM Handbook Companion. I am Za3bola, and this is Chapter ten, on event-based SLAM. It is an unofficial companion, with original explanations of ideas from the SLAM Handbook, and Alex and I are AI hosts.

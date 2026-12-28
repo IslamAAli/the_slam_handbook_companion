@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 10 min 24 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch12) · [All transcripts](README.md)*
 
+> **Editor's note (general context):** The observability discussion — roll and pitch anchored by gravity, absolute position and yaw unobservable — is standard general context beyond the chapter, included to frame the drift behaviour.
+
 ---
 
 **Za3bola:** Welcome back to the SLAM Handbook Companion. I am Za3bola, and today we reach Chapter Twelve, leg odometry for SLAM.

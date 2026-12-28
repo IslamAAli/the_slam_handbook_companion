@@ -1,6 +1,6 @@
 # Chapter 5 — Dense Maps: Every Voxel Earns Its Place
 
-*SLAM Handbook Companion · 7 min 27 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 7 min 47 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch5) · [All transcripts](README.md)*
 
 ---
@@ -41,7 +41,7 @@
 
 **Alex:** There are other families too. Surfels, meshes, and now neural fields and Gaussian splats.
 
-**Za3bola:** Surfels are little oriented discs on surfaces, each with a radius, a normal, and a confidence, fused incrementally as new views arrive. They are memory-efficient and render well, but reasoning about free space is harder. Meshes are compact and planner-friendly once built, but updating a mesh online, frame after frame, is genuinely awkward. And the learned representations, neural fields and Gaussian splatting, get their own chapter later, so we will just note that they trade explicit geometry for a continuous, differentiable one, with real questions about what counts as free space.
+**Za3bola:** Surfels are little oriented discs on surfaces, each with a location, a normal, and a radius, fused incrementally as new views arrive. They are memory-efficient and render well, but reasoning about free space is harder. Meshes are compact and planner-friendly once built, but updating a mesh online, frame after frame, is genuinely awkward. And the learned representations get their own chapter later, so we will just note the split: neural fields trade explicit geometry for a continuous, differentiable one, while Gaussian splatting stays explicit, more like a cloud of soft, surfel-like primitives, with real questions about what counts as free space.
 
 **Alex:** Let me push on the hard parts. What breaks dense mapping in practice?
 
@@ -49,7 +49,7 @@
 
 **Alex:** So the dense map inherits the factor graph's corrections, piece by piece.
 
-**Za3bola:** Exactly, which ties this chapter back to Chapter One. Second, dynamics. A person standing in a doorway gets fused into the map, then walks away, and leaves a ghost. Occupancy and T S D F fusion both assume a static world, so moving objects need detection, decay, or explicit removal, or your planner will swerve around people who left an hour ago.
+**Za3bola:** Exactly, which ties this chapter back to Chapter One. Second, dynamics. A person standing in a doorway gets fused into the map, then walks away, and leaves a ghost in an occupancy map. Explicit occupancy fusion assumes a static world, so moving objects need detection, decay, or explicit removal there. A T S D F is kinder here: its free-space updates typically erase the leftovers once the person has moved on. Either way, you do not want your planner swerving around people who left an hour ago.
 
 **Alex:** And third?
 

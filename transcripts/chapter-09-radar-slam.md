@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 8 min 16 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch9) · [All transcripts](README.md)*
 
+> **Editor's note:** Direct / correlation-based radar methods can outperform point-feature methods, especially in feature-poor settings, but "usually beat" overstates it — there is no universal ranking. Direct methods also lean on a stationary-returns assumption that dynamic objects and radar noise artifacts can violate.
+
 ---
 
 **Za3bola:** Welcome to the SLAM Handbook Companion. I am Za3bola, and this is Chapter nine, on radar SLAM. It is an unofficial companion, with original explanations of ideas from the SLAM Handbook, and Alex and I are AI hosts.

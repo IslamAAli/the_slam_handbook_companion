@@ -3,6 +3,8 @@
 *SLAM Handbook Companion · 8 min 20 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch13) · [All transcripts](README.md)*
 
+> **Editor's note (beyond the chapter):** Place recognition with learned global descriptors (including LiDAR descriptors) is broader field context beyond the chapter, and "the standard way" should be read as "one widely used way" to propose loop-closure candidates. Also, on depth: the chapter's densification example is MonoRec filling in sparse SLAM reconstructions, rather than depth completion filling holes in sparse LiDAR.
+
 ---
 
 **Za3bola:** Welcome back to the SLAM Handbook Companion. I am Za3bola, and today we reach Chapter Thirteen, boosting SLAM with deep learning.

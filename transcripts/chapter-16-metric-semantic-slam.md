@@ -1,7 +1,9 @@
 # Chapter 16 — Metric-Semantic SLAM: A Map That Knows What Things Are
 
-*SLAM Handbook Companion · 9 min 36 s · Hosted by Za3bola and Alex (AI voices)*
+*SLAM Handbook Companion · 9 min 33 s · Hosted by Za3bola and Alex (AI voices)*
 *[Listen and try the interactive demo](https://islamaali.github.io/the_slam_handbook_companion/#ch16) · [All transcripts](README.md)*
+
+> **Editor's note:** Open-vocabulary semantics is flagged in this episode as a next step; it is taken up properly in Chapter 17, rather than being covered in depth here.
 
 ---
 

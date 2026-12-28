@@ -1,0 +1,2436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SLAM Handbook Companion — podcast, interactive demos &amp; labs by Islam A. Ali</title>
+<meta name="description" content="An unofficial companion to the SLAM Handbook: one short podcast episode per chapter, manipulable interactive demos, and coding labs. All 18 chapters live — the complete series." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SLAM Handbook Companion" />
+<meta property="og:description" content="Listen, play, and run the code: a chapter-by-chapter podcast with interactive demos and labs for the SLAM Handbook, by Islam A. Ali." />
+<meta property="og:image" content="https://islamaali.github.io/the_slam_handbook_companion/assets/cover.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SLAM Handbook Companion" />
+<meta name="twitter:description" content="One podcast episode, one interactive demo, and one lab per SLAM Handbook chapter. All 18 chapters live now — the complete series." />
+<meta name="twitter:image" content="https://islamaali.github.io/the_slam_handbook_companion/assets/cover.webp" />
+<link rel="alternate" type="application/rss+xml" title="SLAM Handbook Companion podcast" href="https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaf0f3; --ink:#101a22; --muted:#4c5d6a; --faint:#74848f;
+    --line:#d5dee4; --accent:#0b7d8c; --accent-strong:#075e6a; --accent-soft:#e0f2f4;
+    --amber:#b45309; --amber-soft:#fdf0e0; --red:#b3261e; --green:#177245;
+    --canvas-bg:#fbfcfd; --grid:#dde6ec;
+    --shadow:0 1px 2px rgba(16,26,34,.06),0 10px 30px -18px rgba(16,26,34,.35);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1218; --surface:#131c24; --surface2:#18242f; --ink:#e8eff4; --muted:#a7b8c4; --faint:#7e93a3;
+      --line:#26353f; --accent:#2ec4d4; --accent-strong:#5fd6e2; --accent-soft:#12333a;
+      --amber:#f0a24a; --amber-soft:#33240f; --red:#f08a80; --green:#5cc98d;
+      --canvas-bg:#0f171f; --grid:#22313c;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-strong);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.15;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- hero ---------- */
+  .hero{padding:36px 0 4px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:center}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-strong);margin:0 0 14px}
+  h1{font-size:clamp(38px,6vw,60px);font-weight:700;letter-spacing:-.01em}
+  .byline{margin:14px 0 0;font-size:18px;color:var(--muted)}
+  .byline strong{color:var(--ink)}
+  .lede{margin:18px 0 0;font-size:18.5px;color:var(--muted);max-width:36em}
+  .lede strong{color:var(--ink);font-weight:600}
+  .hero-art{margin:0}
+  .hero-art img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:var(--shadow)}
+  .hero-art figcaption{font-size:13px;color:var(--faint);margin-top:10px;text-align:center}
+  .subscribe{margin:26px 0 0}
+  .subscribe p{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
+    border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;
+    font:600 15.5px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .btn{color:#06222a} }
+  .btn:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+  .btn.ghost{background:transparent;color:var(--accent-strong)}
+  .btn.ghost:hover{background:var(--accent-soft)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .notice{
+    margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);font-size:15px;color:var(--muted);
+  }
+  .notice strong{color:var(--ink)}
+  .subscribe p.feed-url{margin:12px 0 0;font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--faint);overflow-wrap:anywhere}
+  .feed-url a{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+
+  /* ---------- chapter picker (boxes at the top) ---------- */
+  section.picker{padding:30px 0 6px;scroll-margin-top:16px}
+  section.picker h2{font-size:clamp(26px,4vw,34px);font-weight:700}
+  .picker .sub{color:var(--muted);margin:10px 0 20px;max-width:44em}
+  .picker .sub strong{color:var(--ink)}
+  #chapter-detail{scroll-margin-top:14px}
+  [hidden]{display:none !important}
+  .detail-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+  .detail-nav .spacer{flex:1}
+  .detail-nav button[disabled]{opacity:.45;cursor:default}
+  .detail-nav button[disabled]:hover{border-color:var(--line);color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section.chapter{padding:38px 0 6px;scroll-margin-top:16px}
+  .ch-head{display:flex;gap:22px;align-items:flex-start}
+  .ch-num{
+    font-family:"Spectral",serif;font-size:64px;font-weight:700;line-height:.9;color:var(--accent);
+    flex:none;min-width:74px;
+  }
+  .ch-num small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
+  .ch-head h2{font-size:clamp(27px,4vw,36px);font-weight:700}
+  .ep-title{margin:8px 0 0;font-size:17.5px;color:var(--muted)}
+  .ep-title em{color:var(--ink)}
+  .badge{
+    display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 10px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-strong);
+    font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .badge.soon{background:var(--amber-soft);color:var(--amber)}
+  .player{
+    margin:22px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .player .p-meta{flex:1 1 220px;min-width:0}
+  .player .p-meta .t{font-weight:600;font-size:16px}
+  .player .p-meta .d{font-size:14px;color:var(--muted)}
+  .player audio{flex:2 1 300px;min-width:0;height:44px}
+  .cols{display:grid;grid-template-columns:1fr 1.35fr;gap:30px;margin-top:26px;align-items:start}
+  .keyideas h3,.demo h3{font-size:20px;font-weight:600;margin-bottom:10px}
+  .keyideas p{margin:0 0 14px;color:var(--muted)}
+  .keyideas p strong{color:var(--ink)}
+  .keyideas ul{margin:0;padding:0;list-style:none}
+  .keyideas li{position:relative;padding:0 0 12px 26px;color:var(--muted)}
+  .keyideas li::before{
+    content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:50%;
+    background:var(--accent);
+  }
+  .keyideas li strong{color:var(--ink)}
+  .formula{
+    font-family:"IBM Plex Mono",monospace;font-size:15px;background:var(--surface2);
+    border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 16px;overflow-wrap:anywhere;
+  }
+
+  /* ---------- demos ---------- */
+  .demo{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .demo .how{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .demo canvas{
+    width:100%;height:auto;display:block;background:var(--canvas-bg);
+    border:1px solid var(--line);border-radius:10px;
+  }
+  .demo label.slider-label{display:block;margin:16px 0 4px;font-weight:600;font-size:15px}
+  .demo input[type=range]{width:100%;height:40px;accent-color:var(--accent);cursor:pointer;margin:0}
+  .readouts{
+    display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;
+    font-size:15px;color:var(--muted);
+  }
+  .readouts b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .readouts .warn{color:var(--amber);font-weight:600}
+  .readouts .good{color:var(--green);font-weight:600}
+  .readouts .bad{color:var(--red);font-weight:600}
+  .demo .note{margin:14px 0 0;font-size:14px;color:var(--faint)}
+  .demo .note strong{color:var(--muted)}
+  .demo .colour-swatch{height:34px;border-radius:8px;border:1px solid var(--line);margin-top:14px}
+  .queue-bar{height:26px;border-radius:8px;overflow:hidden;display:flex;margin:14px 0 2px;border:1px solid var(--line);background:var(--canvas-bg)}
+  .queue-bar .q-done{background:#4c78a8;height:100%}
+  .queue-bar .q-back{background:#e45756;height:100%}
+  .demo .queue-out{margin:14px 0 0;font-size:16px;color:var(--ink);line-height:1.55}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{width:22px;height:4px;border-radius:2px;display:inline-block}
+  .swatch.dot{width:11px;height:11px;border-radius:50%}
+  .demo-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+  .small-btn{
+    min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--ink);font:600 14.5px "IBM Plex Sans",sans-serif;cursor:pointer;
+  }
+  .small-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
+
+  /* ---------- lab metrics ---------- */
+  .metrics{margin:0;padding:0;list-style:none}
+  .metrics li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .metrics li:last-child{border-bottom:none}
+  .metrics li::before{display:none}
+  .metrics .m-label{color:var(--muted)}
+  .metrics .m-val{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .metrics .bar{grid-column:1/-1;height:7px;border-radius:4px;background:var(--surface2);overflow:hidden}
+  .metrics .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+  .metrics li.hot .bar i{background:var(--red)}
+  .metrics li.warm .bar i{background:var(--amber)}
+  .lab-figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .lab-figs figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .lab-figs img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+  .lab-figs figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+  .lab-figs figcaption strong{color:var(--ink)}
+  .codebox{
+    margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .codebox h3{font-size:20px;font-weight:600;margin-bottom:8px}
+  .codebox p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+  .codebox pre{
+    margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--surface2);
+    border:1px solid var(--line);font:14px/1.55 "IBM Plex Mono",monospace;color:var(--ink);
+    white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+
+  /* ---------- chapter boxes ---------- */
+  .road-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;margin:0;padding:0;list-style:none}
+  .road-grid li{display:flex;min-width:0}
+  .ch-box{
+    flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;
+    width:100%;min-width:0;min-height:150px;overflow-wrap:break-word;padding:18px 20px;cursor:pointer;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    color:var(--ink);font:inherit;box-shadow:var(--shadow);
+  }
+  .ch-box:hover{border-color:var(--accent)}
+  .ch-box .r-num{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+  .ch-box .r-title{font-weight:600;font-size:17.5px;margin:7px 0 10px;line-height:1.32}
+  .ch-box .r-status{font-size:13px;font-weight:600;margin-top:auto}
+  .ch-box .r-status.live{color:var(--green)}
+  .ch-box .r-status.preview{color:var(--amber)}
+  .ch-box .r-status.soon{color:var(--faint)}
+  .ch-box .r-tag{
+    display:none;margin-top:8px;padding:2px 9px;border-radius:999px;
+    background:var(--accent);color:#fff;font:600 11px "IBM Plex Mono",monospace;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  @media (prefers-color-scheme: dark){ .ch-box .r-tag{color:#06222a} }
+  .ch-box .r-latest{
+    display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;
+    background:var(--amber-soft);color:var(--amber);font:600 11px "IBM Plex Mono",monospace;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .ch-box.selected{border-color:var(--accent);border-width:2.5px;background:var(--accent-soft);padding:17px 19px}
+  .ch-box.selected .r-tag{display:inline-block}
+  .ch-box.selected .r-latest{display:none}
+
+  /* ---------- about / footer ---------- */
+  section.about{padding:44px 0 10px;scroll-margin-top:16px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
+  .about-grid p{color:var(--muted);margin:0 0 14px}
+  .about-grid p strong{color:var(--ink)}
+  footer{
+    margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px;
+    font-size:14.5px;color:var(--faint);
+  }
+  footer p{margin:0 0 10px;max-width:62em}
+  .divider{border:none;border-top:1px solid var(--line);margin:40px 0 0}
+
+  @media (max-width:820px){
+    section.chapter,section.about,section.picker{scroll-margin-top:16px}
+    .road-grid{gap:12px}
+    .ch-box{min-height:132px;padding:14px 15px}
+    .ch-box.selected{padding:13px 14px}
+    .ch-box .r-title{font-size:15.5px}
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-art{max-width:340px}
+    .cols{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .lab-figs{grid-template-columns:1fr}
+    .ch-num{font-size:48px;min-width:56px}
+  }
+  @media (max-width:480px){
+    body{font-size:16px}
+    .road-grid{gap:9px;grid-auto-rows:auto}
+    .ch-box{min-height:118px;padding:11px 12px}
+    .ch-box.selected{padding:10px 11px}
+    .ch-box .r-title{font-size:13.5px}
+    .ch-box .r-status{font-size:11.5px}
+    .detail-nav button{flex:1 1 auto}
+    .ch-head{gap:14px}
+    .player audio{flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Podcast · Interactive demos · Coding labs</p>
+        <h1>SLAM Handbook Companion</h1>
+        <p class="byline">by <strong>Islam A. Ali</strong></p>
+        <p class="lede">One chapter at a time through the <em>SLAM Handbook</em> — a short podcast episode to <strong>listen</strong> to, a manipulable demo to <strong>play</strong> with, and, where it helps, code to <strong>run</strong>. All 18 chapters are live — <strong>18 of 18 published</strong>, the complete series.</p>
+        <div class="subscribe">
+          <p>Subscribe to the podcast</p>
+          <div class="btn-row">
+            <a class="btn" href="podcast://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 13v8"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg>
+              Apple Podcasts</a>
+            <a class="btn ghost" href="overcast://x-callback-url/add?url=https%3A%2F%2Fmuse.ai%2Fpodcasts%2Ffeed%2F1308274695708315%2Fc4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">Overcast</a>
+            <a class="btn ghost" href="https://pocketcasts.com/follow/https%3A%2F%2Fmuse.ai%2Fpodcasts%2Ffeed%2F1308274695708315%2Fc4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">Pocket Casts</a>
+            <button class="btn ghost" type="button" id="copy-rss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12a7 7 0 0 1 7 7"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+              <span id="copy-rss-label">Copy RSS feed</span></button>
+          </div>
+          <p class="feed-url">Feed URL — paste into any podcast app: <a href="https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def</a></p>
+        </div>
+        <div class="notice">
+          <strong>Unofficial companion.</strong> This site and podcast are an independent study companion by Islam A. Ali. They are <strong>not affiliated with or endorsed by</strong> the SLAM Handbook editors, authors, or publisher. All explanations, demos, and code here are original — no handbook text or figures are reproduced. Read the real thing: <a href="https://asrl.utias.utoronto.ca/~tdb/slam" target="_blank" rel="noopener noreferrer">the SLAM Handbook</a>.
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/cover.webp" alt="Podcast cover art: a small robot following a glowing cyan trajectory loop on black" width="1600" height="1600" />
+        <figcaption>Hosted by Za3bola and Alex — both AI voices, disclosed up front.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+
+  <!-- ================= CHAPTER PICKER ================= -->
+  <section class="picker" id="chapters" aria-label="All 18 chapters">
+    <h2>Chapters</h2>
+    <p class="sub">Pick a chapter — its episode, notes, and interactive demo open below. <strong>18 of 18 chapters are published</strong>: the series is complete, and Chapter 18, the final chapter, is showing.</p>
+    <ol class="road-grid">
+      <li><button type="button" class="ch-box" data-chapter="ch1" aria-pressed="false" aria-label="Show Chapter 1: Factor Graphs">
+          <span class="r-num">Chapter 1</span>
+          <span class="r-title">Factor Graphs</span>
+          <span class="r-status live">● Episode + lab live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch2" aria-pressed="false" aria-label="Show Chapter 2: Advanced State Variable Representations">
+          <span class="r-num">Chapter 2</span>
+          <span class="r-title">Advanced State Variable Representations</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch3" aria-pressed="false" aria-label="Show Chapter 3: Robustness">
+          <span class="r-num">Chapter 3</span>
+          <span class="r-title">Robustness</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch4" aria-pressed="false" aria-label="Show Chapter 4: Differentiable Optimization">
+          <span class="r-num">Chapter 4</span>
+          <span class="r-title">Differentiable Optimization</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch5" aria-pressed="false" aria-label="Show Chapter 5: Dense Map Representation">
+          <span class="r-num">Chapter 5</span>
+          <span class="r-title">Dense Map Representation</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch6" aria-pressed="false" aria-label="Show Chapter 6: Theoretical Properties">
+          <span class="r-num">Chapter 6</span>
+          <span class="r-title">Theoretical Properties</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch7" aria-pressed="false" aria-label="Show Chapter 7: Visual SLAM">
+          <span class="r-num">Chapter 7</span>
+          <span class="r-title">Visual SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch8" aria-pressed="false" aria-label="Show Chapter 8: LiDAR SLAM">
+          <span class="r-num">Chapter 8</span>
+          <span class="r-title">LiDAR SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch9" aria-pressed="false" aria-label="Show Chapter 9: Radar SLAM">
+          <span class="r-num">Chapter 9</span>
+          <span class="r-title">Radar SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch10" aria-pressed="false" aria-label="Show Chapter 10: Event-based SLAM">
+          <span class="r-num">Chapter 10</span>
+          <span class="r-title">Event-based SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch11" aria-pressed="false" aria-label="Show Chapter 11: Inertial Odometry">
+          <span class="r-num">Chapter 11</span>
+          <span class="r-title">Inertial Odometry</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch12" aria-pressed="false" aria-label="Show Chapter 12: Leg Odometry">
+          <span class="r-num">Chapter 12</span>
+          <span class="r-title">Leg Odometry</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch13" aria-pressed="false" aria-label="Show Chapter 13: Boosting SLAM with Deep Learning">
+          <span class="r-num">Chapter 13</span>
+          <span class="r-title">Boosting SLAM with Deep Learning</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch14" aria-pressed="false" aria-label="Show Chapter 14: Map Representations with Differentiable Volume Rendering">
+          <span class="r-num">Chapter 14</span>
+          <span class="r-title">Map Representations with Differentiable Volume Rendering</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch15" aria-pressed="false" aria-label="Show Chapter 15: Dynamic and Deformable SLAM">
+          <span class="r-num">Chapter 15</span>
+          <span class="r-title">Dynamic and Deformable SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch16" aria-pressed="false" aria-label="Show Chapter 16: Metric-Semantic SLAM">
+          <span class="r-num">Chapter 16</span>
+          <span class="r-title">Metric-Semantic SLAM</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch17" aria-pressed="false" aria-label="Show Chapter 17: Towards Open-World Spatial AI">
+          <span class="r-num">Chapter 17</span>
+          <span class="r-title">Towards Open-World Spatial AI</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+      <li><button type="button" class="ch-box" data-chapter="ch18" aria-pressed="false" aria-label="Show Chapter 18: The Computational Structure of Spatial AI Systems">
+          <span class="r-num">Chapter 18</span>
+          <span class="r-title">The Computational Structure of Spatial AI Systems</span>
+          <span class="r-status live">● Episode live</span>
+          <span class="r-latest">Latest · final</span>
+          <span class="r-tag">Now showing</span>
+        </button></li>
+    </ol>
+  </section>
+
+  <div id="chapter-detail">
+  <!-- ================= CHAPTER 1 ================= -->
+  <section class="chapter" id="ch1" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>1</div>
+      <div>
+        <h2>Factor Graphs for SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 1 — Factor Graphs for SLAM: The Map Behind the Map”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 1 — Factor Graphs for SLAM: The Map Behind the Map</div>
+        <div class="d">8 min 09 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b12673f3-2e6f-4431-9287-fff93ea67a8d.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep1.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b12673f3-2e6f-4431-9287-fff93ea67a8d.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>A factor graph is the estimator’s <strong>evidence ledger</strong>. Variables are everything that can move — poses, landmarks, calibration. Factors are everything the system believes — odometry, loop closures, priors — each priced by how badly it is violated.</p>
+        <div class="formula">x* = argmin<sub>x</sub> Σ<sub>i</sub> ‖ r<sub>i</sub>(x) ‖²<sub>Σ<sub>i</sub></sub></div>
+        <ul>
+          <li><strong>MAP estimation becomes least squares.</strong> Each measurement contributes a residual; the estimate is the state that makes the total weighted residual smallest.</li>
+          <li><strong>Sparsity is the superpower.</strong> Every factor touches only a few variables, so the normal equations stay sparse and large problems stay solvable.</li>
+          <li><strong>Residuals are diagnostics, not leftovers.</strong> After optimizing, the per-factor chi-square tells you exactly which piece of evidence the estimator is struggling to believe.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: how hard does one bad factor pull?</h3>
+        <p class="how">A robust kernel caps the influence of a single residual. Drag the residual size and compare the pull (the derivative of the cost) under plain least squares, Huber, and Cauchy weighting.</p>
+        <canvas id="ch1cv" width="720" height="400" role="img" aria-label="Plot of influence versus residual for quadratic, Huber, and Cauchy costs"></canvas>
+        <label class="slider-label" for="ch1r">Residual r (in units of σ)</label>
+        <input id="ch1r" type="range" min="0" max="6" step="0.05" value="3" />
+        <div class="readouts">
+          <span>r = <b id="ch1rv">3.00σ</b></span>
+          <span>quadratic pull <b id="ch1q">—</b></span>
+          <span>Huber pull <b id="ch1h">—</b></span>
+          <span>Cauchy pull <b id="ch1c">—</b></span>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#b3261e"></i>Quadratic (plain least squares)</span>
+          <span><i class="swatch" style="background:#0b7d8c"></i>Huber (δ = 1.5)</span>
+          <span><i class="swatch" style="background:#b45309"></i>Cauchy (c = 1.5)</span>
+        </div>
+        <p class="note">Quadratic pull grows without bound — one sufficiently wrong loop closure can drag the whole trajectory. Huber caps the pull; Cauchy eventually <strong>lets go</strong> of the outlier entirely.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The lab, in numbers</h3>
+        <p>The companion lab builds a 2D pose graph, optimizes it with Gauss–Newton, then injects <strong>one bad loop closure</strong> and watches what each defense does. Verified run (seed 7):</p>
+        <ul class="metrics">
+          <li><span class="m-label">Odometry only (drift)</span><span class="m-val">0.550 m</span><span class="bar"><i style="width:26%"></i></span></li>
+          <li><span class="m-label">Clean graph, optimized</span><span class="m-val">0.205 m</span><span class="bar"><i style="width:10%"></i></span></li>
+          <li class="hot"><span class="m-label">Bad loop closure, plain least squares</span><span class="m-val">2.088 m</span><span class="bar"><i style="width:100%"></i></span></li>
+          <li class="warm"><span class="m-label">Bad loop closure, robust Huber</span><span class="m-val">1.387 m</span><span class="bar"><i style="width:66%"></i></span></li>
+          <li><span class="m-label">Outlier identified &amp; rejected</span><span class="m-val">0.550 m</span><span class="bar"><i style="width:26%"></i></span></li>
+        </ul>
+        <p style="margin-top:16px">Trajectory RMSE throughout. The subtle part: under plain least squares the optimizer bends the trajectory to partially satisfy the bad factor, so its chi-square is only <strong>9.9</strong> — hidden. Under Huber weighting the same factor stands out at chi-square <strong>79.4</strong>, while honest odometry factors sit near 1.5–1.6. Robust weighting doesn’t just limit damage; it <strong>exposes the culprit</strong>.</p>
+      </div>
+      <div>
+        <div class="lab-figs" style="margin-top:0;grid-template-columns:1fr">
+          <figure>
+            <img src="labs/factor-graphs/outputs/trajectories.png" alt="Lab output: ground-truth loop trajectory with odometry drift, clean graph, and the distortions from a bad loop closure under plain, robust, and rejected treatments" loading="lazy" />
+            <figcaption><strong>Lab output — trajectories.</strong> One corrupted loop closure (red) warps the whole loop; Huber (blue) limits the warp; rejecting the factor (purple) falls back to odometry-level error.</figcaption>
+          </figure>
+          <figure>
+            <img src="labs/factor-graphs/outputs/factor_residuals.png" alt="Lab output: per-factor chi-square residuals showing the bad loop closure standing out under robust weighting" loading="lazy" />
+            <figcaption><strong>Lab output — factor residuals.</strong> The evidence ledger, audited: the bad factor’s chi-square spikes to 79.4 under robust weighting.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="codebox">
+      <h3>Run the Chapter 1 lab</h3>
+      <p>The full lab is part of this companion: a single self-contained Python file (NumPy + Matplotlib) that builds the pose graph, injects the outlier, and prints the metrics above. Try changing the seed, the outlier scale, or the Huber delta — and check whether the bad loop closure is still the top residual.</p>
+      <pre>python3 factor_graph_lab.py            # verified run, seed 7
+python3 factor_graph_lab.py --seed 3 --outlier-scale 2.0</pre>
+      <p><a href="labs/factor-graphs/" target="_blank" rel="noopener noreferrer">Lab folder (code, notebook, outputs)</a> · <a href="https://colab.research.google.com/github/IslamAAli/the_slam_handbook_companion/blob/main/labs/factor-graphs/factor_graph_lab.ipynb" target="_blank" rel="noopener noreferrer">Open the lab in Colab</a></p>
+      <div class="btn-row">
+        <a class="btn" href="labs/factor-graphs/factor_graph_lab.py" download target="_blank" rel="noopener noreferrer">Download factor_graph_lab.py</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <section class="chapter" id="ch2" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>2</div>
+      <div>
+        <h2>Advanced State Variable Representations</h2>
+        <p class="ep-title">Episode: <em>“Chapter 2 — State Variables That Bend: Manifolds and Continuous Time”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 2 — State Variables That Bend: Manifolds and Continuous Time</div>
+        <div class="d">7 min 57 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cd732181-d24f-4d40-8f77-6e12fe387903.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep2.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cd732181-d24f-4d40-8f77-6e12fe387903.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Rotations don’t live in flat space. Add two rotation matrices and you get something that isn’t a rotation; average two headings naively and you can point the wrong way. The state lives on a <strong>curved manifold</strong> — SO(3) for rotations, SE(3) for poses — and the optimizer has to respect that geometry.</p>
+        <ul>
+          <li><strong>Optimize in the tangent space.</strong> Compute a small correction δ in flat coordinates, then retract it onto the manifold (e.g. R ← R·Exp(δ)). The update is linear where it’s computed and valid where it lands.</li>
+          <li><strong>Minimal coordinates, no constraints to enforce.</strong> A 3-vector in the Lie algebra parametrizes rotation locally with exactly three degrees of freedom — no unit-norm quaternion constraint to fight.</li>
+          <li><strong>Continuous time, too.</strong> Instead of a pose per timestamp, a spline over control poses represents the whole trajectory — measurements at any instant query the same smooth curve.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: why Euler angles break at pitch = 90°</h3>
+        <p class="how">With yaw–pitch–roll angles, pitching toward vertical swings the yaw and roll axes into alignment — two knobs start doing the same job, and the angle rates needed to represent a motion blow up like 1/cos(pitch). Drag the pitch.</p>
+        <canvas id="ch2cv" width="720" height="400" role="img" aria-label="Diagram of yaw and roll axes converging as pitch approaches 90 degrees"></canvas>
+        <label class="slider-label" for="ch2p">Pitch θ</label>
+        <input id="ch2p" type="range" min="0" max="89.9" step="0.1" value="30" />
+        <div class="readouts">
+          <span>pitch <b id="ch2pv">30.0°</b></span>
+          <span>axis separation <b id="ch2sep">60.0°</b></span>
+          <span>rate amplification 1/cos θ <b id="ch2amp">1.15×</b></span>
+        </div>
+        <p class="note" id="ch2note">Comfortable territory: yaw and roll are clearly different motions.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <section class="chapter" id="ch3" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>3</div>
+      <div>
+        <h2>Robustness to Incorrect Data Association and Outliers</h2>
+        <p class="ep-title">Episode: <em>“Chapter 3 — Robust SLAM: What Breaks and How to Survive It”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 3 — Robust SLAM: What Breaks and How to Survive It</div>
+        <div class="d">8 min 37 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e32c1546-4088-42c4-b209-2224153004df.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep3.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e32c1546-4088-42c4-b209-2224153004df.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Gaussian noise is the easy enemy. The dangerous failures are <strong>wrong associations</strong>: a loop closure matched to the wrong place, a feature tracked onto a different object. Those residuals aren’t large samples from the tail — they’re lies, and least squares believes lies quadratically.</p>
+        <ul>
+          <li><strong>Robust kernels reprice evidence.</strong> Swap the quadratic cost for one that grows slowly — or saturates — and a single bad factor can no longer outvote everything else.</li>
+          <li><strong>Redescending kernels can fully reject.</strong> Cauchy and Geman–McClure costs flatten out, so beyond a point a worse residual costs no more: the factor is effectively ignored. The price is non-convexity — initialization starts to matter.</li>
+          <li><strong>Graduated strategies tame the non-convexity.</strong> Start with a convex-ish surrogate and tighten it gradually, so the optimizer settles into the right basin before outliers are fully rejected.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: what a residual costs under four kernels</h3>
+        <p class="how">Same residual, four price tags. Drag r and watch the quadratic cost run away while the redescending kernels cap the damage.</p>
+        <canvas id="ch3cv" width="720" height="400" role="img" aria-label="Plot of cost versus residual for quadratic, Huber, Cauchy, and Geman-McClure kernels"></canvas>
+        <label class="slider-label" for="ch3r">Residual r (in units of σ)</label>
+        <input id="ch3r" type="range" min="0" max="8" step="0.05" value="4" />
+        <div class="readouts">
+          <span>r = <b id="ch3rv">4.00σ</b></span>
+          <span>quadratic <b id="ch3q">—</b></span>
+          <span>Huber <b id="ch3h">—</b></span>
+          <span>Cauchy <b id="ch3c">—</b></span>
+          <span>Geman–McClure <b id="ch3g">—</b></span>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#b3261e"></i>Quadratic ½r²</span>
+          <span><i class="swatch" style="background:#0b7d8c"></i>Huber (δ = 1.5)</span>
+          <span><i class="swatch" style="background:#b45309"></i>Cauchy (c = 1.5)</span>
+          <span><i class="swatch" style="background:#177245"></i>Geman–McClure (c = 1.5)</span>
+        </div>
+        <p class="note">At r = 4σ the quadratic already charges <strong>8.0</strong> — as much as dozens of honest factors combined. That is how one wrong loop closure bends a map.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <section class="chapter" id="ch4" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>4</div>
+      <div>
+        <h2>Differentiable Optimization</h2>
+        <p class="ep-title">Episode: <em>“Chapter 4 — Differentiable Optimization: When the Solver Becomes the Teacher”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 4 — Differentiable Optimization: When the Solver Becomes the Teacher</div>
+        <div class="d">8 min 02 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-9f132c8b-6fa9-4ac3-bf0c-579141cb771c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep4.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-9f132c8b-6fa9-4ac3-bf0c-579141cb771c.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Put an optimizer inside a learning system and a new question appears: if the problem’s parameters change a little, how does the <strong>solution</strong> move? Implicit differentiation answers it from the optimality conditions — no need to unroll the solver’s iterations.</p>
+        <div class="formula">f(x) = (x − a)² + (x² − 1)²</div>
+        <ul>
+          <li><strong>The sensitivity is a formula, not a simulation.</strong> At a smooth optimum, dx*/da comes from differentiating the stationarity condition — here, dx*/da = 1/(6x*² − 1).</li>
+          <li><strong>But optima can collide and vanish.</strong> This cost has two wells; past the fold at |a| = 0.2722, one minimum annihilates with the saddle between them.</li>
+          <li><strong>Warm-starting creates hysteresis.</strong> A solver initialized from yesterday’s answer tracks its local well past the point where it stops being global — then jumps, discontinuously, at the fold. The gradient through that jump doesn’t exist.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: drag a — watch the optimum, and the warm start</h3>
+        <p class="how">The filled dot is the <strong>global</strong> optimum x*(a). The amber ring is a warm-started solver that follows its own well as you drag. Sweep slowly from −0.6 to +0.6, then back: the amber ring takes a different path home.</p>
+        <canvas id="ch4cv" width="720" height="430" role="img" aria-label="Plot of f of x for the current a, with global optimum and warm-started local minimum marked"></canvas>
+        <label class="slider-label" for="ch4a">Parameter a</label>
+        <input id="ch4a" type="range" min="-0.6" max="0.6" step="0.005" value="0.2" />
+        <div class="readouts">
+          <span>a = <b id="ch4av">0.200</b></span>
+          <span>global x* = <b id="ch4x">0.791</b></span>
+          <span>dx*/da = <b id="ch4dx">0.363</b></span>
+          <span>warm start = <b id="ch4w">0.791</b></span>
+        </div>
+        <p class="note" id="ch4note">At a = 0.2 the verified values are x* = 0.7914254764 and dx*/da = 0.3625650553. The fold sits at |a| = 0.2721655270.</p>
+        <div class="demo-actions">
+          <button class="small-btn" type="button" id="ch4reset">Reset warm start to global optimum</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 5 ================= -->
+  <section class="chapter" id="ch5" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>5</div>
+      <div>
+        <h2>Dense Map Representation</h2>
+        <p class="ep-title">Episode: <em>“Chapter 5 — Dense Maps: Every Voxel Earns Its Place”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 5 — Dense Maps: Every Voxel Earns Its Place</div>
+        <div class="d">7 min 27 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-1f7c6ef5-d343-4d58-8bb9-61e145f2c8cc.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep5.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-1f7c6ef5-d343-4d58-8bb9-61e145f2c8cc.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>A sparse map remembers landmarks; a <strong>dense map</strong> remembers surfaces — every voxel of free and occupied space, ready for collision checking, planning, and rendering. The catch is arithmetic: memory scales with the <strong>cube</strong> of resolution.</p>
+        <ul>
+          <li><strong>Halving the voxel costs 8×.</strong> A dense 10×10×3 m grid at 4 bytes per voxel is 150 KB at 20 cm, 150 MB at 2 cm, and 1.2 GB at 1 cm.</li>
+          <li><strong>Resolution decides what exists.</strong> A 4 cm chair leg is solid geometry at 2 cm voxels and simply absent at 10 cm — the planner will happily drive through it.</li>
+          <li><strong>Structure buys back the budget.</strong> Octrees, hashing, and truncated distance fields spend voxels only near surfaces, which is how dense mapping survives outside toy rooms.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: the voxel-size bargain</h3>
+        <p class="how">A 4×3 m room from above — walls, a table, a shelf, and one 4 cm chair leg (dashed circle). Voxels are centre-sampled. Drag the voxel size and watch the leg, and the memory bill for a dense 10×10×3 m grid.</p>
+        <canvas id="ch5cv" width="720" height="540" role="img" aria-label="Top-down voxel rendering of a room at the selected voxel size"></canvas>
+        <label class="slider-label" for="ch5v">Voxel size</label>
+        <input id="ch5v" type="range" min="1" max="20" step="1" value="2" />
+        <div class="readouts">
+          <span>voxel <b id="ch5vox">2 cm</b></span>
+          <span>dense grid <b id="ch5mem">150 MB</b></span>
+          <span id="ch5leg" class="good">chair leg resolved</span>
+        </div>
+        <p class="note">Memory scales with 1/v³. Somewhere past 5 cm the leg flickers back — that’s <strong>aliasing, not resolution</strong>: a voxel centre happened to land inside it.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 6 ================= -->
+  <section class="chapter" id="ch6" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>6</div>
+      <div>
+        <h2>Theoretical Properties</h2>
+        <p class="ep-title">Episode: <em>“Chapter 6 — What SLAM Can and Cannot Know”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 6 — What SLAM Can and Cannot Know</div>
+        <div class="d">9 min 12 s · Published Dec 18, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a7d62c0d-8b81-483d-81a2-7a74f617286a.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep6.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a7d62c0d-8b81-483d-81a2-7a74f617286a.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Relative measurements — odometry, loop closures, bearing observations — constrain how states relate to each other, but say nothing about where the whole map sits in the world. That unconstrained direction is the <strong>gauge freedom</strong>, and it shapes everything from covariance to consistency.</p>
+        <ul>
+          <li><strong>Gauge freedom is a convention, not information.</strong> Metric 3D SLAM has six unobservable degrees — where the map sits and how it is oriented; monocular SLAM adds a seventh, scale. Anchoring a pose or frame fixes the gauge by choice, not by measurement.</li>
+          <li><strong>Observability can be weak, not just absent.</strong> Small eigenvalues of the information matrix amplify noise along barely-constrained directions, so the trajectory you drive is part of the measurement design.</li>
+          <li><strong>The Cramér–Rao bound is the floor.</strong> No unbiased estimator beats the inverse Fisher information; if your covariance claims less, the estimator — not the bound — is wrong.</li>
+          <li><strong>Consistency is earned in the linearization.</strong> EKF-SLAM grows overconfident when Jacobians are evaluated at inconsistent points, gaining phantom information along unobservable directions. First-estimates Jacobian discipline and NEES-style checks keep reported uncertainty honest.</li>
+          <li><strong>Convergence has a basin.</strong> Nonlinear least squares only finds the right optimum from a good enough start; outside the basin of attraction, more iterations just polish the wrong answer.</li>
+          <li><strong>Sparse information, dense covariance.</strong> The information matrix inherits the factor graph’s sparsity, while its inverse — the covariance — is generally dense. That asymmetry is why SLAM solvers work in information form.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: the gauge direction</h3>
+        <p class="how">Two positions, x₁ and x₂, one relative measurement x₂ − x₁ with σ = 10 cm. Drag the anchor strength — the prior σ on the gauge coordinate (x₁+x₂)/√2. The ellipse is the 2σ covariance.</p>
+        <canvas id="ch6cv" width="720" height="470" role="img" aria-label="Covariance ellipse for two positions, stretching along the gauge direction as the anchor weakens"></canvas>
+        <label class="slider-label" for="ch6s">Anchor strength (prior σ on the gauge coordinate)</label>
+        <input id="ch6s" type="range" min="-1" max="0.48" step="0.01" value="-0.3" />
+        <div class="readouts">
+          <span>anchor σ <b id="ch6a">0.50 m</b></span>
+          <span>gauge σ <b id="ch6g">0.50 m</b></span>
+          <span>relative σ <b>0.071 m</b> (fixed)</span>
+        </div>
+        <p class="note">Relative measurements add <strong>zero information</strong> along x₁ = x₂. Weaken the anchor and the ellipse stretches along the gauge line — the relative mode never moves.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 7 ================= -->
+  <section class="chapter" id="ch7" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>7</div>
+      <div>
+        <h2>Visual SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 7 — Visual SLAM: Geometry from Bearings Alone”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 7 — Visual SLAM: Geometry from Bearings Alone</div>
+        <div class="d">10 min 37 s · Published Dec 19, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-60ee574a-329a-476b-bc44-b381dd3a8e68.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep7.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-60ee574a-329a-476b-bc44-b381dd3a8e68.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>A camera measures <strong>bearings, not distance</strong>: each pixel says a point lies somewhere along a ray, and nothing about where. Depth appears only when the same point is seen from a second viewpoint — the parallax between the two rays lets you <strong>triangulate</strong> it. Everything in visual SLAM is machinery for doing that reliably, at scale, while moving.</p>
+        <div class="formula">d = fB / Z&nbsp;&nbsp;&nbsp;σ<sub>Z</sub> = Z²σ<sub>d</sub> / (fB)</div>
+        <ul>
+          <li><strong>Reprojection error is the currency.</strong> Project a landmark into a camera and compare with where it was actually seen, in pixels. Bundle adjustment jointly refines camera poses and 3D points to minimize that error — Chapter 1’s factor graph, wearing a camera.</li>
+          <li><strong>Feature-based vs direct.</strong> Feature methods detect and describe distinctive corners, then match them across frames: sparse, but tolerant of exposure change. Direct methods align raw pixel intensities photometrically: they can use weak texture, but assume brightness constancy and need a good initial guess.</li>
+          <li><strong>Keyframes and covisibility bound the cost.</strong> Only selected frames become permanent state, and frames that observe the same points are linked in a covisibility graph — local bundle adjustment then runs over that neighbourhood instead of the whole history.</li>
+          <li><strong>Monocular scale is unobservable.</strong> One camera cannot tell a small nearby room from a large distant one, so the reconstruction is only defined up to a similarity transform: the seven-degree-of-freedom gauge — six for pose, one for scale. Loop closures in monocular SLAM must correct scale drift too.</li>
+          <li><strong>Stereo and RGB-D buy scale outright.</strong> A known baseline (or a depth sensor) fixes metric scale and gives instant depth, at the price of range — depth uncertainty grows with Z² — plus calibration burden, and for active depth, trouble in bright sunlight.</li>
+          <li><strong>Initialization is a fork in the road.</strong> From two views, a homography explains planar scenes or low parallax, while the essential matrix handles general 3D structure; picking wrong poisons the map from birth. Pure rotation is the degenerate case: no parallax, no translation signal, nothing to triangulate — initialization has to wait for real motion.</li>
+          <li><strong>Place recognition closes the loop.</strong> Appearance-based retrieval proposes “you have been here before,” geometric verification confirms it, and the resulting loop-closure factor redistributes accumulated drift across the trajectory.</li>
+          <li><strong>Failure modes are mostly violated assumptions.</strong> Textureless walls starve feature detectors; motion blur and rolling shutter break the single-instant image model; auto-exposure breaks photometric constancy; moving objects break the static-world assumption; and small calibration errors quietly masquerade as geometry.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: stereo depth gets uncertain quadratically</h3>
+        <p class="how">Definition: a rectified stereo pair, focal length f = 600 px, baseline B = 0.12 m. Disparity d = fB/Z. Drag the point distance Z — a fixed half-pixel matching error (σ<sub>d</sub> = 0.5 px) becomes depth error σ<sub>Z</sub> = Z²σ<sub>d</sub>/(fB).</p>
+        <canvas id="ch7cv" width="720" height="380" role="img" aria-label="Two cameras triangulating a point, with a depth uncertainty band that grows as the point moves farther away"></canvas>
+        <label class="slider-label" for="ch7s">Point distance Z</label>
+        <input id="ch7s" type="range" min="1" max="20" step="0.1" value="2" />
+        <div class="readouts">
+          <span>distance <b id="ch7z">2.0 m</b></span>
+          <span>disparity <b id="ch7d">36.0 px</b></span>
+          <span>depth σ <b id="ch7e">0.028 m</b></span>
+        </div>
+        <p class="note">At 2 m the same half-pixel error costs under 3 cm (σ ≈ <strong>0.028 m</strong>); at 10 m about <strong>0.69 m</strong>; at 20 m about <strong>2.78 m</strong>. The matching did not get worse — the geometry did. That quadratic curve is why stereo is superb nearby and quietly unreliable far away.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- ================= CHAPTER 8 ================= -->
+  <section class="chapter" id="ch8" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>8</div>
+      <div>
+        <h2>LiDAR SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 8 — LiDAR SLAM: Precise Range, Sparse World”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 8 — LiDAR SLAM: Precise Range, Sparse World</div>
+        <div class="d">10 min 32 s · Published Dec 20, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ddcd7fd6-5673-4a1e-b493-683d41f4d87d.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep8.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ddcd7fd6-5673-4a1e-b493-683d41f4d87d.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>LiDAR measures <strong>precise but anonymous range</strong>: each return says exactly how far a surface is, and nothing about which point of that surface it hit. There are no descriptors to match, so association is geometric — and the whole pipeline is built around aligning surfaces, not landmarks.</p>
+        <div class="formula">s = 2Z·sin(θ/2),&nbsp;&nbsp;θ = 0.2°</div>
+        <ul>
+          <li><strong>A scan is a sweep over time, not a snapshot.</strong> A spinning sensor collects its points while the platform moves, so the raw cloud is smeared. Deskewing uses per-point timestamps and a motion estimate to refer every point to one common instant.</li>
+          <li><strong>Registration aligns surfaces.</strong> ICP in its point-to-plane form, NDT’s voxel Gaussians, LOAM-style edge and planar features, and scan-to-local-map matching all ask the same question: which rigid transform lays this cloud onto that geometry?</li>
+          <li><strong>Fast odometry, rigid submaps, pose-graph back end.</strong> A high-rate front end tracks motion scan to scan; scans are frozen into rigid submaps; a pose graph over submap poses absorbs loop closures and redistributes drift — Chapter 1’s ledger again.</li>
+          <li><strong>Corridors and tunnels are degenerate.</strong> Along a featureless tube, sliding forward barely changes the alignment cost: the Hessian has a small eigenvalue in that direction, and the estimate drifts along it unless something else constrains it.</li>
+          <li><strong>Place recognition is geometric — and needs verification.</strong> Descriptors like Scan Context can propose “you have been here before” from the shape of a scan alone, but a proposal is not a loop closure until registration confirms it.</li>
+          <li><strong>The failure modes are physical.</strong> Moving objects ghost into the map; rain and fog return points that aren’t surfaces; glass is transparent or mirror-like to the beam; and small calibration or time-sync errors quietly bend every scan the same way.</li>
+          <li><strong>Fixed angular resolution, growing spacing.</strong> Beams leave at fixed angles, so the gap between neighbouring points grows linearly with distance — precise range, sparse world. Try it:</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: precise range, spreading points</h3>
+        <p class="how">Definition: neighbouring beams are separated by a fixed azimuth step θ = 0.2°. On a wall at distance Z, adjacent points sit s = 2Z·sin(θ/2) apart. Drag Z and watch the sampling spread — range stays precise, spatial resolution does not.</p>
+        <canvas id="ch8cv" width="720" height="380" role="img" aria-label="LiDAR beams striking a wall, with point spacing growing as the wall moves farther away"></canvas>
+        <label class="slider-label" for="ch8s">Wall distance Z</label>
+        <input id="ch8s" type="range" min="5" max="100" step="1" value="10" />
+        <div class="readouts">
+          <span>distance <b id="ch8z">10 m</b></span>
+          <span>point spacing <b id="ch8p">3.5 cm</b></span>
+          <span>points across a 1.8 m person <b id="ch8n">52</b></span>
+        </div>
+        <p class="note">At 10 m spacing is about <strong>3.5 cm</strong>; at 50 m about <strong>17.5 cm</strong>; at 100 m about <strong>34.9 cm</strong>. Vertically it is usually worse: 64 beams over 30° is roughly 0.48° between rows. Far away, thin objects fall between beams — that is the LiDAR bargain.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ================= CHAPTER 9 ================= -->
+  <section class="chapter" id="ch9" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>9</div>
+      <div>
+        <h2>Radar SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 9 — Radar SLAM: Sharp in Range, Blurry in Angle”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 9 — Radar SLAM: Sharp in Range, Blurry in Angle</div>
+        <div class="d">8 min 16 s · Published Dec 21, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-49636863-87b1-4bd7-bc10-ecc857469d71.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep9.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-49636863-87b1-4bd7-bc10-ecc857469d71.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Radar measures range superbly and angle poorly — and that asymmetry is the whole chapter. An FMCW chirp turns the beat frequency of the returning echo into distance, while a compact antenna array can only form a beam a few degrees wide. A detection is therefore a <strong>wedge with anisotropic uncertainty</strong>, not a dot.</p>
+        <div class="formula">ΔR = c/(2B) ≈ 0.15 m at B = 1 GHz</div>
+        <ul>
+          <li><strong>Bandwidth sets range resolution.</strong> At 1 GHz of chirp bandwidth, two reflectors about 15 cm apart in range separate cleanly — at every distance, near or far.</li>
+          <li><strong>Beamwidth sets cross-range footprint, and it grows.</strong> With a 2° azimuth beam, the footprint is 2R·tan(1°): about 0.35 m at 10 m, 1.75 m at 50 m, 3.49 m at 100 m. Sharp in range, blurry in angle — estimators should carry that wedge-shaped covariance, not a circular one.</li>
+          <li><strong>Doppler gives radial velocity for free.</strong> Each detection carries its closing speed, so a single scan can yield ego-velocity — once aliasing is handled and genuinely moving objects are rejected from the fit.</li>
+          <li><strong>The failure modes are structured.</strong> Multipath bounces create ghost objects in plausible-looking places, and speckle makes weak detections flicker in and out between scans.</li>
+          <li><strong>Radar’s value is robustness plus velocity.</strong> It keeps working in rain, fog, and darkness that defeat cameras and degrade LiDAR — which is why it earns its place fused with IMU, camera, and LiDAR geometry rather than replacing them.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: sharp in range, blurry in angle</h3>
+        <p class="how">Definition: one detection from a radar with a fixed 2° azimuth beamwidth and 1 GHz bandwidth. Range resolution is c/(2B) ≈ 0.15 m at every distance; the cross-range footprint is 2R·tan(1°), growing linearly with target range R. Drag R.</p>
+        <svg id="ch9svg" viewBox="0 0 720 260" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Radar wedge widening with target range, with the cross-range cell marked at the target">
+          <polygon id="ch9wedge" fill="rgba(230,140,40,.32)" stroke="rgba(230,140,40,.9)" stroke-width="2" points="70,130 470,42 470,218" />
+          <line id="ch9cell" x1="470" y1="42" x2="470" y2="218" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
+          <circle cx="70" cy="130" r="9" fill="var(--muted)" />
+          <text x="70" y="168" font-size="21" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">radar</text>
+          <text id="ch9tlabel" x="470" y="34" font-size="21" font-weight="600" text-anchor="middle" fill="var(--amber)" font-family="IBM Plex Sans, sans-serif">target at 50 m</text>
+        </svg>
+        <label class="slider-label" for="ch9r">Target range R</label>
+        <input id="ch9r" type="range" min="5" max="150" step="1" value="50" />
+        <div class="readouts">
+          <span>range <b id="ch9rv">50 m</b></span>
+          <span>cross-range footprint <b id="ch9foot">1.75 m</b></span>
+          <span>range resolution <b>0.15 m</b></span>
+          <span>footprint ÷ resolution <b id="ch9ratio">11.6×</b></span>
+        </div>
+        <p class="note">At 10 m the footprint is ≈<strong>0.35 m</strong>; at 100 m ≈<strong>3.49 m</strong> — while range resolution never moves from 0.15 m. A radar detection is a wedge, not a dot.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ================= CHAPTER 10 ================= -->
+  <section class="chapter" id="ch10" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>10</div>
+      <div>
+        <h2>Event-based SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 10 — Event-based SLAM: The Camera That Reports Change”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 10 — Event-based SLAM: The Camera That Reports Change</div>
+        <div class="d">9 min 40 s · Published Dec 22, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0cee7218-6450-4d60-959c-bf83161bc994.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep10.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0cee7218-6450-4d60-959c-bf83161bc994.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>An event camera has no frames and no shutter. Each pixel watches its own brightness and fires an <strong>ON or OFF event</strong> the moment the log intensity has changed by more than a contrast threshold — asynchronously, with microsecond timestamps. The output is a sparse stream of changes, not a stack of images.</p>
+        <div class="formula">event e = (x, y, t, p) when |log I(x,y,t) − log I(x,y,t<sub>ref</sub>)| ≥ C</div>
+        <ul>
+          <li><strong>No exposure, no motion blur.</strong> With no integration window to smear across, fast edges stay sharp; the sensor also offers very high dynamic range, and static scenes cost almost no data because nothing fires.</li>
+          <li><strong>Representations rebuild structure from the stream.</strong> Event frames accumulate counts over a window, time surfaces encode how recently each pixel fired, and spatiotemporal voxel grids bin events in (x, y, t) for learning-based pipelines.</li>
+          <li><strong>Contrast maximization turns sharpness into the objective.</strong> Warp events by a hypothesized motion: the correct motion aligns them into crisp edges, the wrong one smears them — so maximize the contrast of the warped image.</li>
+          <li><strong>Continuous-time trajectories fit naturally.</strong> A spline pose queried at each event’s exact timestamp, fused with an IMU, uses the timing instead of rounding it to frame boundaries. Monocular scale ambiguity, however, remains — events don’t fix that.</li>
+          <li><strong>The failure modes are its own.</strong> Silence when the camera is still or the scene is textureless, threshold mismatch between pixels, background-activity noise, hot pixels firing constantly, a refractory period after each event, and bandwidth saturation when everything moves at once.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: no exposure, no blur</h3>
+        <p class="how">Definition: one edge sweeping across the image at speed v pixels/second. A frame camera with a fixed 10 ms exposure smears it over blur = v × 0.01 s. An event camera has no exposure window; the edge crosses a single pixel in 1/v seconds and each crossing can be timestamped as it happens. Drag v.</p>
+        <svg id="ch10svg" viewBox="0 0 720 260" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Frame camera blur band widening with edge speed, against a sharp event-camera edge line">
+          <text x="70" y="44" font-size="21" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">frame camera: smeared edge (10 ms exposure)</text>
+          <rect id="ch10blur" x="70" y="60" width="29" height="44" fill="rgba(230,140,40,.35)" stroke="rgba(230,140,40,.9)" stroke-width="2" />
+          <text x="70" y="152" font-size="21" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">event camera: edge reported at crossing time</text>
+          <line id="ch10edge" x1="85" y1="168" x2="85" y2="224" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
+        </svg>
+        <label class="slider-label" for="ch10v">Edge speed v</label>
+        <input id="ch10v" type="range" min="100" max="20000" step="100" value="1000" />
+        <div class="readouts">
+          <span>edge speed <b id="ch10vv">1,000 px/s</b></span>
+          <span>frame blur v × 0.01 s <b id="ch10blurv">10 px</b></span>
+          <span>event pixel-crossing time 1/v <b id="ch10cross">1.00 ms</b></span>
+          <span>edge travel between 30 fps frames <b id="ch10disp">33 px</b></span>
+        </div>
+        <p class="note">At 1,000 px/s the frame blur is <strong>10 px</strong> and the crossing time is <strong>1 ms</strong>. At 10,000 px/s the blur is <strong>100 px</strong> while the crossing time shrinks to <strong>0.1 ms</strong>. The event camera trades appearance for time.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ================= CHAPTER 11 ================= -->
+  <section class="chapter" id="ch11" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>11</div>
+      <div>
+        <h2>Inertial Odometry</h2>
+        <p class="ep-title">Episode: <em>“Chapter 11 — Inertial Odometry: The Fast Witness with a Wandering Memory”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 11 — Inertial Odometry: The Fast Witness with a Wandering Memory</div>
+        <div class="d">9 min 26 s · Published Dec 23, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-719774d3-9770-4b00-b072-362f48bf1975.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep11.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-719774d3-9770-4b00-b072-362f48bf1975.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>An IMU is the fastest witness in the system — hundreds of measurements a second, no dependence on light or texture — with a wandering memory. A gyroscope measures angular velocity; an accelerometer measures <strong>specific force</strong>: acceleration minus gravity. Resting on a table it reads about <strong>9.8 m/s² upward</strong>, because the table’s normal force is exactly what it senses. In free fall it reads zero.</p>
+        <div class="formula">position error from accel bias b: ½·b·t²</div>
+        <ul>
+          <li><strong>Double integration punishes small lies.</strong> Integrate acceleration twice and a constant bias b becomes position error ½·b·t². Worse, a gyro bias tilts the estimated gravity direction, leaking a fraction of g into horizontal acceleration — that error grows roughly as <strong>t³</strong>.</li>
+          <li><strong>Biases are states, not constants.</strong> Accelerometer and gyro biases wander with temperature and time, so estimators carry them as online-estimated <strong>random-walk states</strong>, corrected whenever another sensor disagrees.</li>
+          <li><strong>Preintegration tames the rate.</strong> Hundreds of IMU samples between two keyframes are compressed into one relative-motion factor (with its covariance and bias Jacobians), so the optimizer sees a sparse graph instead of a sample per node.</li>
+          <li><strong>Filtering vs optimization.</strong> MSCKF-style filters keep a sliding window of past camera poses and marginalize features out; optimization-based visual-inertial systems keep keyframes and relinearize. Same physics, different bookkeeping.</li>
+          <li><strong>Loosely vs tightly coupled.</strong> Loose coupling fuses finished pose estimates; tight coupling puts raw visual residuals and IMU factors in one estimator, so each measurement constrains the state directly.</li>
+          <li><strong>What vision + IMU can know.</strong> The accelerometer’s sense of gravity fixes roll, pitch, and metric scale — monocular scale ambiguity dies. Yaw about gravity and global position remain <strong>gauge freedom</strong>: unobservable, fixed by convention.</li>
+          <li><strong>Initialization and calibration decide the start.</strong> Visual-inertial initialization must recover velocity, gravity direction, scale, and biases before the estimator can run; camera–IMU extrinsics and time offset, if wrong, masquerade as motion.</li>
+          <li><strong>Know your noise: Allan variance.</strong> A long static log, plotted as deviation vs averaging time, separates white noise, bias instability, and random walk — the numbers that set the estimator’s process noise.</li>
+          <li><strong>Failure modes are physical.</strong> Vibration rectifies into false acceleration, shocks saturate the sensors’ range, and temperature swings drag the biases — the fast witness testifies confidently about all of it.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: double integration — tiny bias, runaway position</h3>
+        <p class="how">Definition: an accelerometer with a constant bias b (in milli-g; 1 mg = 0.00981 m/s²), integrated with no corrections from any other sensor. Velocity error grows as b·t and position error as ½·b·t². This isolates the bias term only; gyro bias and gravity leakage make real drift grow even faster (~t³). Drag both sliders.</p>
+        <svg id="ch11svg" viewBox="0 0 720 230" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Position error curve ½·b·t² over 60 seconds, auto-scaled, with the current integration time marked">
+          <text x="24" y="36" font-size="21" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">position error ½·b·t² over 60 s (auto-scaled)</text>
+          <polyline id="ch11curve" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linejoin="round" points="" />
+          <circle id="ch11dot" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="3" />
+        </svg>
+        <label class="slider-label" for="ch11b">Accelerometer bias b</label>
+        <input id="ch11b" type="range" min="0.1" max="10" step="0.1" value="1" />
+        <label class="slider-label" for="ch11t">Integration time t</label>
+        <input id="ch11t" type="range" min="1" max="60" step="1" value="10" />
+        <div class="readouts">
+          <span>bias <b id="ch11bv">1.0 mg</b> (<b id="ch11acc">0.0098 m/s²</b>)</span>
+          <span>time <b id="ch11tv">10 s</b></span>
+          <span>velocity error b·t <b id="ch11vel">0.10 m/s</b></span>
+          <span>position error ½·b·t² <b id="ch11pos">0.49 m</b></span>
+        </div>
+        <p class="note">At 1 mg the error is <strong>0.49 m after 10 s</strong> but <strong>17.7 m after 60 s</strong>. At 5 mg and 30 s it is already <strong>22.1 m</strong>. That quadratic bend is why an IMU needs another sensor to arrest its drift.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 12 ================= -->
+  <section class="chapter" id="ch12" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>12</div>
+      <div>
+        <h2>Leg Odometry</h2>
+        <p class="ep-title">Episode: <em>“Chapter 12 — Leg Odometry: Trusting the Foot That Stands Still”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 12 — Leg Odometry: Trusting the Foot That Stands Still</div>
+        <div class="d">10 min 25 s · Published Dec 24, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0d526809-2fee-4fab-a7cb-621c7a99451c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep12.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0d526809-2fee-4fab-a7cb-621c7a99451c.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>A legged robot carries its own ruler. If the foot planted on the ground truly <strong>stands still in the world</strong>, then however fast that foot moves relative to the body, the body must be moving the opposite way — body velocity falls out of joint angles alone.</p>
+        <div class="formula">v<sub>body</sub> = − J(q) · q̇ &nbsp;(stance foot assumed fixed)</div>
+        <ul>
+          <li><strong>Kinematics is the sensor.</strong> Forward kinematics gives the stance foot’s position relative to the body; the Jacobian J(q) turns joint rates q̇ into foot velocity, and negating it gives body velocity. Integrate, and you have odometry.</li>
+          <li><strong>Proprioception sees in the dark.</strong> Joint encoders, torque/force/contact sensing, and the IMU need no light, texture, or features — leg odometry keeps working in darkness, dust, and featureless places where cameras and LiDAR struggle.</li>
+          <li><strong>The errors are systematic, not random.</strong> Contact-detection mistakes, foot slip, deformable terrain, and calibration errors all bias the same way step after step, so drift grows with distance travelled rather than averaging out.</li>
+          <li><strong>Feet as temporary landmarks.</strong> A contact foot can enter the estimator as a landmark state for the duration of stance, and invariant filtering (on the symmetry group of the dynamics) keeps the estimator consistent where naive linearization invents information.</li>
+          <li><strong>Gravity anchors tilt, nothing anchors yaw.</strong> Roll and pitch are observable from the gravity direction; absolute position and yaw are not — they remain gauge freedom, fixed only by convention or another sensor.</li>
+          <li><strong>Backbone, not the whole skeleton.</strong> Leg odometry is the high-rate backbone that carries the estimate between corrections; LiDAR or visual SLAM supplies the absolute fixes that arrest its drift.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: slip — a slightly wrong ruler</h3>
+        <p class="how"><strong>Definition:</strong> each step has a nominal stride of 0.60 m. Leg odometry assumes the stance foot never moves, so it reports the full stride. The slip fraction is the share of each stride lost to the foot sliding, so the true stride is 0.60 × (1 − slip). Estimated distance = steps × 0.60 m; true distance = estimated × (1 − slip). Drag both sliders.</p>
+        <svg id="ch12svg" viewBox="0 0 720 150" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Estimated versus true distance bars">
+          <text x="16" y="30" font-size="19" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">estimated distance (odometry)</text>
+          <rect id="ch12barEst" x="16" y="40" width="344" height="24" rx="4" fill="var(--accent)"/>
+          <text x="16" y="98" font-size="19" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">true distance travelled</text>
+          <rect id="ch12barTrue" x="16" y="108" width="327" height="24" rx="4" fill="var(--amber)"/>
+        </svg>
+        <label class="slider-label" for="ch12s">Slip fraction</label>
+        <input id="ch12s" type="range" min="0" max="20" step="0.5" value="5" />
+        <label class="slider-label" for="ch12n">Steps</label>
+        <input id="ch12n" type="range" min="10" max="200" step="10" value="100" />
+        <div class="readouts">
+          <span>slip <b id="ch12sv">5%</b></span>
+          <span>steps <b id="ch12nv">100</b></span>
+          <span>estimated <b id="ch12est">60.0 m</b></span>
+          <span>true <b id="ch12tru">57.0 m</b></span>
+          <span>accumulated error <b id="ch12err">3.0 m</b></span>
+        </div>
+        <p class="note">At 5% slip over 100 steps the odometry reports <strong>60.0 m</strong> while the robot covered <strong>57.0 m</strong> — a <strong>3.0 m</strong> error with no sensor malfunction. At 10% slip the same walk gives a <strong>6.0 m</strong> error. Slip is a scale error, so the error grows in proportion to distance travelled.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 13 ================= -->
+  <section class="chapter" id="ch13" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>13</div>
+      <div>
+        <h2>Boosting SLAM with Deep Learning</h2>
+        <p class="ep-title">Episode: <em>“Chapter 13 — Boosting SLAM with Deep Learning: Priors That Learned to See”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 13 — Boosting SLAM with Deep Learning: Priors That Learned to See</div>
+        <div class="d">8 min 13 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c0db8112-839d-4c9c-bf64-a36fcb540088.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep13.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c0db8112-839d-4c9c-bf64-a36fcb540088.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Deep learning enters SLAM as <strong>learned measurements and priors inside the existing factor graph</strong> — not as a replacement for geometry. The network proposes; the estimator still disposes.</p>
+        <div class="formula">fused = w · prior + (1 − w) · geometry</div>
+        <ul>
+          <li><strong>Learned features see where hand-crafted ones starve.</strong> Learned detectors/descriptors and attention-based matching hold up in low texture, motion blur, and wide viewpoint change — exactly where classical matching gives up.</li>
+          <li><strong>Monocular depth is a prior, not a measurement.</strong> Learned depth and depth completion fill in what geometry cannot see, but under domain shift they can be <strong>systematically biased</strong> — wrong the same way, every frame, so the error doesn’t average out.</li>
+          <li><strong>Place recognition proposes, geometry disposes.</strong> Learned global descriptors nominate loop-closure candidates; geometric verification still decides whether the closure factor enters the graph.</li>
+          <li><strong>Semantics flags what to ignore.</strong> Segmentation marks dynamic objects — people, cars — so their points never become landmarks the static-world estimator has to explain.</li>
+          <li><strong>The design rule:</strong> weight every learned output by its <strong>demonstrated uncertainty</strong>, and keep a geometric referee on the field.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: how much should you trust the learned prior?</h3>
+        <p class="how"><strong>Definition:</strong> a point’s true depth is 10.0 m. Geometry estimates 10.4 m (0.4 m of noise). A learned depth prior predicts 10.0 m plus a bias; under domain shift that bias can be large. The fused estimate is weight × prior + (1 − weight) × geometry, where the weight is how much the estimator trusts the prior. Drag both sliders.</p>
+        <svg id="ch13svg" viewBox="0 0 720 170" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="True, geometric, prior, and fused depth markers on a depth axis">
+          <line x1="40" y1="128" x2="680" y2="128" stroke="var(--faint)" stroke-width="2" />
+          <g font-size="19" fill="var(--faint)" font-family="IBM Plex Mono, monospace" text-anchor="middle">
+            <text x="146.7" y="156">8 m</text>
+            <text x="253.3" y="156">9 m</text>
+            <text x="360" y="156">10 m</text>
+            <text x="466.7" y="156">11 m</text>
+            <text x="573.3" y="156">12 m</text>
+          </g>
+          <line id="ch13mTrue" x1="360" x2="360" y1="18" y2="128" stroke="var(--green)" stroke-width="4" stroke-linecap="round" />
+          <line id="ch13mGeom" x1="402.7" x2="402.7" y1="44" y2="128" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+          <line id="ch13mPrior" x1="253.3" x2="253.3" y1="70" y2="128" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" />
+          <line id="ch13mFused" x1="328" x2="328" y1="18" y2="128" stroke="rgba(200,60,160,.95)" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--green)"></i>True depth 10.0 m</span>
+          <span><i class="swatch" style="background:var(--accent)"></i>Geometry 10.4 m</span>
+          <span><i class="swatch" style="background:var(--amber)"></i>Learned prior</span>
+          <span><i class="swatch" style="background:rgba(200,60,160,.95)"></i>Fused estimate</span>
+        </div>
+        <label class="slider-label" for="ch13w">Weight on learned prior</label>
+        <input id="ch13w" type="range" min="0" max="100" step="5" value="50" />
+        <label class="slider-label" for="ch13b">Prior bias (domain shift)</label>
+        <input id="ch13b" type="range" min="-2" max="2" step="0.1" value="-1" />
+        <div class="readouts">
+          <span>weight <b id="ch13wv">50%</b></span>
+          <span>bias <b id="ch13bv">−1.0 m</b></span>
+          <span>learned prior <b id="ch13prior">9.00 m</b></span>
+          <span>fused estimate <b id="ch13fused">9.70 m</b></span>
+          <span>fused error <b id="ch13err">0.30 m</b></span>
+        </div>
+        <p class="note" id="ch13verdict">The prior is helping: fused error is below the 0.40 m geometry-only error.</p>
+        <p class="note">At 50% weight with a −1 m prior bias, fusion gives <strong>9.70 m</strong> — a <strong>0.30 m</strong> error, better than geometry alone. At 90% weight it gives <strong>9.14 m</strong>, a <strong>0.86 m</strong> error: the prior now drags a decent measurement toward its own bias. Weight learned outputs by demonstrated uncertainty, not enthusiasm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 14 ================= -->
+  <section class="chapter" id="ch14" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>14</div>
+      <div>
+        <h2>Map Representations with Differentiable Volume Rendering</h2>
+        <p class="ep-title">Episode: <em>“Chapter 14 — Differentiable Volume Rendering: The Map That Renders Itself”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 14 — Differentiable Volume Rendering: The Map That Renders Itself</div>
+        <div class="d">8 min 24 s · Published Dec 26, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a0f53217-2b27-403a-962b-d9c6d3471d20.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep14.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>The map stops being a set of surfaces and becomes a <strong>field</strong>: at every point in space, a density (how much matter the ray meets) and a colour. NeRFs store that field in a neural network, hash grids in learned feature tables, 3D Gaussians as a cloud of soft ellipsoids — but the rendering equation they share is the same.</p>
+        <div class="formula">opacity α = 1 − e<sup>−σL</sup> &nbsp;·&nbsp; transmittance T = e<sup>−σL</sup></div>
+        <ul>
+          <li><strong>Alpha compositing along the ray.</strong> Each sample along a camera ray contributes its colour weighted by its opacity and by the <strong>transmittance</strong> — the light that survived everything in front of it. The rendered pixel is that weighted sum, and every step of it is differentiable.</li>
+          <li><strong>Rendered depth can be a phantom.</strong> Depth read off the field is an <em>expected</em> termination depth. Spread the density along the ray and the expectation lands in empty space, where no surface exists — try it in the demo.</li>
+          <li><strong>Gradients join tracking and mapping.</strong> A photometric error at a pixel backpropagates into the field <em>and</em> into the camera pose that cast the ray, so pose refinement and map building become one optimization instead of two alternating ones.</li>
+          <li><strong>SLAM is not offline rendering.</strong> Neural rendering usually assumes known poses and a finished dataset; SLAM must build the field incrementally, from unknown poses, while deciding where to look next — errors compound instead of averaging out.</li>
+          <li><strong>Shape–radiance ambiguity.</strong> Many fields render the same images: density can smear, colour can compensate. Regularizers and depth anchors are what keep the field honest about geometry.</li>
+          <li><strong>Loop closure and extraction are awkward.</strong> A field has no landmarks to re-recognize and no surface to hand a planner until you extract one — and the extracted mesh is only as good as the density threshold you choose.</li>
+          <li><strong>The caution:</strong> a field optimized to render well is <strong>evidence about geometry, not geometry itself</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: when is rendered depth a phantom?</h3>
+        <p class="how"><strong>Definition:</strong> a camera ray crosses a uniform-density slab starting 2 m away (1 m thick by default, so the slab spans 2–3 m), with a background surface at 6 m. The slab’s opacity is 1 − e<sup>−σL</sup>, where σ is density and L is thickness. Rendered depth is the <em>expected</em> ray-termination depth: density-weighted inside the slab, plus the remaining transmittance landing on the background. Drag both sliders.</p>
+        <svg id="ch14svg" viewBox="0 0 720 170" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Slab, background, and expected-depth markers along the ray">
+          <line x1="40" y1="128" x2="680" y2="128" stroke="var(--faint)" stroke-width="2" />
+          <rect id="ch14slab" x="236.9" y="34" width="98.5" height="94" fill="rgba(230,140,40,.45)" />
+          <line id="ch14mBg" x1="630.8" x2="630.8" y1="34" y2="128" stroke="rgba(40,160,230,.95)" stroke-width="4" stroke-linecap="round" />
+          <line id="ch14mExp" x1="493.9" x2="493.9" y1="18" y2="128" stroke="rgba(200,60,160,.95)" stroke-width="4" stroke-linecap="round" />
+          <g font-size="19" fill="var(--faint)" font-family="IBM Plex Mono, monospace" text-anchor="middle">
+            <text x="40" y="156">0 m</text>
+            <text x="236.9" y="156">2 m</text>
+            <text x="433.8" y="156">4 m</text>
+            <text x="630.8" y="156">6 m</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i class="swatch" style="background:rgba(230,140,40,.8)"></i>Density slab</span>
+          <span><i class="swatch" style="background:rgba(40,160,230,.95)"></i>Background at 6 m</span>
+          <span><i class="swatch" style="background:rgba(200,60,160,.95)"></i>Expected (rendered) depth</span>
+        </div>
+        <div class="colour-swatch" id="ch14swatch" role="img" aria-label="Rendered pixel colour: orange slab blended over blue background" style="background:rgb(115,152,155)"></div>
+        <label class="slider-label" for="ch14s">Slab density σ</label>
+        <input id="ch14s" type="range" min="0" max="5" step="0.1" value="0.5" />
+        <label class="slider-label" for="ch14l">Slab thickness L</label>
+        <input id="ch14l" type="range" min="0.2" max="2" step="0.1" value="1" />
+        <div class="readouts">
+          <span>σ = <b id="ch14sv">0.5 /m</b></span>
+          <span>L = <b id="ch14lv">1.0 m</b></span>
+          <span>slab opacity <b id="ch14op">39.3%</b></span>
+          <span>background still visible <b id="ch14bg">60.7%</b></span>
+          <span>expected depth <b id="ch14exp">4.61 m</b></span>
+        </div>
+        <p class="note" id="ch14verdict">The expected depth sits in empty space between the slab and the background — a phantom no surface occupies.</p>
+        <p class="note">Verified numbers at L = 1 m: σ = 0.5/m gives <strong>39.3%</strong> opacity and <strong>4.61 m</strong> expected depth — neither the slab (2–3 m) nor the background (6 m). At σ = 2/m, opacity is <strong>86.5%</strong> and expected depth <strong>2.84 m</strong>; at σ = 5/m, <strong>99.3%</strong> and <strong>2.22 m</strong>, near the slab’s front face. The swatch is the rendered pixel: orange slab blended over blue background by exactly that opacity.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 15 ================= -->
+  <section class="chapter" id="ch15" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>15</div>
+      <div>
+        <h2>Dynamic and Deformable SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 15 — Dynamic and Deformable SLAM: When the World Won’t Sit Still”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 15 — Dynamic and Deformable SLAM: When the World Won’t Sit Still</div>
+        <div class="d">8 min 34 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4e77dd33-8003-4f19-9cca-1c8aabb1e246.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep15.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Classical SLAM assumes a <strong>static world</strong> — not because the world is static, but because the assumption is a <strong>modelling choice</strong> that makes estimation tractable: every measurement then constrains the same unchanging map. People, vehicles, doors, and soft tissue all violate it, each in a different way.</p>
+        <div class="formula">naive mean bias = f·v &nbsp;·&nbsp; median bias = 0 while f &lt; 50%</div>
+        <ul>
+          <li><strong>Rigid dynamic vs deformable.</strong> A walking person or a car moves as (roughly) one rigid body with its own pose trajectory; cloth, skin, and a beating heart <em>deform</em> — no single rigid transform describes them, so the state itself has to bend.</li>
+          <li><strong>Motion segmentation is entangled with ego-motion.</strong> Deciding which points move requires knowing how the camera moved, and estimating camera motion requires knowing which points are still. Robust estimators break the circle only while the static points are the majority — past 50%, the moving crowd <em>is</em> the consensus (try it in the demo).</li>
+          <li><strong>Remove, or model?</strong> The cheap answer is to detect dynamic points and throw them away, keeping a clean static map. The richer answer gives each moving object its own state — pose, velocity, extent — so the system predicts where things are going instead of merely not being fooled by them.</li>
+          <li><strong>Deformation graphs.</strong> For non-rigid scenes, sparse control nodes carry local rigid transforms and every point follows a blend of its nearby nodes. An <strong>as-rigid-as-possible</strong> regularizer penalizes stretching, so the surface can bend smoothly without tearing or collapsing.</li>
+          <li><strong>Lifelong maps go stale.</strong> A map built once accumulates <strong>ghost obstacles</strong> — the parked car that left, the chair that moved — and misses what arrived. Map freshness (when was this last seen? how fast does confidence decay?) becomes part of the state, not an afterthought.</li>
+          <li><strong>The layered map.</strong> The practical synthesis keeps separate layers — a stable <strong>static</strong> layer for localization, a <strong>dynamic</strong> layer of tracked rigid objects, and a <strong>deformable</strong> layer where surfaces bend — each updated at its own rate and trusted to its own degree.</li>
+          <li><strong>The caution:</strong> “static” is a decision the estimator makes, and when the majority walks away, it can decide wrong with complete confidence.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: when does the majority walk away?</h3>
+        <p class="how"><strong>Definition:</strong> tracked points are observed for 1 second. Static-background points report 0 m displacement; a fraction <em>f</em> of the points sit on a person walking at speed <em>v</em>, so they report <em>v</em> × 1 s. A naive estimator averages all displacements (bias = <em>f·v</em>); a robust estimator takes the median. Drag both sliders.</p>
+        <svg id="ch15svg" viewBox="0 0 720 110" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Static and moving point shares, with the 50 percent breakdown point marked">
+          <rect id="ch15barStatic" x="20" y="26" width="544" height="34" fill="rgba(40,160,230,.75)" />
+          <rect id="ch15barDyn" x="564" y="26" width="136" height="34" fill="rgba(230,140,40,.85)" />
+          <line x1="360" y1="14" x2="360" y2="72" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <g font-size="19" fill="var(--faint)" font-family="IBM Plex Mono, monospace" text-anchor="middle">
+            <text x="20" y="96">0%</text>
+            <text x="360" y="96">50% breakdown</text>
+            <text x="700" y="96">100%</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i class="swatch" style="background:rgba(40,160,230,.75)"></i>Static points</span>
+          <span><i class="swatch" style="background:rgba(230,140,40,.85)"></i>Points on the moving person</span>
+        </div>
+        <label class="slider-label" for="ch15f">Fraction of points on the moving person</label>
+        <input id="ch15f" type="range" min="0" max="90" step="1" value="20" />
+        <label class="slider-label" for="ch15v">Person’s speed</label>
+        <input id="ch15v" type="range" min="0.2" max="3" step="0.1" value="1.4" />
+        <div class="readouts">
+          <span>f = <b id="ch15fv">20%</b></span>
+          <span>v = <b id="ch15vv">1.4 m/s</b></span>
+          <span>naive mean bias <b id="ch15naive">0.28 m</b></span>
+          <span>robust median bias <b id="ch15med">0.00 m</b></span>
+          <span>median believes the <b id="ch15who">background</b></span>
+        </div>
+        <p class="note" id="ch15verdict">The moving points are outvoted: robust estimation ignores them without needing to know which they are.</p>
+        <p class="note">Verified numbers at the defaults (20% moving points, 1.4 m/s): the naive average is biased by <strong>0.28 m</strong> while the median is exactly <strong>0.00 m</strong>. Push the fraction past 50% and the median flips to the person’s full <strong>1.4 m</strong> displacement — a coherent majority in motion is indistinguishable from the camera moving the other way.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CHAPTER 16 ================= -->
+  <section class="chapter" id="ch16" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>16</div>
+      <div>
+        <h2>Metric-Semantic SLAM</h2>
+        <p class="ep-title">Episode: <em>“Chapter 16 — Metric-Semantic SLAM: A Map That Knows What Things Are”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 16 — Metric-Semantic SLAM: A Map That Knows What Things Are</div>
+        <div class="d">9 min 35 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e3efbe74-ce4c-4da5-991f-ab4e27b36828.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep16.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>A purely metric map knows <strong>where</strong> surfaces are, but not <strong>what</strong> they are. <strong>Metric-semantic SLAM</strong> fuses the two: every voxel, point, or object in the geometric map also carries a semantic label — chair, table, wall, door — so the robot can plan around meanings, not just obstacles, and answer questions like “where is a chair?” from the map itself.</p>
+        <div class="formula">posterior ∝ p<sup>n</sup> / (p<sup>n</sup> + (1−p)<sup>n</sup>) &nbsp;·&nbsp; n agreeing views, per-view accuracy p</div>
+        <ul>
+          <li><strong>Lifting 2D labels into 3D.</strong> Semantics usually arrive as a 2D segmentation of an image. Depth and the estimated camera pose project each labelled pixel onto a 3D point or voxel — so label quality inherits every error in depth, pose, and calibration, and labels bleed across object boundaries where depth jumps.</li>
+          <li><strong>Store probabilities, not verdicts.</strong> A voxel keeps a distribution over classes, updated view by view with <strong>Bayesian fusion</strong> (log-odds or Dirichlet counts). One glimpse of “chair” is a hint; many agreeing views sharpen it into confidence — the demo below shows how fast.</li>
+          <li><strong>Correlated errors break the maths.</strong> Bayesian fusion assumes views are independent, but the same network looking from nearly the same angle repeats the same bias. The map then becomes <strong>certain and wrong</strong>: confidence grows with view count while the underlying mistake never gets a chance to be corrected.</li>
+          <li><strong>Voxel-level vs object-level meaning.</strong> Per-voxel labels are flexible and handle unknown shapes, but they are noisy and memory-hungry. Object-level maps store one label, pose, and extent per thing — compact and queryable, but they must first decide where one object ends and the next begins.</li>
+          <li><strong>Semantics constraining geometry.</strong> Meaning flows back the other way too: a tabletop should be planar, a door should swing on a hinge, and recognising the same labelled object helps data association and loop closure. Labels become priors that make the geometry estimate itself better.</li>
+          <li><strong>Open-vocabulary embeddings.</strong> Instead of a fixed class list, store a feature vector from a vision–language model in each voxel or object. The map can then be queried in words it was never explicitly trained on — at the cost of far more memory per cell.</li>
+          <li><strong>Semantic staleness.</strong> Geometry goes stale when furniture moves; semantics go stale faster — the chair is still there but is now a laundry pile. Labels need timestamps and decay, so old certainty fades unless the world re-confirms it.</li>
+          <li><strong>The caution:</strong> a semantic map’s confidence is only as honest as its independence assumptions. Agreement is evidence only when the views could have disagreed.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: how fast does a label become “certain”?</h3>
+        <p class="how"><strong>Definition:</strong> a voxel is equally likely to be a chair or a table. A classifier with per-view accuracy <em>p</em> says “chair” on <em>n</em> agreeing views. If the views were independent, the posterior is <em>p<sup>n</sup> / (p<sup>n</sup> + (1−p)<sup>n</sup>)</em>. Drag both sliders.</p>
+        <svg id="ch16svg" viewBox="0 0 720 110" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Chair and table posterior shares after Bayesian fusion of agreeing views">
+          <rect id="ch16barChair" x="20" y="26" width="630.4" height="34" fill="#4c78a8" />
+          <rect id="ch16barTable" x="650.4" y="26" width="49.6" height="34" fill="#f58518" />
+          <line x1="360" y1="14" x2="360" y2="72" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <g font-size="19" fill="var(--faint)" font-family="IBM Plex Mono, monospace" text-anchor="middle">
+            <text x="20" y="96">0%</text>
+            <text x="360" y="96">50%</text>
+            <text x="700" y="96">100%</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i class="swatch" style="background:#4c78a8"></i>Posterior: chair</span>
+          <span><i class="swatch" style="background:#f58518"></i>Posterior: table</span>
+        </div>
+        <label class="slider-label" for="ch16p">Per-view classifier accuracy</label>
+        <input id="ch16p" type="range" min="55" max="95" step="1" value="70" />
+        <label class="slider-label" for="ch16n">Agreeing views</label>
+        <input id="ch16n" type="range" min="1" max="12" step="1" value="3" />
+        <div class="readouts">
+          <span>p = <b id="ch16pv">70%</b></span>
+          <span>n = <b id="ch16nv">3</b></span>
+          <span>posterior <b id="ch16chair">92.7% chair</b></span>
+          <span><b id="ch16table">7.3% table</b></span>
+        </div>
+        <p class="note" id="ch16verdict">Three agreeing views at 70% each already read as near-certainty — if the views are truly independent.</p>
+        <p class="note">Verified numbers at 70% per-view accuracy: 1 view gives <strong>70.0%</strong> chair, 3 agreeing views give <strong>92.7%</strong>, and 5 give <strong>98.6%</strong>. The catch: real views from one viewpoint are correlated — the same network repeats the same bias, so true confidence grows far slower than this curve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 17 ================= -->
+  <section class="chapter" id="ch17" hidden>
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>17</div>
+      <div>
+        <h2>Towards Open-World Spatial AI</h2>
+        <p class="ep-title">Episode: <em>“Chapter 17 — Towards Open-World Spatial AI: The Map That Admits Surprise”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 17 — Towards Open-World Spatial AI: The Map That Admits Surprise</div>
+        <div class="d">9 min 29 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ebed3ea3-0550-498e-b79e-0003e241bc4f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep17.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Chapter 16’s map knows what things are — as long as the world only contains things it was told about. The real world does not cooperate: it holds objects, categories, and situations nobody listed in advance. <strong>Open-world spatial AI</strong> is about building maps that can meet the unlisted without lying about it.</p>
+        <div class="formula">accept ⇔ similarity(query, embedding) ≥ τ &nbsp;·&nbsp; τ trades precision against recall</div>
+        <ul>
+          <li><strong>Closed worlds label confidently and wrongly.</strong> A classifier with a fixed class list must pick one of its classes, so an unseen object gets the nearest known label — stated with full confidence. The map doesn’t say “unknown”; it says “chair”, and downstream planning believes it.</li>
+          <li><strong>Give the map an explicit unknown.</strong> “None of the above” has to be a representable state, with its own probability mass. A region the robot cannot classify is still mapped geometrically — it is just honestly unlabelled, rather than mislabelled.</li>
+          <li><strong>Open-vocabulary embeddings.</strong> Instead of storing a verdict from a fixed list, store a feature vector from a vision–language model. The map can then be queried in words — “the red mug”, “something to sit on” — including categories nobody thought to enumerate when the map was built.</li>
+          <li><strong>The threshold is a policy choice.</strong> A query returns similarity scores, and somewhere a cutoff decides what counts as a match. Lower it and you find more of what you want plus more impostors; raise it and the results are clean but incomplete. Precision against recall is not a property of the model — it is a decision about which error you prefer, as the demo below shows.</li>
+          <li><strong>Novelty is information.</strong> A thing that fits no known category is not a failure to discard; it is the most informative observation in the room. Flagging surprise tells the system where its model of the world is incomplete — and where a human, or a closer look, is worth spending.</li>
+          <li><strong>Active perception.</strong> When the map is unsure, the robot need not guess: it can move. Choosing viewpoints to disambiguate an unknown object — circling it, getting closer, changing the light — turns perception from passive recording into deliberate questioning.</li>
+          <li><strong>Hierarchy with a dumb, dependable safety layer.</strong> Clever semantic layers can reason, query, and speculate, but collision avoidance should rest on a simple geometric layer that treats every unknown blob as solid. Semantics may be wrong; the safety layer must not need them to be right.</li>
+          <li><strong>Evaluate on held-out categories.</strong> Testing only on classes the system was trained on measures memorisation, not openness. Honest evaluation withholds whole categories and checks whether the system says “unknown” — or confidently invents a label. The caution: an open-world claim is only as good as the surprises it was tested against.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: how similar is similar enough?</h3>
+        <p class="how"><strong>Definition:</strong> the robot searches its map for “mug”. There are 10 real mugs with similarity scores 0.92, 0.88, 0.85, 0.81, 0.78, 0.74, 0.69, 0.63, 0.55, 0.42, and 90 other objects (5 scoring 0.65, 10 scoring 0.55, 15 scoring 0.45, 20 scoring 0.35, 40 scoring 0.20). An object is accepted when its score is at or above the threshold. Precision = real mugs among accepted; recall = fraction of the 10 mugs found. Drag the slider.</p>
+        <svg id="ch17svg" viewBox="0 0 720 110" style="width:100%;height:auto;display:block;background:var(--canvas-bg);border:1px solid var(--line);border-radius:10px" role="img" aria-label="Mugs found, false alarms, and mugs missed at the chosen similarity threshold">
+          <rect id="ch17barTp" x="20" y="26" width="362.7" height="34" fill="#4c78a8" />
+          <rect id="ch17barFp" x="382.7" y="26" width="226.7" height="34" fill="#f58518" />
+          <rect id="ch17barMiss" x="609.3" y="26" width="90.7" height="34" fill="#9aa3b2" />
+          <g font-size="19" fill="var(--faint)" font-family="IBM Plex Mono, monospace">
+            <text x="20" y="96" text-anchor="start">accepted</text>
+            <text x="700" y="96" text-anchor="end">missed</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i class="swatch" style="background:#4c78a8"></i>Mugs found</span>
+          <span><i class="swatch" style="background:#f58518"></i>False alarms</span>
+          <span><i class="swatch" style="background:#9aa3b2"></i>Mugs missed</span>
+        </div>
+        <label class="slider-label" for="ch17t">Acceptance threshold</label>
+        <input id="ch17t" type="range" min="0.30" max="0.90" step="0.01" value="0.60" />
+        <div class="readouts">
+          <span>threshold = <b id="ch17tv">0.60</b></span>
+          <span>found <b id="ch17found">8 of 10 mugs</b></span>
+          <span><b id="ch17false">5 false alarms</b></span>
+          <span><b id="ch17miss">2 missed</b></span>
+          <span>precision <b id="ch17prec">61.5%</b></span>
+          <span>recall <b id="ch17rec">80%</b></span>
+        </div>
+        <p class="note" id="ch17verdict">Middle ground: most mugs found, with a handful of impostors someone has to check by hand.</p>
+        <p class="note">Verified numbers: at threshold <strong>0.70</strong> the search finds <strong>6 mugs</strong> with <strong>0 false alarms</strong> (100% precision, 60% recall); at <strong>0.60</strong>, <strong>8 mugs</strong> and <strong>5 false alarms</strong> (61.5% precision, 80% recall); at <strong>0.50</strong>, <strong>9 mugs</strong> and <strong>15 false alarms</strong> (37.5% precision, 90% recall). There is no perfect setting: loosening the threshold finds more mugs but admits more impostors. Which error you prefer is a policy choice — fetching tolerates false candidates, driving must not miss obstacles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 18 ================= -->
+  <section class="chapter" id="ch18">
+    <div class="ch-head">
+      <div class="ch-num"><small>Chapter</small>18</div>
+      <div>
+        <h2>The Computational Structure of Spatial AI Systems</h2>
+        <p class="ep-title">Episode: <em>“Chapter 18 — The Computational Structure of Spatial AI: The Answer Must Arrive on Time”</em><span class="badge">Live</span></p>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="p-meta">
+        <div class="t">Chapter 18 — The Computational Structure of Spatial AI: The Answer Must Arrive on Time</div>
+        <div class="d">10 min 15 s · Published Dec 27, 2026 · Final chapter of the series · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2d9e84d7-180e-4286-968d-43435ecf499c.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a></div></div>
+      <audio controls preload="none" src="assets/ep18.mp3"></audio>
+    </div>
+
+    <div class="cols">
+      <div class="keyideas">
+        <h3>The idea</h3>
+        <p>Every previous chapter asked what the map should believe. This final one asks whether the belief can be computed <strong>in time to matter</strong>. A spatial AI system is not just an estimator — it is a pipeline running against a clock, and a perfect answer delivered late is the wrong answer.</p>
+        <div class="formula">utilization = arrival rate × service time &nbsp;·&nbsp; above 100%, the backlog grows without bound</div>
+        <ul>
+          <li><strong>Front end for survival, back end for consistency.</strong> The front end runs at sensor rate and answers “where am I right now?” well enough to stay alive; the back end works over keyframes and the factor graph, slower but globally consistent. Confusing the two jobs — demanding global consistency at frame rate — breaks both.</li>
+          <li><strong>Keyframing is compression with judgment.</strong> Only selected frames become permanent state, so the choice of which frames to keep decides what the back end can ever know. Keep too many and it drowns; keep too few and the map forgets what it needed.</li>
+          <li><strong>Queues do not forgive.</strong> If work arrives faster than it is processed, the backlog grows without bound — nothing crashes, the map simply describes an ever-older world. The demo below is that arithmetic, and it has no mercy in it.</li>
+          <li><strong>Pipelines need explicit rates and dropping policies.</strong> Every stage should declare how fast it consumes and what it discards when behind: drop the oldest frame, the newest, or degrade quality — but decide in advance, because an unbounded queue is also a policy, just a bad one.</li>
+          <li><strong>Concurrency is where correctness gets subtle.</strong> Parallel front and back ends share state, so races, stale reads, and half-updated maps are real hazards. Threading buys throughput and sells you ordering problems; the interfaces between stages carry the design.</li>
+          <li><strong>Hardware is heterogeneous.</strong> Dense, regular work belongs on the GPU; branchy, sequential logic on the CPU. Placing each stage where it runs well — and counting the cost of moving data between them — is part of the algorithm, not an afterthought.</li>
+          <li><strong>Memory, energy, and heat are budgets too.</strong> A map that grows forever, a battery drained by an always-on network, a chip throttling itself hot: each quietly ends the mission. Bounded memory and a power budget are correctness constraints, not optimizations.</li>
+          <li><strong>Anytime algorithms and honest scheduling.</strong> Prefer methods that always hold a usable answer and improve it with whatever time remains, and schedule by priority — safety-critical work first, refinement when there is slack.</li>
+          <li><strong>Offboard has limits; logging must be replayable.</strong> Shipping computation to a server trades local load for latency, bandwidth, and a link that can vanish. Whatever runs where, record inputs so any failure can be replayed exactly — a bug you cannot reproduce is a bug you cannot fix.</li>
+          <li><strong>Validate latency percentiles, not just accuracy.</strong> Mean runtime hides the tail: what matters is the 95th and 99th percentile under load, on the real hardware, in the heat. The series ends where it began — the map behind the map — except now the map has a deadline.</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>Play: can the back end keep up?</h3>
+        <p class="how"><strong>Definition:</strong> keyframes arrive at the back end at 2 per second, so 120 arrive in 60 s. The slider sets how long the optimizer spends on each keyframe. Utilization = optimization time × arrival rate. Processed in 60 s = min(120, 60 / optimization time); backlog = 120 − processed; oldest waiting time ≈ backlog × optimization time. Drag the slider.</p>
+        <label class="slider-label" for="ch18t">Optimization time per keyframe: <span id="ch18tv">0.30</span> s</label>
+        <input id="ch18t" type="range" min="0.10" max="1.00" step="0.05" value="0.30" />
+        <div class="queue-bar" role="img" aria-label="Bar of keyframes processed versus backlog in 60 seconds">
+          <div class="q-done" id="ch18done" style="width:100%"></div>
+          <div class="q-back" id="ch18back" style="width:0%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#4c78a8"></i>Keyframes processed in 60 s</span>
+          <span><i class="swatch" style="background:#e45756"></i>Backlog still waiting</span>
+        </div>
+        <p class="queue-out" id="ch18out">Utilization 60%. Processed 120 of 120 keyframes in 60 s, backlog 0, oldest waiting about 0 s. The back end keeps up.</p>
+        <p class="note">Verified numbers: at <strong>0.30 s</strong> per keyframe, utilization is <strong>60%</strong> and all <strong>120</strong> keyframes are processed with <strong>0 backlog</strong>; at <strong>0.50 s</strong> the back end is exactly <strong>100%</strong> busy — a knife edge with no slack for a slow frame; at <strong>0.80 s</strong>, utilization is <strong>160%</strong>, only <strong>75</strong> are processed, <strong>45</strong> wait in the backlog, and the oldest has waited about <strong>36 s</strong>; at <strong>1.00 s</strong> (200%), the backlog is <strong>60</strong> and the oldest wait about <strong>60 s</strong>. Past the knife edge nothing crashes — the queue simply grows forever and the map describes an ever-older world.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <nav class="detail-nav" aria-label="Chapter navigation">
+    <button class="small-btn" type="button" id="nav-prev">← Previous chapter</button>
+    <button class="small-btn" type="button" id="nav-all">All chapters ↑</button>
+    <span class="spacer"></span>
+    <button class="small-btn" type="button" id="nav-next">Next chapter →</button>
+  </nav>
+
+  <hr class="divider" />
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <h2>About this companion</h2>
+    <div class="about-grid">
+      <div>
+        <p><strong>SLAM Handbook Companion</strong> is a chapter-by-chapter study companion created by <strong>Islam A. Ali</strong>. Each chapter pairs a short podcast conversation with an interactive demo you can manipulate on this page — and, starting with Chapter 1, a coding lab you can run yourself.</p>
+        <p>Za3bola — Egyptian slang, roughly 'the playful troublemaker'.</p>
+        <p>The hosts, <strong>Za3bola and Alex, are AI voices</strong>. The scripts, explanations, demos, and code are original work written for this companion; they are meant to send you back to the handbook with better questions, not to replace it.</p>
+      </div>
+      <div>
+        <p>The <em>SLAM Handbook: From Localization and Mapping to Spatial Intelligence</em> is the work of its editors and many contributing authors, published by Cambridge University Press. This companion is <strong>unofficial</strong> and is not affiliated with or endorsed by the handbook’s editors, authors, or publisher.</p>
+        <p>Start with the source: <a href="https://asrl.utias.utoronto.ca/~tdb/slam" target="_blank" rel="noopener noreferrer">the SLAM Handbook</a> — then come back here to listen, play, and run the code.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>SLAM Handbook Companion by Islam A. Ali · Podcast hosted by Za3bola and Alex (AI hosts) · <a href="https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">RSS feed</a></p>
+    <p>Unofficial companion — not affiliated with or endorsed by the SLAM Handbook editors, authors, or Cambridge University Press. All episode scripts, explanations, demos, and lab code on this page are original; no handbook text or figures are reproduced.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var redraws = [];
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function palette(){
+    return {
+      ink: cssVar("--ink"), muted: cssVar("--muted"), faint: cssVar("--faint"),
+      line: cssVar("--line"), grid: cssVar("--grid"), accent: cssVar("--accent"),
+      amber: cssVar("--amber"), red: cssVar("--red"), green: cssVar("--green"),
+      surface: cssVar("--surface")
+    };
+  }
+  if (window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onTheme = function(){ redraws.forEach(function(f){ f(); }); };
+    if (mq.addEventListener) mq.addEventListener("change", onTheme);
+  }
+
+  /* ---------- copy RSS ---------- */
+  var RSS = "https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def";
+  var copyBtn = document.getElementById("copy-rss");
+  var copyLabel = document.getElementById("copy-rss-label");
+  copyBtn.addEventListener("click", function(){
+    function done(ok){
+      copyLabel.textContent = ok ? "RSS link copied" : "Copy failed — select the feed URL below";
+      setTimeout(function(){ copyLabel.textContent = "Copy RSS feed"; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(RSS).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = RSS; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+
+  /* ---------- one episode at a time ---------- */
+  var audios = Array.prototype.slice.call(document.querySelectorAll("audio"));
+  audios.forEach(function(a){
+    a.addEventListener("play", function(){
+      audios.forEach(function(other){ if (other !== a) other.pause(); });
+    });
+    a.addEventListener("error", function(){
+      var fb = a.getAttribute("data-fallback");
+      if (fb && a.getAttribute("src") !== fb){
+        a.setAttribute("src", fb);
+        a.load();
+        var p = a.play(); if (p && p.catch) p.catch(function(){});
+      }
+    }, true);
+  });
+
+
+  /* ---------- chapter picker: one chapter at a time ----------
+     The chapter boxes sit at the top of the page; clicking one shows only
+     that chapter's details below the grid. Switching pauses any audio. */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var detailEl = document.getElementById("chapter-detail");
+  var pickerEl = document.getElementById("chapters");
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".ch-box"));
+  var TOTAL = 18, LIVE = 18;
+  var current = 18; /* final chapter, shown by default */
+
+  function pauseAllAudio(){
+    audios.forEach(function(a){ if (!a.paused) a.pause(); });
+  }
+  function scrollToEl(el){
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+  function updateNav(){
+    var prev = document.getElementById("nav-prev");
+    var next = document.getElementById("nav-next");
+    prev.disabled = current <= 1;
+    next.disabled = current >= TOTAL;
+    prev.textContent = current > 1 ? "\u2190 Chapter " + (current - 1) : "\u2190 Previous chapter";
+    next.textContent = current < TOTAL ? "Chapter " + (current + 1) + " \u2192" : "Next chapter \u2192";
+  }
+  function markSelected(){
+    boxes.forEach(function(b){
+      var n = parseInt(b.getAttribute("data-chapter").slice(2), 10);
+      var on = n === current;
+      b.classList.toggle("selected", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    updateNav();
+  }
+  function showChapter(n, opts){
+    opts = opts || {};
+    pauseAllAudio();
+    current = n;
+    for (var i = 1; i <= TOTAL; i++){
+      document.getElementById("ch" + i).hidden = i !== n;
+    }
+    markSelected();
+    if (!opts.keepHash){
+      try { history.replaceState(null, "", "#ch" + n); } catch(e) {}
+    }
+    /* canvases drawn while hidden repaint cleanly once visible */
+    if (window.requestAnimationFrame){
+      requestAnimationFrame(function(){ redraws.forEach(function(f){ f(); }); });
+    }
+    if (opts.scroll) scrollToEl(detailEl);
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = parseInt(b.getAttribute("data-chapter").slice(2), 10);
+      showChapter(n, { scroll: true });
+    });
+  });
+  document.getElementById("nav-prev").addEventListener("click", function(){
+    if (current > 1) showChapter(current - 1, { scroll: true });
+  });
+  document.getElementById("nav-next").addEventListener("click", function(){
+    if (current < TOTAL) showChapter(current + 1, { scroll: true });
+  });
+  document.getElementById("nav-all").addEventListener("click", function(){
+    scrollToEl(pickerEl);
+  });
+
+  /* ---------- in-page links ----------
+     The shared page runs inside a frame, where plain #anchor jumps can be
+     swallowed; handle chapter/about links explicitly so they always land. */
+  Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      var m = /^ch(\d+)$/.exec(id);
+      ev.preventDefault();
+      if (m && +m[1] >= 1 && +m[1] <= TOTAL){
+        showChapter(+m[1], { scroll: true });
+      } else if (id === "roadmap" || id === "chapters"){
+        scrollToEl(pickerEl);
+        try { history.replaceState(null, "", "#chapters"); } catch(e) {}
+      } else {
+        var target = document.getElementById(id);
+        if (target) scrollToEl(target);
+        try { history.replaceState(null, "", "#" + id); } catch(e) {}
+      }
+    });
+  });
+
+  /* initial selection: deep link (#ch3, #roadmap) or latest live chapter */
+  (function(){
+    var hash = (window.location.hash || "").slice(1);
+    var m = /^ch(\d+)$/.exec(hash);
+    if (m && +m[1] >= 1 && +m[1] <= TOTAL){
+      showChapter(+m[1], { scroll: true, keepHash: true });
+    } else {
+      showChapter(LIVE, { keepHash: true });
+      if (hash === "roadmap" || hash === "chapters") scrollToEl(pickerEl);
+    }
+  })();
+
+  /* ---------- generic plot frame ---------- */
+  function frame(ctx, W, H, pad, xMin, xMax, yMin, yMax, xTicks, yTicks, xLabel, yLabel, P){
+    var x0 = pad.l, x1 = W - pad.r, y0 = H - pad.b, y1 = pad.t;
+    function X(v){ return x0 + (v - xMin) / (xMax - xMin) * (x1 - x0); }
+    function Y(v){ return y0 - (v - yMin) / (yMax - yMin) * (y0 - y1); }
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = "21px 'IBM Plex Mono', monospace";
+    ctx.lineWidth = 1;
+    yTicks.forEach(function(t){
+      ctx.strokeStyle = P.grid;
+      ctx.beginPath(); ctx.moveTo(x0, Y(t)); ctx.lineTo(x1, Y(t)); ctx.stroke();
+      ctx.fillStyle = P.faint; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(String(t), x0 - 10, Y(t));
+    });
+    xTicks.forEach(function(t){
+      ctx.strokeStyle = P.grid;
+      ctx.beginPath(); ctx.moveTo(X(t), y1); ctx.lineTo(X(t), y0); ctx.stroke();
+      ctx.fillStyle = P.faint; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText(String(t), X(t), y0 + 8);
+    });
+    ctx.strokeStyle = P.line; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = P.muted; ctx.textAlign = "right"; ctx.textBaseline = "top";
+    ctx.fillText(xLabel, x1, y0 + 34);
+    ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    ctx.fillText(yLabel, x0 - 52, y1 - 8);
+    return { X: X, Y: Y, x0: x0, x1: x1, y0: y0, y1: y1 };
+  }
+  function curve(ctx, fr, fn, xMin, xMax, yMax, color, width){
+    ctx.save();
+    ctx.beginPath(); ctx.rect(fr.x0, fr.y1 - 2, fr.x1 - fr.x0, fr.y0 - fr.y1 + 2); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = width || 3.5; ctx.lineJoin = "round";
+    ctx.beginPath();
+    var started = false;
+    for (var i = 0; i <= 240; i++){
+      var x = xMin + (xMax - xMin) * i / 240;
+      var y = fn(x);
+      if (!isFinite(y)) { started = false; continue; }
+      var px = fr.X(x), py = fr.Y(Math.min(y, yMax + 1));
+      if (!started){ ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+  function dot(ctx, x, y, r, fill, ring){
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill; ctx.fill();
+    if (ring){ ctx.lineWidth = 3; ctx.strokeStyle = ring; ctx.stroke(); }
+  }
+
+  /* ================= Chapter 1: influence ================= */
+  (function(){
+    var cv = document.getElementById("ch1cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch1r");
+    var D = 1.5;
+    var psiQ = function(r){ return r; };
+    var psiH = function(r){ return Math.min(r, D); };
+    var psiC = function(r){ return r / (1 + (r / D) * (r / D)); };
+    function draw(){
+      var P = palette(), r = parseFloat(sl.value);
+      var fr = frame(ctx, 720, 400, {l:74, r:26, t:44, b:76}, 0, 6, 0, 3,
+                     [0,1,2,3,4,5,6], [0,1,2,3], "residual r / σ", "pull ψ(r)", P);
+      curve(ctx, fr, psiQ, 0, 6, 3, P.red);
+      curve(ctx, fr, psiH, 0, 6, 3, P.accent);
+      curve(ctx, fr, psiC, 0, 6, 3, P.amber);
+      ctx.strokeStyle = P.faint; ctx.setLineDash([5,5]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(fr.X(r), fr.y1); ctx.lineTo(fr.X(r), fr.y0); ctx.stroke();
+      ctx.setLineDash([]);
+      if (psiQ(r) <= 3) dot(ctx, fr.X(r), fr.Y(psiQ(r)), 8, P.red, P.surface);
+      dot(ctx, fr.X(r), fr.Y(psiH(r)), 8, P.accent, P.surface);
+      dot(ctx, fr.X(r), fr.Y(psiC(r)), 8, P.amber, P.surface);
+      document.getElementById("ch1rv").textContent = r.toFixed(2) + "σ";
+      document.getElementById("ch1q").textContent = psiQ(r).toFixed(2);
+      document.getElementById("ch1h").textContent = psiH(r).toFixed(2);
+      document.getElementById("ch1c").textContent = psiC(r).toFixed(2);
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 2: Euler singularity ================= */
+  (function(){
+    var cv = document.getElementById("ch2cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch2p");
+    function arrow(ctx, cx, cy, ang, len, color, label, P){
+      var ex = cx + len * Math.cos(ang), ey = cy + len * Math.sin(ang);
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+      var ah = 20;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - ah * Math.cos(ang - 0.42), ey - ah * Math.sin(ang - 0.42));
+      ctx.lineTo(ex - ah * Math.cos(ang + 0.42), ey - ah * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+      ctx.font = "600 24px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(label, ex + 44 * Math.cos(ang), ey + 44 * Math.sin(ang));
+    }
+    function draw(){
+      var P = palette();
+      var pitch = parseFloat(sl.value);
+      var sep = 90 - pitch;
+      var amp = 1 / Math.cos(pitch * Math.PI / 180);
+      ctx.clearRect(0, 0, 720, 400);
+      var cx = 330, cy = 205, len = 235;
+      var half = sep / 2 * Math.PI / 180;
+      var base = -Math.PI / 2; /* arrows point up-ish, symmetric about vertical */
+      /* faint reference circle */
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, len, 0, Math.PI * 2); ctx.stroke();
+      /* separation arc */
+      if (sep > 1.5){
+        ctx.strokeStyle = P.faint; ctx.setLineDash([5,5]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 105, base - half, base + half); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = P.muted; ctx.font = "21px 'IBM Plex Mono', monospace";
+        ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+        ctx.fillText(sep.toFixed(1) + "°", cx, cy - 118);
+      }
+      arrow(ctx, cx, cy, base - half, len, P.accent, "yaw axis", P);
+      arrow(ctx, cx, cy, base + half, len, P.amber, "roll axis", P);
+      dot(ctx, cx, cy, 8, P.ink, P.surface);
+      ctx.fillStyle = P.muted; ctx.font = "21px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("axis separation = 90° − pitch", cx, 362);
+      document.getElementById("ch2pv").textContent = pitch.toFixed(1) + "°";
+      document.getElementById("ch2sep").textContent = sep.toFixed(1) + "°";
+      document.getElementById("ch2amp").textContent =
+        (amp >= 100 ? Math.round(amp) : amp.toFixed(2)) + "×";
+      var note = document.getElementById("ch2note");
+      if (pitch < 60) note.textContent = "Comfortable territory: yaw and roll are clearly different motions.";
+      else if (pitch < 80) note.textContent = "The axes are converging — Euler rates must work " + amp.toFixed(1) + "× harder to represent the same motion.";
+      else if (pitch < 88) note.textContent = "Nearly singular: yaw and roll are almost the same knob, and angle rates amplify " + amp.toFixed(1) + "×.";
+      else note.textContent = "Gimbal lock: the axes coincide, one degree of freedom vanishes from the parametrization, and 1/cos θ → ∞. The rotation is fine — the coordinates are not. That is why optimizers work on the manifold.";
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 3: robust costs ================= */
+  (function(){
+    var cv = document.getElementById("ch3cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch3r");
+    var C = 1.5;
+    var rhoQ = function(r){ return 0.5 * r * r; };
+    var rhoH = function(r){ return r <= C ? 0.5 * r * r : C * (r - 0.5 * C); };
+    var rhoC = function(r){ return 0.5 * C * C * Math.log(1 + (r / C) * (r / C)); };
+    var rhoG = function(r){ return 0.5 * r * r / (1 + (r / C) * (r / C)); };
+    function draw(){
+      var P = palette(), r = parseFloat(sl.value);
+      var fr = frame(ctx, 720, 400, {l:74, r:26, t:44, b:76}, 0, 8, 0, 10,
+                     [0,2,4,6,8], [0,2,4,6,8,10], "residual r / σ", "cost ρ(r)", P);
+      curve(ctx, fr, rhoQ, 0, 8, 10, P.red);
+      curve(ctx, fr, rhoH, 0, 8, 10, P.accent);
+      curve(ctx, fr, rhoC, 0, 8, 10, P.amber);
+      curve(ctx, fr, rhoG, 0, 8, 10, P.green);
+      ctx.strokeStyle = P.faint; ctx.setLineDash([5,5]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(fr.X(r), fr.y1); ctx.lineTo(fr.X(r), fr.y0); ctx.stroke();
+      ctx.setLineDash([]);
+      if (rhoQ(r) <= 10) dot(ctx, fr.X(r), fr.Y(rhoQ(r)), 8, P.red, P.surface);
+      dot(ctx, fr.X(r), fr.Y(rhoH(r)), 8, P.accent, P.surface);
+      dot(ctx, fr.X(r), fr.Y(rhoC(r)), 8, P.amber, P.surface);
+      dot(ctx, fr.X(r), fr.Y(rhoG(r)), 8, P.green, P.surface);
+      document.getElementById("ch3rv").textContent = r.toFixed(2) + "σ";
+      document.getElementById("ch3q").textContent = rhoQ(r).toFixed(2);
+      document.getElementById("ch3h").textContent = rhoH(r).toFixed(2);
+      document.getElementById("ch3c").textContent = rhoC(r).toFixed(2);
+      document.getElementById("ch3g").textContent = rhoG(r).toFixed(2);
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 4: differentiable optimization ================= */
+  (function(){
+    var cv = document.getElementById("ch4cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch4a");
+    function f(x, a){ var d = x - a, e = x * x - 1; return d * d + e * e; }
+    function stationarity(x, a){ return 2 * x * x * x - x - a; } /* f'(x)/2 */
+    function minima(a){
+      var roots = [], prevX = -1.6, prevV = stationarity(prevX, a);
+      for (var x = -1.6 + 0.002; x <= 1.6001; x += 0.002){
+        var v = stationarity(x, a);
+        if (prevV === 0 || (prevV < 0) !== (v < 0)){
+          var lo = prevX, hi = x;
+          for (var i = 0; i < 60; i++){
+            var mid = 0.5 * (lo + hi);
+            if ((stationarity(lo, a) < 0) !== (stationarity(mid, a) < 0)) hi = mid; else lo = mid;
+          }
+          roots.push(0.5 * (lo + hi));
+        }
+        prevX = x; prevV = v;
+      }
+      return roots.filter(function(x){ return 12 * x * x - 2 > 0; }); /* f'' > 0 */
+    }
+    function globalMin(a){
+      var ms = minima(a), best = ms[0];
+      ms.forEach(function(x){ if (f(x, a) < f(best, a)) best = x; });
+      return best;
+    }
+    var warmX = globalMin(parseFloat(sl.value));
+    function draw(){
+      var P = palette(), a = parseFloat(sl.value);
+      var ms = minima(a), g = globalMin(a);
+      /* warm start tracks the nearest surviving local minimum */
+      var nearest = ms[0];
+      ms.forEach(function(x){ if (Math.abs(x - warmX) < Math.abs(nearest - warmX)) nearest = x; });
+      warmX = nearest;
+      var fr = frame(ctx, 720, 430, {l:74, r:26, t:44, b:76}, -1.6, 1.6, 0, 1.8,
+                     [-1.5,-1,-0.5,0,0.5,1,1.5], [0,0.5,1,1.5],
+                     "x", "f(x)", P);
+      curve(ctx, fr, function(x){ return f(x, a); }, -1.6, 1.6, 1.8, P.accent, 4);
+      /* other local minima: hollow */
+      ms.forEach(function(x){
+        if (Math.abs(x - g) > 1e-9 && Math.abs(x - warmX) > 1e-9){
+          dot(ctx, fr.X(x), fr.Y(f(x, a)), 8, P.surface, P.faint);
+        }
+      });
+      var diverged = Math.abs(warmX - g) > 0.01;
+      if (diverged){
+        /* warm-start ring */
+        ctx.beginPath(); ctx.arc(fr.X(warmX), fr.Y(f(warmX, a)), 13, 0, Math.PI * 2);
+        ctx.lineWidth = 5; ctx.strokeStyle = P.amber; ctx.stroke();
+        dot(ctx, fr.X(warmX), fr.Y(f(warmX, a)), 5, P.amber, null);
+      }
+      dot(ctx, fr.X(g), fr.Y(f(g, a)), 10, P.accent, P.surface);
+      ctx.font = "600 22px 'IBM Plex Sans', sans-serif";
+      ctx.fillStyle = P.accent; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText("global x*", fr.X(g), fr.Y(f(g, a)) - 18);
+      if (diverged){
+        ctx.fillStyle = P.amber;
+        ctx.fillText("warm start", fr.X(warmX), fr.Y(f(warmX, a)) - 22);
+      }
+      var dxda = 1 / (6 * g * g - 1);
+      document.getElementById("ch4av").textContent = a.toFixed(3);
+      document.getElementById("ch4x").textContent = g.toFixed(3);
+      document.getElementById("ch4dx").textContent = dxda.toFixed(3);
+      document.getElementById("ch4w").textContent = warmX.toFixed(3);
+      var note = document.getElementById("ch4note");
+      if (diverged){
+        note.innerHTML = "<strong>Hysteresis:</strong> the warm-started solver is sitting in the wrong well — locally optimal, globally not. Keep dragging toward the fold at |a| = 0.2722 and its well will vanish, forcing a discontinuous jump.";
+      } else if (Math.abs(Math.abs(a) - 0.2721655270) < 0.01){
+        note.innerHTML = "<strong>Near the fold</strong> (|a| = 0.2721655270): a minimum and the saddle are about to annihilate. Sensitivities blow up here — dx*/da is not a polite number at a fold.";
+      } else {
+        note.textContent = "At a = 0.2 the verified values are x* = 0.7914254764 and dx*/da = 0.3625650553. The fold sits at |a| = 0.2721655270. Sweep a across zero and back to feel the hysteresis.";
+      }
+    }
+    sl.addEventListener("input", draw);
+    document.getElementById("ch4reset").addEventListener("click", function(){
+      warmX = globalMin(parseFloat(sl.value)); draw();
+    });
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 5: voxel bargain ================= */
+  (function(){
+    var cv = document.getElementById("ch5cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch5v");
+    var W = 4, H = 3, S = 180; /* metres, px per metre */
+    function inside(x, y){
+      if (x < 0.12 || x > W - 0.12 || y < 0.12) return true;
+      if (y > H - 0.12 && !(x > 1.6 && x < 2.4)) return true;      /* doorway gap */
+      if (x > 0.7 && x < 1.9 && y > 0.8 && y < 1.5) return true;    /* table */
+      if (x > 3.45 && y > 1.7 && y < 2.7) return true;              /* shelf */
+      var dx = x - 2.63, dy = y - 1.87;                            /* 4 cm chair leg */
+      if (dx * dx + dy * dy <= 0.0004) return true;
+      return false;
+    }
+    function draw(){
+      var P = palette();
+      var vcm = parseInt(sl.value, 10), v = vcm / 100;
+      ctx.clearRect(0, 0, 720, 540);
+      var nx = Math.floor(W / v), ny = Math.floor(H / v), legHits = 0;
+      for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++){
+        var x = (i + 0.5) * v, y = (j + 0.5) * v;
+        var dx = x - 2.63, dy = y - 1.87, isLeg = (dx * dx + dy * dy <= 0.0004);
+        if (isLeg) legHits++;
+        if (inside(x, y)){
+          ctx.fillStyle = isLeg ? P.red : P.accent;
+          ctx.globalAlpha = isLeg ? 1 : 0.82;
+          ctx.fillRect(i * v * S, j * v * S, Math.max(v * S - 0.5, 1), Math.max(v * S - 0.5, 1));
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = P.red; ctx.setLineDash([6,4]); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(2.63 * S, 1.87 * S, Math.max(0.02 * S, 5), 0, Math.PI * 2);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = P.red; ctx.font = "600 21px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("4 cm chair leg", 2.63 * S + 16, 1.87 * S - 26);
+      var vox = (10 / v) * (10 / v) * (3 / v), mb = vox * 4 / 1e6;
+      document.getElementById("ch5vox").textContent = vcm + " cm";
+      document.getElementById("ch5mem").textContent =
+        mb >= 1000 ? (mb / 1000).toFixed(1) + " GB" :
+        mb >= 100 ? Math.round(mb) + " MB" :
+        mb >= 1 ? mb.toFixed(1) + " MB" :
+        Math.round(mb * 1000) + " KB";
+      var leg = document.getElementById("ch5leg");
+      if (legHits > 0 && vcm <= 5){ leg.textContent = "chair leg resolved"; leg.className = "good"; }
+      else if (legHits > 0){ leg.textContent = "leg back — aliasing, not resolution"; leg.className = "warn"; }
+      else { leg.textContent = "chair leg gone"; leg.className = "bad"; }
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 6: gauge direction ================= */
+  (function(){
+    var cv = document.getElementById("ch6cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch6s");
+    function draw(){
+      var P = palette();
+      var sigA = Math.pow(10, parseFloat(sl.value));   /* anchor sigma, m */
+      var sigR = 0.10 / Math.sqrt(2);                  /* relative-mode sigma */
+      var cx = 360, cy = 235, S = 66;
+      ctx.clearRect(0, 0, 720, 470);
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
+      for (var m = -5; m <= 5; m++){
+        ctx.beginPath(); ctx.moveTo(cx + m * S, 12); ctx.lineTo(cx + m * S, 458); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, cy + m * S); ctx.lineTo(708, cy + m * S); ctx.stroke();
+      }
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, 458); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(708, cy); ctx.stroke();
+      ctx.fillStyle = P.muted; ctx.font = "22px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+      ctx.fillText("x₁ →", 704, cy - 10);
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText("x₂ ↑", cx + 12, 16);
+      /* gauge line x1 = x2 */
+      ctx.strokeStyle = P.amber; ctx.setLineDash([7,5]); ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx - 260, cy + 260); ctx.lineTo(cx + 260, cy - 260); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = P.amber; ctx.font = "600 22px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText("gauge: x₁ = x₂", cx + 128, cy - 140);
+      /* 2-sigma ellipse: gauge axis (1,1)/√2, relative axis (1,-1)/√2 */
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-Math.PI / 4);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(2 * sigA * S, 2), Math.max(2 * sigR * S, 2), 0, 0, Math.PI * 2);
+      ctx.fillStyle = P.accent; ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = P.accent; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
+      dot(ctx, cx, cy, 6, P.accent, P.surface);
+      document.getElementById("ch6a").textContent = sigA.toFixed(2) + " m";
+      document.getElementById("ch6g").textContent = sigA.toFixed(2) + " m";
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 7: stereo disparity ================= */
+  (function(){
+    var cv = document.getElementById("ch7cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch7s");
+    var f = 600, B = 0.12, sd = 0.5;   /* focal px, baseline m, matching sigma px */
+    function draw(){
+      var P = palette();
+      var Z = parseFloat(sl.value), d = f * B / Z, sig = Z * Z * sd / (f * B);
+      ctx.clearRect(0, 0, 720, 380);
+      /* cameras at bottom, point above; vertical scale compressed with log distance */
+      var yCam = 322, yPt = 322 - 52 - 185 * Math.log(Z) / Math.log(20);
+      var xL = 290, xR = 430, xP = 360;
+      ctx.strokeStyle = P.line; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(36, yCam); ctx.lineTo(684, yCam); ctx.stroke();
+      /* bearing rays */
+      ctx.strokeStyle = P.accent; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(xL, yCam); ctx.lineTo(xP, yPt); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xR, yCam); ctx.lineTo(xP, yPt); ctx.stroke();
+      /* uncertainty band along depth, 40 px per metre, capped */
+      var half = Math.min(sig * 40, 120);
+      ctx.strokeStyle = P.amber; ctx.globalAlpha = 0.45; ctx.lineWidth = 12; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(xP, yPt - half); ctx.lineTo(xP, yPt + half); ctx.stroke();
+      ctx.globalAlpha = 1;
+      dot(ctx, xP, yPt, 7, P.accent, P.surface);
+      /* cameras */
+      ctx.fillStyle = P.muted;
+      ctx.fillRect(xL - 16, yCam - 11, 32, 22);
+      ctx.fillRect(xR - 16, yCam - 11, 32, 22);
+      ctx.font = "20px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("left camera", xL, yCam + 16);
+      ctx.fillText("right camera", xR, yCam + 16);
+      ctx.textBaseline = "bottom";
+      ctx.fillText("baseline 0.12 m", xP, yCam - 18);
+      ctx.fillStyle = P.accent; ctx.font = "600 20px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("point at " + Z.toFixed(1) + " m", xP + 18, yPt - 12);
+      ctx.fillStyle = P.amber;
+      ctx.fillText("±σ depth band", xP + 18, yPt + 14);
+      document.getElementById("ch7z").textContent = Z.toFixed(1) + " m";
+      document.getElementById("ch7d").textContent = d.toFixed(1) + " px";
+      document.getElementById("ch7e").textContent = sig.toFixed(3) + " m";
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 8: LiDAR point spacing ================= */
+  (function(){
+    var cv = document.getElementById("ch8cv"), ctx = cv.getContext("2d");
+    var sl = document.getElementById("ch8s");
+    var theta = 0.2 * Math.PI / 180;   /* fixed azimuth beam step */
+    function draw(){
+      var P = palette();
+      var Z = parseFloat(sl.value), s = 2 * Z * Math.sin(theta / 2);
+      ctx.clearRect(0, 0, 720, 380);
+      var x0 = 80, y0 = 190;           /* sensor */
+      var xWall = 80 + 560 * Math.log(Z / 5) / Math.log(20); /* log-compressed wall position */
+      /* wall */
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(xWall, 32); ctx.lineTo(xWall, 348); ctx.stroke();
+      /* points on the wall at true relative spacing, scaled for legibility */
+      var pxPerCm = Math.min(170 / (s * 100), 2.6);
+      var gapPx = s * 100 * pxPerCm;
+      ctx.fillStyle = P.accent;
+      for (var y = y0; y <= 344; y += gapPx) dot(ctx, xWall, y, 4, P.accent, null);
+      for (var y2 = y0 - gapPx; y2 >= 36; y2 -= gapPx) dot(ctx, xWall, y2, 4, P.accent, null);
+      /* a few fan rays */
+      ctx.strokeStyle = P.line; ctx.lineWidth = 1.5;
+      [-140, -70, 0, 70, 140].forEach(function(dy){
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xWall, y0 + dy); ctx.stroke();
+      });
+      /* sensor */
+      dot(ctx, x0, y0, 10, P.muted, P.surface);
+      ctx.font = "20px 'IBM Plex Sans', sans-serif"; ctx.fillStyle = P.muted;
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillText("LiDAR", x0, y0 + 20);
+      ctx.textBaseline = "bottom";
+      ctx.fillText("wall at " + Z + " m", xWall, 26);
+      ctx.fillStyle = P.accent; ctx.font = "600 20px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("spacing " + (s * 100).toFixed(1) + " cm", Math.min(xWall + 14, 548), y0);
+      document.getElementById("ch8z").textContent = Z + " m";
+      document.getElementById("ch8p").textContent = (s * 100).toFixed(1) + " cm";
+      document.getElementById("ch8n").textContent = Math.max(1, Math.round(1.8 / s));
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 9: radar wedge ================= */
+  (function(){
+    var sl = document.getElementById("ch9r");
+    var wedge = document.getElementById("ch9wedge");
+    var cell = document.getElementById("ch9cell");
+    var tlabel = document.getElementById("ch9tlabel");
+    function draw(){
+      var R = parseFloat(sl.value);
+      var foot = 2 * R * Math.tan(Math.PI / 180);  /* 2R·tan(1°), 2° beam */
+      var x = 70 + (R / 150) * 580;                /* target position, px */
+      var half = Math.min(104, (foot / 5.24) * 104);
+      wedge.setAttribute("points", "70,130 " + x + "," + (130 - half) + " " + x + "," + (130 + half));
+      cell.setAttribute("x1", x); cell.setAttribute("x2", x);
+      cell.setAttribute("y1", 130 - half); cell.setAttribute("y2", 130 + half);
+      tlabel.setAttribute("x", Math.min(Math.max(x, 110), 620));
+      tlabel.textContent = "target at " + R + " m";
+      document.getElementById("ch9rv").textContent = R + " m";
+      document.getElementById("ch9foot").textContent = foot.toFixed(2) + " m";
+      document.getElementById("ch9ratio").textContent = (foot / 0.1499).toFixed(1) + "×";
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 10: event-camera edge speed ================= */
+  (function(){
+    var sl = document.getElementById("ch10v");
+    var blurRect = document.getElementById("ch10blur");
+    var edge = document.getElementById("ch10edge");
+    function draw(){
+      var V = parseFloat(sl.value);
+      var blur = V * 0.01;          /* frame blur, px: v x 10 ms exposure */
+      var cross = 1000 / V;         /* event pixel-crossing time 1/v, in ms */
+      var disp = V / 30;            /* edge travel between 30 fps frames, px */
+      var w = Math.min(580, Math.max(3, blur * 2.9));
+      blurRect.setAttribute("width", w);
+      edge.setAttribute("x1", 70 + w / 2);
+      edge.setAttribute("x2", 70 + w / 2);
+      document.getElementById("ch10vv").textContent = V.toLocaleString("en-US") + " px/s";
+      document.getElementById("ch10blurv").textContent =
+        (blur < 10 ? blur.toFixed(1) : Math.round(blur)) + " px";
+      document.getElementById("ch10cross").textContent =
+        (cross >= 1 ? cross.toFixed(2) : cross.toFixed(3)) + " ms";
+      document.getElementById("ch10disp").textContent = Math.round(disp) + " px";
+    }
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 11: IMU bias drift ================= */
+  (function(){
+    var sb = document.getElementById("ch11b");
+    var st = document.getElementById("ch11t");
+    var curveEl = document.getElementById("ch11curve");
+    var dotEl = document.getElementById("ch11dot");
+    function fmt(x){ return x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2); }
+    function draw(){
+      var mg = parseFloat(sb.value), tt = parseFloat(st.value);
+      var b = mg / 1000 * 9.80665;            /* bias in m/s^2 */
+      var maxE = 0.5 * b * 3600;              /* error at 60 s, for auto-scale */
+      var pts = "";
+      for (var s = 0; s <= 60; s += 2){
+        var x = 24 + s / 60 * 672;
+        var y = 202 - (0.5 * b * s * s) / maxE * 140;
+        pts += x.toFixed(1) + "," + y.toFixed(1) + " ";
+      }
+      curveEl.setAttribute("points", pts);
+      dotEl.setAttribute("cx", 24 + tt / 60 * 672);
+      dotEl.setAttribute("cy", 202 - (0.5 * b * tt * tt) / maxE * 140);
+      document.getElementById("ch11bv").textContent = mg.toFixed(1) + " mg";
+      document.getElementById("ch11tv").textContent = tt + " s";
+      document.getElementById("ch11pos").textContent = fmt(0.5 * b * tt * tt) + " m";
+      document.getElementById("ch11vel").textContent = fmt(b * tt) + " m/s";
+      document.getElementById("ch11acc").textContent = b.toFixed(4) + " m/s²";
+    }
+    sb.addEventListener("input", draw);
+    st.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 12: leg odometry slip ================= */
+  (function(){
+    var ss = document.getElementById("ch12s");
+    var sn = document.getElementById("ch12n");
+    function draw(){
+      var slipPct = parseFloat(ss.value), steps = parseFloat(sn.value);
+      var slip = slipPct / 100;
+      var est = steps * 0.60, tru = est * (1 - slip), err = est - tru;
+      var scale = 688 / 120; /* 200 steps x 0.60 m = 120 m fills the bar area */
+      document.getElementById("ch12sv").textContent =
+        (slipPct % 1 === 0 ? slipPct.toFixed(0) : slipPct.toFixed(1)) + "%";
+      document.getElementById("ch12nv").textContent = steps;
+      document.getElementById("ch12est").textContent = est.toFixed(1) + " m";
+      document.getElementById("ch12tru").textContent = tru.toFixed(1) + " m";
+      document.getElementById("ch12err").textContent = err.toFixed(1) + " m";
+      document.getElementById("ch12barEst").setAttribute("width", Math.max(3, est * scale));
+      document.getElementById("ch12barTrue").setAttribute("width", Math.max(3, tru * scale));
+    }
+    ss.addEventListener("input", draw);
+    sn.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 13: trusting a learned prior ================= */
+  (function(){
+    var sw = document.getElementById("ch13w");
+    var sb = document.getElementById("ch13b");
+    var TRUE = 10.0, GEOM = 10.4;
+    function x(d){ return 40 + (d - 7) / 6 * 640; } /* depth 7–13 m → 40–680 px */
+    function mark(id, d){
+      var el = document.getElementById(id);
+      el.setAttribute("x1", x(d)); el.setAttribute("x2", x(d));
+    }
+    function draw(){
+      var weight = parseFloat(sw.value) / 100, bias = parseFloat(sb.value);
+      var prior = TRUE + bias;
+      var fused = weight * prior + (1 - weight) * GEOM;
+      var err = Math.abs(fused - TRUE);
+      document.getElementById("ch13wv").textContent = sw.value + "%";
+      document.getElementById("ch13bv").textContent =
+        (bias < 0 ? "−" : bias > 0 ? "+" : "") + Math.abs(bias).toFixed(1) + " m";
+      document.getElementById("ch13prior").textContent = prior.toFixed(2) + " m";
+      document.getElementById("ch13fused").textContent = fused.toFixed(2) + " m";
+      document.getElementById("ch13err").textContent = err.toFixed(2) + " m";
+      mark("ch13mTrue", TRUE);
+      mark("ch13mGeom", GEOM);
+      mark("ch13mPrior", prior);
+      mark("ch13mFused", fused);
+      document.getElementById("ch13verdict").textContent = err < 0.4
+        ? "The prior is helping: fused error is below the 0.40 m geometry-only error."
+        : "The prior is hurting: fused error exceeds the 0.40 m geometry-only error.";
+    }
+    sw.addEventListener("input", draw);
+    sb.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 14: volume rendering / phantom depth ================= */
+  (function(){
+    var ss = document.getElementById("ch14s");
+    var sl = document.getElementById("ch14l");
+    var A = 2, BG = 6; /* slab front face, background surface (m) */
+    function x(d){ return 40 + d / 6.5 * 640; } /* depth 0–6.5 m → 40–680 px */
+    function draw(){
+      var sigma = parseFloat(ss.value), L = parseFloat(sl.value);
+      var T = Math.exp(-sigma * L), op = 1 - T;
+      var exp = sigma < 1e-9 ? BG
+        : A * op + (1 - T * (1 + sigma * L)) / sigma + T * BG;
+      document.getElementById("ch14sv").textContent = sigma.toFixed(1) + " /m";
+      document.getElementById("ch14lv").textContent = L.toFixed(1) + " m";
+      document.getElementById("ch14op").textContent = (op * 100).toFixed(1) + "%";
+      document.getElementById("ch14bg").textContent = (T * 100).toFixed(1) + "%";
+      document.getElementById("ch14exp").textContent = exp.toFixed(2) + " m";
+      var slab = document.getElementById("ch14slab");
+      slab.setAttribute("x", x(A));
+      slab.setAttribute("width", x(A + L) - x(A));
+      var mBg = document.getElementById("ch14mBg");
+      mBg.setAttribute("x1", x(BG)); mBg.setAttribute("x2", x(BG));
+      var mExp = document.getElementById("ch14mExp");
+      mExp.setAttribute("x1", x(exp)); mExp.setAttribute("x2", x(exp));
+      var r = Math.round(op * 230 + T * 40);
+      var g = Math.round(op * 140 + T * 160);
+      var b = Math.round(op * 40 + T * 230);
+      document.getElementById("ch14swatch").style.background =
+        "rgb(" + r + "," + g + "," + b + ")";
+      document.getElementById("ch14verdict").textContent =
+        (exp > A + L + 0.05 && exp < BG - 0.05)
+          ? "The expected depth sits in empty space between the slab and the background — a phantom no surface occupies."
+          : "The expected depth is close to a real surface, because the ray mostly terminates in one place.";
+    }
+    ss.addEventListener("input", draw);
+    sl.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 15: dynamic fraction / robust breakdown ================= */
+  (function(){
+    var sf = document.getElementById("ch15f");
+    var sv = document.getElementById("ch15v");
+    function draw(){
+      var frac = parseFloat(sf.value) / 100, speed = parseFloat(sv.value);
+      var naive = frac * speed;
+      var med = frac < 0.5 ? 0 : (frac > 0.5 ? speed : speed / 2);
+      document.getElementById("ch15fv").textContent = sf.value + "%";
+      document.getElementById("ch15vv").textContent = speed.toFixed(1) + " m/s";
+      document.getElementById("ch15naive").textContent = naive.toFixed(2) + " m";
+      document.getElementById("ch15med").textContent = med.toFixed(2) + " m";
+      document.getElementById("ch15who").textContent =
+        frac < 0.5 ? "background" : (frac > 0.5 ? "moving person" : "neither (tie)");
+      var bs = document.getElementById("ch15barStatic");
+      var bd = document.getElementById("ch15barDyn");
+      bs.setAttribute("width", (1 - frac) * 680);
+      bd.setAttribute("x", 20 + (1 - frac) * 680);
+      bd.setAttribute("width", frac * 680);
+      document.getElementById("ch15verdict").textContent = frac < 0.5
+        ? "The moving points are outvoted: robust estimation ignores them without needing to know which they are."
+        : (frac > 0.5
+          ? "Breakdown: the static background is now the outlier, and the estimator follows the person."
+          : "Exactly half and half: the median sits between the two motions and believes neither.");
+    }
+    sf.addEventListener("input", draw);
+    sv.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 16: semantic label fusion ================= */
+  (function(){
+    var sp = document.getElementById("ch16p");
+    var sn = document.getElementById("ch16n");
+    function draw(){
+      var p = parseFloat(sp.value) / 100, n = parseInt(sn.value, 10);
+      var a = Math.pow(p, n), b = Math.pow(1 - p, n);
+      var post = a / (a + b);
+      var digits = post > 0.999 ? 2 : 1;
+      document.getElementById("ch16pv").textContent = sp.value + "%";
+      document.getElementById("ch16nv").textContent = n;
+      document.getElementById("ch16chair").textContent =
+        (post * 100).toFixed(digits) + "% chair";
+      document.getElementById("ch16table").textContent =
+        ((1 - post) * 100).toFixed(digits) + "% table";
+      var bc = document.getElementById("ch16barChair");
+      var bt = document.getElementById("ch16barTable");
+      bc.setAttribute("width", post * 680);
+      bt.setAttribute("x", 20 + post * 680);
+      bt.setAttribute("width", (1 - post) * 680);
+      document.getElementById("ch16verdict").textContent =
+        post < 0.8
+          ? "Still genuinely uncertain: a few weak views have not settled what this voxel is."
+          : (post < 0.99
+            ? "Agreeing views read as near-certainty — if the views are truly independent."
+            : "Certain on paper. If those views shared one viewpoint and one network, the map may just be certain and wrong.");
+    }
+    sp.addEventListener("input", draw);
+    sn.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 17: open-vocabulary threshold ================= */
+  (function(){
+    var mugs = [0.92, 0.88, 0.85, 0.81, 0.78, 0.74, 0.69, 0.63, 0.55, 0.42];
+    var others = [].concat(
+      Array(5).fill(0.65), Array(10).fill(0.55), Array(15).fill(0.45),
+      Array(20).fill(0.35), Array(40).fill(0.20));
+    var st = document.getElementById("ch17t");
+    function draw(){
+      var tv = parseFloat(st.value);
+      var tp = mugs.filter(function(sc){ return sc >= tv; }).length;
+      var fp = others.filter(function(sc){ return sc >= tv; }).length;
+      var miss = 10 - tp;
+      var prec = (tp + fp) ? (tp / (tp + fp) * 100) : 100;
+      var rec = tp * 10;
+      var tot = tp + fp + miss;
+      document.getElementById("ch17tv").textContent = tv.toFixed(2);
+      document.getElementById("ch17found").textContent = tp + " of 10 mugs";
+      document.getElementById("ch17false").textContent =
+        fp + " false alarm" + (fp === 1 ? "" : "s");
+      document.getElementById("ch17miss").textContent = miss + " missed";
+      document.getElementById("ch17prec").textContent = prec.toFixed(1) + "%";
+      document.getElementById("ch17rec").textContent = rec + "%";
+      var btp = document.getElementById("ch17barTp");
+      var bfp = document.getElementById("ch17barFp");
+      var bmiss = document.getElementById("ch17barMiss");
+      btp.setAttribute("width", tp / tot * 680);
+      bfp.setAttribute("x", 20 + tp / tot * 680);
+      bfp.setAttribute("width", fp / tot * 680);
+      bmiss.setAttribute("x", 20 + (tp + fp) / tot * 680);
+      bmiss.setAttribute("width", miss / tot * 680);
+      document.getElementById("ch17verdict").textContent =
+        tv >= 0.70
+          ? "Strict: no impostors admitted — but every real mug below the bar is silently missed."
+          : (tv >= 0.55
+            ? "Middle ground: most mugs found, with a handful of impostors someone has to check by hand."
+            : "Loose: nearly every mug found, buried in false alarms someone has to sift through.");
+    }
+    st.addEventListener("input", draw);
+    redraws.push(draw); draw();
+  })();
+
+  /* ================= Chapter 18: back-end queue ================= */
+  (function(){
+    var st = document.getElementById("ch18t");
+    function draw(){
+      var tv = parseFloat(st.value);
+      var util = tv * 2 * 100;
+      var processed = Math.min(120, 60 / tv);
+      var backlog = 120 - processed;
+      var wait = backlog * tv;
+      document.getElementById("ch18tv").textContent = tv.toFixed(2);
+      document.getElementById("ch18done").style.width = (processed / 120 * 100) + "%";
+      document.getElementById("ch18back").style.width = (backlog / 120 * 100) + "%";
+      document.getElementById("ch18out").textContent =
+        "Utilization " + util.toFixed(0) + "%. Processed " + Math.round(processed) +
+        " of 120 keyframes in 60 s, backlog " + Math.round(backlog) +
+        ", oldest waiting about " + wait.toFixed(0) + " s." +
+        (backlog > 0
+          ? " The queue grows without bound."
+          : (util >= 100
+            ? " Exactly 100% busy — a knife edge with no slack."
+            : " The back end keeps up."));
+    }
+    st.addEventListener("input", draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

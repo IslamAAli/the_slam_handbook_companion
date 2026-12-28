@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>SLAM Handbook Companion — podcast, interactive demos &amp; labs by Islam A. Ali</title>
-<meta name="description" content="An unofficial companion to the SLAM Handbook: one short podcast episode per chapter, manipulable interactive demos, and coding labs. All 18 chapters live — the complete series." />
+<title>SLAM Handbook Companion — podcast &amp; interactive demos by Islam A. Ali</title>
+<meta name="description" content="An unofficial companion to the SLAM Handbook: one short podcast episode per chapter and a manipulable interactive demo for every chapter. All 18 chapters live — the complete series." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SLAM Handbook Companion" />
-<meta property="og:description" content="Listen, play, and run the code: a chapter-by-chapter podcast with interactive demos and labs for the SLAM Handbook, by Islam A. Ali." />
+<meta property="og:description" content="Listen and play: a chapter-by-chapter podcast with interactive demos for the SLAM Handbook, by Islam A. Ali." />
 <meta property="og:image" content="https://islamaali.github.io/the_slam_handbook_companion/assets/cover.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SLAM Handbook Companion" />
-<meta name="twitter:description" content="One podcast episode, one interactive demo, and one lab per SLAM Handbook chapter. All 18 chapters live now — the complete series." />
+<meta name="twitter:description" content="One podcast episode and one interactive demo per SLAM Handbook chapter. All 18 chapters live now — the complete series." />
 <meta name="twitter:image" content="https://islamaali.github.io/the_slam_handbook_companion/assets/cover.webp" />
 <link rel="alternate" type="application/rss+xml" title="SLAM Handbook Companion podcast" href="https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,7 +123,11 @@
   .player .p-meta .t{font-weight:600;font-size:16px}
   .player .p-meta .d{font-size:14px;color:var(--muted)}
   .player audio{flex:2 1 300px;min-width:0;height:44px}
-  .cols{display:grid;grid-template-columns:1fr 1.35fr;gap:30px;margin-top:26px;align-items:start}
+  /* single-column chapter detail: demo card first (centered), notes below in a
+     readable measure — no empty column whatever the notes/demo lengths */
+  .cols{display:flex;flex-direction:column;gap:30px;margin-top:26px}
+  .cols .demo{order:-1;width:100%;max-width:800px;margin:0 auto}
+  .cols .keyideas{width:100%;max-width:780px;margin:0 auto}
   .keyideas h3,.demo h3{font-size:20px;font-weight:600;margin-bottom:10px}
   .keyideas p{margin:0 0 14px;color:var(--muted)}
   .keyideas p strong{color:var(--ink)}
@@ -177,34 +181,6 @@
   }
   .small-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
 
-  /* ---------- lab metrics ---------- */
-  .metrics{margin:0;padding:0;list-style:none}
-  .metrics li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .metrics li:last-child{border-bottom:none}
-  .metrics li::before{display:none}
-  .metrics .m-label{color:var(--muted)}
-  .metrics .m-val{font-family:"IBM Plex Mono",monospace;font-weight:600}
-  .metrics .bar{grid-column:1/-1;height:7px;border-radius:4px;background:var(--surface2);overflow:hidden}
-  .metrics .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
-  .metrics li.hot .bar i{background:var(--red)}
-  .metrics li.warm .bar i{background:var(--amber)}
-  .lab-figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
-  .lab-figs figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
-  .lab-figs img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
-  .lab-figs figcaption{font-size:14px;color:var(--muted);margin-top:12px}
-  .lab-figs figcaption strong{color:var(--ink)}
-  .codebox{
-    margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:20px;
-  }
-  .codebox h3{font-size:20px;font-weight:600;margin-bottom:8px}
-  .codebox p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
-  .codebox pre{
-    margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--surface2);
-    border:1px solid var(--line);font:14px/1.55 "IBM Plex Mono",monospace;color:var(--ink);
-    white-space:pre-wrap;overflow-wrap:anywhere;
-  }
-
   /* ---------- chapter boxes ---------- */
   .road-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;margin:0;padding:0;list-style:none}
   .road-grid li{display:flex;min-width:0}
@@ -256,9 +232,7 @@
     .ch-box .r-title{font-size:15.5px}
     .hero-grid{grid-template-columns:1fr;gap:26px}
     .hero-art{max-width:340px}
-    .cols{grid-template-columns:1fr}
     .about-grid{grid-template-columns:1fr}
-    .lab-figs{grid-template-columns:1fr}
     .ch-num{font-size:48px;min-width:56px}
   }
   @media (max-width:480px){
@@ -281,10 +255,10 @@
   <header class="hero">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Podcast · Interactive demos · Coding labs</p>
+        <p class="kicker">Podcast · Interactive demos</p>
         <h1>SLAM Handbook Companion</h1>
         <p class="byline">by <strong>Islam A. Ali</strong></p>
-        <p class="lede">One chapter at a time through the <em>SLAM Handbook</em> — a short podcast episode to <strong>listen</strong> to, a manipulable demo to <strong>play</strong> with, and, where it helps, code to <strong>run</strong>. All 18 chapters are live — <strong>18 of 18 published</strong>, the complete series.</p>
+        <p class="lede">One chapter at a time through the <em>SLAM Handbook</em> — a short podcast episode to <strong>listen</strong> to, and a manipulable demo to <strong>play</strong> with. All 18 chapters are live — <strong>18 of 18 published</strong>, the complete series.</p>
         <div class="subscribe">
           <p>Subscribe to the podcast</p>
           <div class="btn-row">
@@ -319,7 +293,7 @@
       <li><button type="button" class="ch-box" data-chapter="ch1" aria-pressed="false" aria-label="Show Chapter 1: Factor Graphs">
           <span class="r-num">Chapter 1</span>
           <span class="r-title">Factor Graphs</span>
-          <span class="r-status live">● Episode + lab live</span>
+          <span class="r-status live">● Episode live</span>
           <span class="r-tag">Now showing</span>
         </button></li>
       <li><button type="button" class="ch-box" data-chapter="ch2" aria-pressed="false" aria-label="Show Chapter 2: Advanced State Variable Representations">
@@ -479,43 +453,6 @@
       </div>
     </div>
 
-    <div class="cols">
-      <div class="keyideas">
-        <h3>The lab, in numbers</h3>
-        <p>The companion lab builds a 2D pose graph, optimizes it with Gauss–Newton, then injects <strong>one bad loop closure</strong> and watches what each defense does. Verified run (seed 7):</p>
-        <ul class="metrics">
-          <li><span class="m-label">Odometry only (drift)</span><span class="m-val">0.550 m</span><span class="bar"><i style="width:26%"></i></span></li>
-          <li><span class="m-label">Clean graph, optimized</span><span class="m-val">0.205 m</span><span class="bar"><i style="width:10%"></i></span></li>
-          <li class="hot"><span class="m-label">Bad loop closure, plain least squares</span><span class="m-val">2.088 m</span><span class="bar"><i style="width:100%"></i></span></li>
-          <li class="warm"><span class="m-label">Bad loop closure, robust Huber</span><span class="m-val">1.387 m</span><span class="bar"><i style="width:66%"></i></span></li>
-          <li><span class="m-label">Outlier identified &amp; rejected</span><span class="m-val">0.550 m</span><span class="bar"><i style="width:26%"></i></span></li>
-        </ul>
-        <p style="margin-top:16px">Trajectory RMSE throughout. The subtle part: under plain least squares the optimizer bends the trajectory to partially satisfy the bad factor, so its chi-square is only <strong>9.9</strong> — hidden. Under Huber weighting the same factor stands out at chi-square <strong>79.4</strong>, while honest odometry factors sit near 1.5–1.6. Robust weighting doesn’t just limit damage; it <strong>exposes the culprit</strong>.</p>
-      </div>
-      <div>
-        <div class="lab-figs" style="margin-top:0;grid-template-columns:1fr">
-          <figure>
-            <img src="labs/factor-graphs/outputs/trajectories.png" alt="Lab output: ground-truth loop trajectory with odometry drift, clean graph, and the distortions from a bad loop closure under plain, robust, and rejected treatments" loading="lazy" />
-            <figcaption><strong>Lab output — trajectories.</strong> One corrupted loop closure (red) warps the whole loop; Huber (blue) limits the warp; rejecting the factor (purple) falls back to odometry-level error.</figcaption>
-          </figure>
-          <figure>
-            <img src="labs/factor-graphs/outputs/factor_residuals.png" alt="Lab output: per-factor chi-square residuals showing the bad loop closure standing out under robust weighting" loading="lazy" />
-            <figcaption><strong>Lab output — factor residuals.</strong> The evidence ledger, audited: the bad factor’s chi-square spikes to 79.4 under robust weighting.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-
-    <div class="codebox">
-      <h3>Run the Chapter 1 lab</h3>
-      <p>The full lab is part of this companion: a single self-contained Python file (NumPy + Matplotlib) that builds the pose graph, injects the outlier, and prints the metrics above. Try changing the seed, the outlier scale, or the Huber delta — and check whether the bad loop closure is still the top residual.</p>
-      <pre>python3 factor_graph_lab.py            # verified run, seed 7
-python3 factor_graph_lab.py --seed 3 --outlier-scale 2.0</pre>
-      <p><a href="labs/factor-graphs/" target="_blank" rel="noopener noreferrer">Lab folder (code, notebook, outputs)</a> · <a href="https://colab.research.google.com/github/IslamAAli/the_slam_handbook_companion/blob/main/labs/factor-graphs/factor_graph_lab.ipynb" target="_blank" rel="noopener noreferrer">Open the lab in Colab</a></p>
-      <div class="btn-row">
-        <a class="btn" href="labs/factor-graphs/factor_graph_lab.py" download target="_blank" rel="noopener noreferrer">Download factor_graph_lab.py</a>
-      </div>
-    </div>
   </section>
 
 
@@ -1510,20 +1447,20 @@ python3 factor_graph_lab.py --seed 3 --outlier-scale 2.0</pre>
     <h2>About this companion</h2>
     <div class="about-grid">
       <div>
-        <p><strong>SLAM Handbook Companion</strong> is a chapter-by-chapter study companion created by <strong>Islam A. Ali</strong>. Each chapter pairs a short podcast conversation with an interactive demo you can manipulate on this page — and, starting with Chapter 1, a coding lab you can run yourself.</p>
+        <p><strong>SLAM Handbook Companion</strong> is a chapter-by-chapter study companion created by <strong>Islam A. Ali</strong>. Each chapter pairs a short podcast conversation with an interactive demo you can manipulate on this page.</p>
         <p>Za3bola — Egyptian slang, roughly 'the playful troublemaker'.</p>
         <p>The hosts, <strong>Za3bola and Alex, are AI voices</strong>. The scripts, explanations, demos, and code are original work written for this companion; they are meant to send you back to the handbook with better questions, not to replace it.</p>
       </div>
       <div>
         <p>The <em>SLAM Handbook: From Localization and Mapping to Spatial Intelligence</em> is the work of its editors and many contributing authors, published by Cambridge University Press. This companion is <strong>unofficial</strong> and is not affiliated with or endorsed by the handbook’s editors, authors, or publisher.</p>
-        <p>Start with the source: <a href="https://asrl.utias.utoronto.ca/~tdb/slam" target="_blank" rel="noopener noreferrer">the SLAM Handbook</a> — then come back here to listen, play, and run the code.</p>
+        <p>Start with the source: <a href="https://asrl.utias.utoronto.ca/~tdb/slam" target="_blank" rel="noopener noreferrer">the SLAM Handbook</a> — then come back here to listen and play.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <p>SLAM Handbook Companion by Islam A. Ali · Podcast hosted by Za3bola and Alex (AI hosts) · <a href="https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def" target="_blank" rel="noopener noreferrer">RSS feed</a></p>
-    <p>Unofficial companion — not affiliated with or endorsed by the SLAM Handbook editors, authors, or Cambridge University Press. All episode scripts, explanations, demos, and lab code on this page are original; no handbook text or figures are reproduced.</p>
+    <p>Unofficial companion — not affiliated with or endorsed by the SLAM Handbook editors, authors, or Cambridge University Press. All episode scripts, explanations, and demos on this page are original; no handbook text or figures are reproduced.</p>
   </footer>
 </main>
 

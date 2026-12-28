@@ -1,78 +1,62 @@
 # SLAM Handbook Companion
 
-An unofficial, chapter-by-chapter companion to the *SLAM Handbook: From
-Localization and Mapping to Spatial Intelligence* — one short podcast episode
-per chapter (all 18 chapters), an interactive demo you can manipulate for
-every chapter, and coding labs. Created by Islam A. Ali. The hosts, Za3bola
-and Alex, are AI voices.
+A chapter-by-chapter companion to the *SLAM Handbook: From Localization and
+Mapping to Spatial Intelligence* — one short podcast episode and one
+manipulable interactive demo for every chapter, all 18 of them.
+
+**👉 [Visit the site](https://islamaali.github.io/the_slam_handbook_companion/)**
+— or jump straight to
+[Chapter 1: Factor Graphs](https://islamaali.github.io/the_slam_handbook_companion/#ch1)
+and work your way through.
+
+Each chapter pairs a ~10-minute conversation that explains the idea in plain
+language with a demo you can play with right on the page: drag a slider and
+watch a robust kernel let go of an outlier, a voxel grid eat a chair leg, a
+covariance ellipse stretch along the gauge direction, or a back end drown in
+its own keyframe queue. The numbers in every demo are computed, not
+illustrative — what you see is what the math does.
+
+## The chapters
+
+1. [Factor Graphs](https://islamaali.github.io/the_slam_handbook_companion/#ch1)
+2. [Advanced State Variable Representations](https://islamaali.github.io/the_slam_handbook_companion/#ch2)
+3. [Robustness](https://islamaali.github.io/the_slam_handbook_companion/#ch3)
+4. [Differentiable Optimization](https://islamaali.github.io/the_slam_handbook_companion/#ch4)
+5. [Dense Map Representation](https://islamaali.github.io/the_slam_handbook_companion/#ch5)
+6. [Theoretical Properties](https://islamaali.github.io/the_slam_handbook_companion/#ch6)
+7. [Visual SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch7)
+8. [LiDAR SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch8)
+9. [Radar SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch9)
+10. [Event-based SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch10)
+11. [Inertial Odometry](https://islamaali.github.io/the_slam_handbook_companion/#ch11)
+12. [Leg Odometry](https://islamaali.github.io/the_slam_handbook_companion/#ch12)
+13. [Boosting SLAM with Deep Learning](https://islamaali.github.io/the_slam_handbook_companion/#ch13)
+14. [Map Representations with Differentiable Volume Rendering](https://islamaali.github.io/the_slam_handbook_companion/#ch14)
+15. [Dynamic and Deformable SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch15)
+16. [Metric-Semantic SLAM](https://islamaali.github.io/the_slam_handbook_companion/#ch16)
+17. [Towards Open-World Spatial AI](https://islamaali.github.io/the_slam_handbook_companion/#ch17)
+18. [The Computational Structure of Spatial AI Systems](https://islamaali.github.io/the_slam_handbook_companion/#ch18)
+
+## Listen anywhere
+
+Subscribe in your podcast app with the RSS feed:
+
+```
+https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def
+```
+
+Apple Podcasts, Overcast, and Pocket Casts subscribe links are on the
+[site](https://islamaali.github.io/the_slam_handbook_companion/).
+
+## About
+
+Created by **Islam A. Ali**. The hosts, Za3bola and Alex, are AI voices.
 
 Za3bola — Egyptian slang, roughly 'the playful troublemaker'.
 
-Live site (once GitHub Pages is enabled): https://islamaali.github.io/the_slam_handbook_companion/
-
-Podcast RSS: https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def
-
-This companion is unofficial and is not affiliated with or endorsed by the
-handbook's editors, authors, or publisher. Start with the source:
-https://asrl.utias.utoronto.ca/~tdb/slam
-
-## Deploy (GitHub Pages)
-
-This repo is plain static HTML/CSS/JS — no build step.
-
-1. Push this folder's contents to the `main` branch of
-   `IslamAAli/the_slam_handbook_companion` (commands below).
-2. On GitHub: repo **Settings → Pages → Build and deployment → Source:
-   Deploy from a branch → Branch: `main`, folder: `/ (root)` → Save.**
-3. After a minute the site is live at
-   https://islamaali.github.io/the_slam_handbook_companion/
-
-Push commands (from inside this folder, after unzipping):
-
-```bash
-git init -b main
-git add .
-git commit -m "SLAM Handbook Companion: complete 18-chapter site, self-hosted audio, labs"
-git remote add origin https://github.com/IslamAAli/the_slam_handbook_companion.git
-git push -u origin main
-```
-
-(If the repo already has commits, e.g. a README from creation, run
-`git pull --rebase origin main` before pushing, or force-push only if you
-are sure nothing in the repo needs keeping.)
-
-## Custom domain (later, optional)
-
-1. Buy/choose a domain, e.g. `slamcompanion.example.com` (subdomain, easiest)
-   or an apex domain.
-2. Add a file named `CNAME` at the repo root containing only the domain,
-   e.g. `slamcompanion.example.com`, and push.
-3. DNS at your registrar:
-   - Subdomain: `CNAME` record → `islamaali.github.io`
-   - Apex: four `A` records → `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153` (and optionally `AAAA` records
-     `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
-     `2606:50c0:8003::153`).
-4. GitHub **Settings → Pages → Custom domain**: enter the domain, wait for
-   the DNS check, then tick **Enforce HTTPS**.
-5. Update the `og:image` / `twitter:image` absolute URLs in `index.html`
-   to the new domain.
-
-## Structure
-
-- `index.html` — the whole site: 18 chapter boxes (3 per row), click a box
-  to show that chapter's player, notes, and interactive demo. Relative URLs
-  only, so it works under the `/the_slam_handbook_companion/` subpath and
-  from `file://`.
-- `assets/ep1.mp3` … `assets/ep18.mp3` — self-hosted episode audio
-  (64 kbps mono, ~78 MB total), plus `assets/cover.webp`.
-- `labs/factor-graphs/` — Chapter 1 coding lab: `factor_graph_lab.py`,
-  `factor_graph_lab.ipynb` (Colab-ready), README with Colab badge, and
-  verified output plots in `outputs/`.
-- `.nojekyll` — tells GitHub Pages to serve files as-is.
-
-The Colab badge already points at
-`IslamAAli/the_slam_handbook_companion` (branch `main`,
-`labs/factor-graphs/factor_graph_lab.ipynb`); if the repo is ever renamed,
-update the badge URL in `labs/factor-graphs/README.md` and the Colab link
-in `index.html`.
+This is an **unofficial companion** — it is not affiliated with or endorsed
+by the *SLAM Handbook* editors, authors, or Cambridge University Press. All
+episode scripts, explanations, and demos are original; no handbook text or
+figures are reproduced. Start with the source:
+[the SLAM Handbook](https://asrl.utias.utoronto.ca/~tdb/slam) — then come
+back here to listen and play.

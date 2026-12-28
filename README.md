@@ -48,6 +48,12 @@ https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64
 Apple Podcasts, Overcast, and Pocket Casts subscribe links are on the
 [site](https://islamaali.github.io/the_slam_handbook_companion/).
 
+## Transcripts
+
+Prefer reading, or want to search an episode? Full transcripts for all 18
+episodes are in [`transcripts/`](transcripts/README.md) — each chapter page
+on the site also links to its transcript next to the player.
+
 ## About
 
 Created by **Islam A. Ali**. The hosts, Za3bola and Alex, are AI voices.

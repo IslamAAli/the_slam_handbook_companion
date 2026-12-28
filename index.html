@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230b7d8c'/%3E%3Cpath%20d='M9%2022%20L16%209%20L24%2018%20Z'%20fill='none'%20stroke='%23fff'%20stroke-width='2'/%3E%3Ccircle%20cx='16'%20cy='9'%20r='3.4'%20fill='%23fff'/%3E%3Ccircle%20cx='9'%20cy='22'%20r='3.4'%20fill='%23fff'/%3E%3Ccircle%20cx='24'%20cy='18'%20r='3.4'%20fill='%23fff'/%3E%3C/svg%3E" />
 <title>SLAM Handbook Companion — podcast &amp; interactive demos by Islam A. Ali</title>
 <meta name="description" content="An unofficial companion to the SLAM Handbook: one short podcast episode per chapter and a manipulable interactive demo for every chapter. All 18 chapters live — the complete series." />
 <meta property="og:type" content="website" />
@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaf0f3; --ink:#101a22; --muted:#4c5d6a; --faint:#74848f;
+    --bg:#f3f5f7; --surface:#ffffff; --surface2:#eaf0f3; --ink:#101a22; --muted:#4c5d6a; --faint:#5c6b76;
     --line:#d5dee4; --accent:#0b7d8c; --accent-strong:#075e6a; --accent-soft:#e0f2f4;
     --amber:#b45309; --amber-soft:#fdf0e0; --red:#b3261e; --green:#177245;
     --canvas-bg:#fbfcfd; --grid:#dde6ec;
@@ -46,7 +46,7 @@
     font-size:17px; line-height:1.6;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
   a{color:var(--accent-strong);text-underline-offset:3px}
   a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
   h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.15;margin:0}
@@ -107,6 +107,14 @@
   }
   .chapter-bar .bar-label .bar-of{color:var(--faint);font-weight:500}
   #chapter-detail{scroll-margin-top:76px}
+  #main:focus{outline:none} /* skip-link target; focus ring would paint the whole column */
+  .skip-link{
+    position:fixed;left:-9999px;top:12px;z-index:300;
+    background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;
+    font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;
+  }
+  .skip-link:focus{left:12px}
+  @media (prefers-color-scheme: dark){ .skip-link{color:#06222a} }
   [hidden]{display:none !important}
   .detail-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
   .detail-nav .spacer{flex:1}
@@ -144,6 +152,7 @@
 
   /* ---------- sections ---------- */
   section.chapter{padding:30px 0 6px;scroll-margin-top:76px}
+  .chapter h2:focus{outline:none} /* programmatic focus target on chapter switch */
   .ch-head{display:flex;gap:22px;align-items:flex-start}
   .ch-num{
     font-family:"Spectral",serif;font-size:64px;font-weight:700;line-height:.9;color:var(--accent);
@@ -274,7 +283,12 @@
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript>
+  <style>.chapter[hidden]{display:block !important}</style>
+  <div class="wrap"><p style="margin:16px auto 0;max-width:780px;color:var(--muted)"><em>JavaScript is disabled — all 18 chapters are shown below. The interactive demos are inert, but episodes and transcripts still play and read.</em></p></div>
+</noscript>
+<main class="wrap" id="main" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <header class="hero">
@@ -327,7 +341,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 1 — Factor Graphs for SLAM: The Map Behind the Map</div>
-        <div class="d">8 min 09 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b12673f3-2e6f-4431-9287-fff93ea67a8d.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-01-factor-graphs.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 09 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b12673f3-2e6f-4431-9287-fff93ea67a8d.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-01-factor-graphs.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep1.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b12673f3-2e6f-4431-9287-fff93ea67a8d.mp3"></audio>
     </div>
 
@@ -349,7 +363,7 @@
         <canvas id="ch1cv" width="720" height="400" role="img" aria-label="Plot of influence versus residual for quadratic, Huber, and Cauchy costs"></canvas>
         <label class="slider-label" for="ch1r">Residual r (in units of σ)</label>
         <input id="ch1r" type="range" min="0" max="6" step="0.05" value="3" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>r = <b id="ch1rv">3.00σ</b></span>
           <span>quadratic pull <b id="ch1q">—</b></span>
           <span>Huber pull <b id="ch1h">—</b></span>
@@ -380,7 +394,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 2 — State Variables That Bend: Manifolds and Continuous Time</div>
-        <div class="d">7 min 57 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cd732181-d24f-4d40-8f77-6e12fe387903.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-02-state-variables-that-bend.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">7 min 57 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cd732181-d24f-4d40-8f77-6e12fe387903.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-02-state-variables-that-bend.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep2.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cd732181-d24f-4d40-8f77-6e12fe387903.mp3"></audio>
     </div>
 
@@ -401,7 +415,7 @@
         <canvas id="ch2cv" width="720" height="400" role="img" aria-label="Diagram of yaw and roll axes converging as pitch approaches 90 degrees"></canvas>
         <label class="slider-label" for="ch2p">Pitch θ</label>
         <input id="ch2p" type="range" min="0" max="89.9" step="0.1" value="30" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>pitch <b id="ch2pv">30.0°</b></span>
           <span>axis separation <b id="ch2sep">60.0°</b></span>
           <span>rate amplification 1/cos θ <b id="ch2amp">1.15×</b></span>
@@ -425,7 +439,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 3 — Robust SLAM: What Breaks and How to Survive It</div>
-        <div class="d">9 min 04 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-504c0421-068c-4e81-854d-2a68b50b7611.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-03-robust-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 04 s · Published Dec 28, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-504c0421-068c-4e81-854d-2a68b50b7611.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-03-robust-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep3.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-504c0421-068c-4e81-854d-2a68b50b7611.mp3"></audio>
     </div>
 
@@ -446,7 +460,7 @@
         <canvas id="ch3cv" width="720" height="400" role="img" aria-label="Plot of cost versus residual for quadratic, Huber, Cauchy, and Geman-McClure kernels"></canvas>
         <label class="slider-label" for="ch3r">Residual r (in units of σ)</label>
         <input id="ch3r" type="range" min="0" max="8" step="0.05" value="4" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>r = <b id="ch3rv">4.00σ</b></span>
           <span>quadratic <b id="ch3q">—</b></span>
           <span>Huber <b id="ch3h">—</b></span>
@@ -478,7 +492,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 4 — Differentiable Optimization: When the Solver Becomes the Teacher</div>
-        <div class="d">8 min 00 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4cb43c6d-eea1-4e30-bf0f-9e807a2bb132.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-04-differentiable-optimization.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 00 s · Published Dec 28, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4cb43c6d-eea1-4e30-bf0f-9e807a2bb132.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-04-differentiable-optimization.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep4.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-4cb43c6d-eea1-4e30-bf0f-9e807a2bb132.mp3"></audio>
     </div>
 
@@ -500,7 +514,7 @@
         <canvas id="ch4cv" width="720" height="430" role="img" aria-label="Plot of f of x for the current a, with global optimum and warm-started local minimum marked"></canvas>
         <label class="slider-label" for="ch4a">Parameter a</label>
         <input id="ch4a" type="range" min="-0.6" max="0.6" step="0.005" value="0.2" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>a = <b id="ch4av">0.200</b></span>
           <span>global x* = <b id="ch4x">0.791</b></span>
           <span>dx*/da = <b id="ch4dx">0.363</b></span>
@@ -528,7 +542,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 5 — Dense Maps: Every Voxel Earns Its Place</div>
-        <div class="d">7 min 47 s · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ffb38831-5ba9-4328-870b-41e3274f3e64.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-05-dense-maps.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">7 min 47 s · Published Dec 28, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ffb38831-5ba9-4328-870b-41e3274f3e64.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-05-dense-maps.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep5.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-ffb38831-5ba9-4328-870b-41e3274f3e64.mp3"></audio>
     </div>
 
@@ -549,7 +563,7 @@
         <canvas id="ch5cv" width="720" height="540" role="img" aria-label="Top-down voxel rendering of a room at the selected voxel size"></canvas>
         <label class="slider-label" for="ch5v">Voxel size</label>
         <input id="ch5v" type="range" min="1" max="20" step="1" value="2" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>voxel <b id="ch5vox">2 cm</b></span>
           <span>dense grid <b id="ch5mem">150 MB</b></span>
           <span id="ch5leg" class="good">chair leg resolved</span>
@@ -573,7 +587,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 6 — What SLAM Can and Cannot Know</div>
-        <div class="d">9 min 13 s · Published Dec 18, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2381494f-b23b-44b2-9e37-e0cba162ec19.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-06-what-slam-can-and-cannot-know.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 13 s · Published Dec 18, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2381494f-b23b-44b2-9e37-e0cba162ec19.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-06-what-slam-can-and-cannot-know.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep6.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2381494f-b23b-44b2-9e37-e0cba162ec19.mp3"></audio>
     </div>
 
@@ -597,7 +611,7 @@
         <canvas id="ch6cv" width="720" height="470" role="img" aria-label="Covariance ellipse for two positions, stretching along the gauge direction as the anchor weakens"></canvas>
         <label class="slider-label" for="ch6s">Anchor strength (prior σ on the gauge coordinate)</label>
         <input id="ch6s" type="range" min="-1" max="0.48" step="0.01" value="-0.3" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>anchor σ <b id="ch6a">0.50 m</b></span>
           <span>gauge σ <b id="ch6g">0.50 m</b></span>
           <span>relative σ <b>0.071 m</b> (fixed)</span>
@@ -621,7 +635,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 7 — Visual SLAM: Geometry from Bearings Alone</div>
-        <div class="d">10 min 37 s · Published Dec 19, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-f5515527-66e4-4913-925d-f9748155178f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-07-visual-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">10 min 37 s · Published Dec 19, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-f5515527-66e4-4913-925d-f9748155178f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-07-visual-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep7.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-f5515527-66e4-4913-925d-f9748155178f.mp3"></audio>
     </div>
 
@@ -648,7 +662,7 @@
         <canvas id="ch7cv" width="720" height="380" role="img" aria-label="Two cameras triangulating a point, with a depth uncertainty band that grows as the point moves farther away"></canvas>
         <label class="slider-label" for="ch7s">Point distance Z</label>
         <input id="ch7s" type="range" min="1" max="20" step="0.1" value="2" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>distance <b id="ch7z">2.0 m</b></span>
           <span>disparity <b id="ch7d">36.0 px</b></span>
           <span>depth σ <b id="ch7e">0.028 m</b></span>
@@ -675,7 +689,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 8 — LiDAR SLAM: Precise Range, Sparse World</div>
-        <div class="d">10 min 46 s · Published Dec 20, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-eea9bf63-95bc-4cb0-b806-b3c6597fbcdb.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-08-lidar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">10 min 46 s · Published Dec 20, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-eea9bf63-95bc-4cb0-b806-b3c6597fbcdb.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-08-lidar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep8.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-eea9bf63-95bc-4cb0-b806-b3c6597fbcdb.mp3"></audio>
     </div>
 
@@ -701,7 +715,7 @@
         <canvas id="ch8cv" width="720" height="380" role="img" aria-label="LiDAR beams striking a wall, with point spacing growing as the wall moves farther away"></canvas>
         <label class="slider-label" for="ch8s">Wall distance Z</label>
         <input id="ch8s" type="range" min="5" max="100" step="1" value="10" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>distance <b id="ch8z">10 m</b></span>
           <span>point spacing <b id="ch8p">3.5 cm</b></span>
           <span>points across a 1.8 m person <b id="ch8n">52</b></span>
@@ -727,7 +741,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 9 — Radar SLAM: Sharp in Range, Blurry in Angle</div>
-        <div class="d">8 min 16 s · Published Dec 21, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2a04fcf8-e931-4767-8d14-c93ad777f759.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-09-radar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 16 s · Published Dec 21, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2a04fcf8-e931-4767-8d14-c93ad777f759.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-09-radar-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep9.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-2a04fcf8-e931-4767-8d14-c93ad777f759.mp3"></audio>
     </div>
 
@@ -758,7 +772,7 @@
         </svg>
         <label class="slider-label" for="ch9r">Target range R</label>
         <input id="ch9r" type="range" min="5" max="150" step="1" value="50" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>range <b id="ch9rv">50 m</b></span>
           <span>cross-range footprint <b id="ch9foot">1.75 m</b></span>
           <span>range resolution <b>0.15 m</b></span>
@@ -785,7 +799,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 10 — Event-based SLAM: The Camera That Reports Change</div>
-        <div class="d">9 min 40 s · Published Dec 22, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0c6c619c-db68-4c40-8dbc-3ca56ffa7397.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-10-event-based-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 40 s · Published Dec 22, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0c6c619c-db68-4c40-8dbc-3ca56ffa7397.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-10-event-based-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep10.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-0c6c619c-db68-4c40-8dbc-3ca56ffa7397.mp3"></audio>
     </div>
 
@@ -814,7 +828,7 @@
         </svg>
         <label class="slider-label" for="ch10v">Edge speed v</label>
         <input id="ch10v" type="range" min="100" max="20000" step="100" value="1000" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>edge speed <b id="ch10vv">1,000 px/s</b></span>
           <span>frame blur v × 0.01 s <b id="ch10blurv">10 px</b></span>
           <span>event pixel-crossing time 1/v <b id="ch10cross">1.00 ms</b></span>
@@ -841,7 +855,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 11 — Inertial Odometry: The Fast Witness with a Wandering Memory</div>
-        <div class="d">9 min 27 s · Published Dec 23, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-bc3eb8d6-c41e-4a17-b63c-e1eb6e9ceb42.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-11-inertial-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 27 s · Published Dec 23, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-bc3eb8d6-c41e-4a17-b63c-e1eb6e9ceb42.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-11-inertial-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep11.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-bc3eb8d6-c41e-4a17-b63c-e1eb6e9ceb42.mp3"></audio>
     </div>
 
@@ -876,7 +890,7 @@
         <input id="ch11b" type="range" min="0.1" max="10" step="0.1" value="1" />
         <label class="slider-label" for="ch11t">Integration time t</label>
         <input id="ch11t" type="range" min="1" max="60" step="1" value="10" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>bias <b id="ch11bv">1.0 mg</b> (<b id="ch11acc">0.0098 m/s²</b>)</span>
           <span>time <b id="ch11tv">10 s</b></span>
           <span>velocity error b·t <b id="ch11vel">0.10 m/s</b></span>
@@ -901,7 +915,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 12 — Leg Odometry: Trusting the Foot That Stands Still</div>
-        <div class="d">10 min 24 s · Published Dec 24, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c213c58a-fcb5-4b4f-9bc4-2214318baeb5.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-12-leg-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">10 min 24 s · Published Dec 24, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c213c58a-fcb5-4b4f-9bc4-2214318baeb5.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-12-leg-odometry.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep12.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-c213c58a-fcb5-4b4f-9bc4-2214318baeb5.mp3"></audio>
     </div>
 
@@ -933,7 +947,7 @@
         <input id="ch12s" type="range" min="0" max="20" step="0.5" value="5" />
         <label class="slider-label" for="ch12n">Steps</label>
         <input id="ch12n" type="range" min="10" max="200" step="10" value="100" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>slip <b id="ch12sv">5%</b></span>
           <span>steps <b id="ch12nv">100</b></span>
           <span>estimated <b id="ch12est">60.0 m</b></span>
@@ -958,7 +972,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 13 — Boosting SLAM with Deep Learning: Priors That Learned to See</div>
-        <div class="d">8 min 20 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-17e04253-7e78-4486-878a-1364dafdce16.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-13-boosting-slam-with-deep-learning.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 20 s · Published Dec 25, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-17e04253-7e78-4486-878a-1364dafdce16.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-13-boosting-slam-with-deep-learning.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep13.mp3" data-fallback="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-17e04253-7e78-4486-878a-1364dafdce16.mp3"></audio>
     </div>
 
@@ -1003,7 +1017,7 @@
         <input id="ch13w" type="range" min="0" max="100" step="5" value="50" />
         <label class="slider-label" for="ch13b">Prior bias (domain shift)</label>
         <input id="ch13b" type="range" min="-2" max="2" step="0.1" value="-1" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>weight <b id="ch13wv">50%</b></span>
           <span>bias <b id="ch13bv">−1.0 m</b></span>
           <span>learned prior <b id="ch13prior">9.00 m</b></span>
@@ -1029,7 +1043,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 14 — Differentiable Volume Rendering: The Map That Renders Itself</div>
-        <div class="d">8 min 29 s · Published Dec 26, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b8f321d7-0988-4c12-87cd-702dbdd6afbf.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-14-differentiable-volume-rendering.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 29 s · Published Dec 26, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-b8f321d7-0988-4c12-87cd-702dbdd6afbf.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-14-differentiable-volume-rendering.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep14.mp3"></audio>
     </div>
 
@@ -1074,7 +1088,7 @@
         <input id="ch14s" type="range" min="0" max="5" step="0.1" value="0.5" />
         <label class="slider-label" for="ch14l">Slab thickness L</label>
         <input id="ch14l" type="range" min="0.2" max="2" step="0.1" value="1" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>σ = <b id="ch14sv">0.5 /m</b></span>
           <span>L = <b id="ch14lv">1.0 m</b></span>
           <span>slab opacity <b id="ch14op">39.3%</b></span>
@@ -1101,7 +1115,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 15 — Dynamic and Deformable SLAM: When the World Won’t Sit Still</div>
-        <div class="d">8 min 27 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-5426e265-0e15-4ef6-a29b-04c72641158b.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-15-dynamic-and-deformable-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">8 min 27 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-5426e265-0e15-4ef6-a29b-04c72641158b.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-15-dynamic-and-deformable-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep15.mp3"></audio>
     </div>
 
@@ -1142,7 +1156,7 @@
         <input id="ch15f" type="range" min="0" max="100" step="1" value="20" />
         <label class="slider-label" for="ch15v">Person’s speed</label>
         <input id="ch15v" type="range" min="0.2" max="3" step="0.1" value="1.4" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>f = <b id="ch15fv">20%</b></span>
           <span>v = <b id="ch15vv">1.4 m/s</b></span>
           <span>naive mean bias <b id="ch15naive">0.28 m</b></span>
@@ -1169,7 +1183,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 16 — Metric-Semantic SLAM: A Map That Knows What Things Are</div>
-        <div class="d">9 min 33 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e83332d5-64bb-4636-abe8-229a0effa417.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-16-metric-semantic-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 33 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-e83332d5-64bb-4636-abe8-229a0effa417.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-16-metric-semantic-slam.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep16.mp3"></audio>
     </div>
 
@@ -1211,7 +1225,7 @@
         <input id="ch16p" type="range" min="55" max="95" step="1" value="70" />
         <label class="slider-label" for="ch16n">Agreeing views</label>
         <input id="ch16n" type="range" min="1" max="12" step="1" value="3" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>p = <b id="ch16pv">70%</b></span>
           <span>n = <b id="ch16nv">3</b></span>
           <span>posterior <b id="ch16chair">92.7% chair</b></span>
@@ -1236,7 +1250,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 17 — Towards Open-World Spatial AI: The Map That Admits Surprise</div>
-        <div class="d">9 min 38 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a4d88a4f-88c5-48ff-8b01-ac1de442153f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-17-towards-open-world-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">9 min 38 s · Published Dec 27, 2026 · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-a4d88a4f-88c5-48ff-8b01-ac1de442153f.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-17-towards-open-world-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep17.mp3"></audio>
     </div>
 
@@ -1276,7 +1290,7 @@
         </div>
         <label class="slider-label" for="ch17t">Acceptance threshold</label>
         <input id="ch17t" type="range" min="0.30" max="0.90" step="0.01" value="0.60" />
-        <div class="readouts">
+        <div class="readouts" aria-live="polite">
           <span>threshold = <b id="ch17tv">0.60</b></span>
           <span>found <b id="ch17found">8 of 10 mugs</b></span>
           <span><b id="ch17false">5 false alarms</b></span>
@@ -1291,7 +1305,7 @@
   </section>
 
   <!-- ================= CHAPTER 18 ================= -->
-  <section class="chapter" id="ch18">
+  <section class="chapter" id="ch18" hidden>
     <div class="ch-head">
       <div class="ch-num"><small>Chapter</small>18</div>
       <div>
@@ -1303,7 +1317,7 @@
     <div class="player">
       <div class="p-meta">
         <div class="t">Chapter 18 — The Computational Structure of Spatial AI: The Answer Must Arrive on Time</div>
-        <div class="d">10 min 13 s · Published Dec 27, 2026 · Final chapter of the series · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cc3a0de9-e622-4c5e-aba4-445f241f24f4.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="transcripts/chapter-18-computational-structure-of-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
+        <div class="d">10 min 13 s · Published Dec 27, 2026 · Final chapter of the series · Za3bola &amp; Alex (AI hosts) · <a href="https://muse.ai/podcasts/media/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def/ep-cc3a0de9-e622-4c5e-aba4-445f241f24f4.mp3" target="_blank" rel="noopener noreferrer">Direct MP3</a> · <a href="https://github.com/IslamAAli/the_slam_handbook_companion/blob/main/transcripts/chapter-18-computational-structure-of-spatial-ai.md" target="_blank" rel="noopener noreferrer">Read the transcript</a></div></div>
       <audio controls preload="none" src="assets/ep18.mp3"></audio>
     </div>
 
@@ -1518,6 +1532,35 @@
     if (mq.addEventListener) mq.addEventListener("change", onTheme);
   }
 
+  /* ---------- Hi-DPI canvases (Ch 1–8) ----------
+     The demos draw in a fixed 720px-wide logical space; back each canvas
+     with devicePixelRatio physical pixels so axes, labels and curves stay
+     crisp on Retina screens. Re-applied on resize/zoom, which can change
+     the device pixel ratio. */
+  function fitCanvas(cv){
+    if (!cv.__logical){
+      cv.__logical = { w: parseInt(cv.getAttribute("width"), 10), h: parseInt(cv.getAttribute("height"), 10) };
+    }
+    var dpr = window.devicePixelRatio || 1;
+    var pw = Math.round(cv.__logical.w * dpr), ph = Math.round(cv.__logical.h * dpr);
+    if (cv.width !== pw || cv.height !== ph){
+      cv.width = pw; cv.height = ph; /* resizing resets the context state */
+    }
+    cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function fitAllCanvases(){
+    Array.prototype.forEach.call(document.querySelectorAll("canvas"), fitCanvas);
+  }
+  fitAllCanvases();
+  var dpiTimer = null;
+  window.addEventListener("resize", function(){
+    if (dpiTimer) clearTimeout(dpiTimer);
+    dpiTimer = setTimeout(function(){
+      fitAllCanvases();
+      redraws.forEach(function(f){ f(); });
+    }, 150);
+  });
+
   /* ---------- copy RSS ---------- */
   var RSS = "https://muse.ai/podcasts/feed/1308274695708315/c4d5b5ff-94fa-4d46-865f-79581ef64def";
   var copyBtn = document.getElementById("copy-rss");
@@ -1622,8 +1665,12 @@
       document.getElementById("ch" + i).hidden = i !== n;
     }
     markSelected();
+    if (opts.focus){
+      var h2 = document.querySelector("#ch" + n + " h2");
+      if (h2){ h2.setAttribute("tabindex", "-1"); h2.focus({ preventScroll: true }); }
+    }
     if (!opts.keepHash){
-      try { history.replaceState(null, "", "#ch" + n); } catch(e) {}
+      try { history.pushState(null, "", "#ch" + n); } catch(e) {}
     }
     /* canvases drawn while hidden repaint cleanly once visible */
     if (window.requestAnimationFrame){
@@ -1635,23 +1682,23 @@
   rows.forEach(function(b){
     b.addEventListener("click", function(){
       var n = parseInt(b.getAttribute("data-chapter").slice(2), 10);
-      showChapter(n, { scroll: true });
+      showChapter(n, { scroll: true, focus: true });
     });
   });
   document.getElementById("nav-prev").addEventListener("click", function(){
-    if (current > 1) showChapter(current - 1, { scroll: true });
+    if (current > 1) showChapter(current - 1, { scroll: true, focus: true });
   });
   document.getElementById("nav-next").addEventListener("click", function(){
-    if (current < TOTAL) showChapter(current + 1, { scroll: true });
+    if (current < TOTAL) showChapter(current + 1, { scroll: true, focus: true });
   });
   document.getElementById("nav-all").addEventListener("click", function(){
     scrollToEl(listEl);
   });
   document.getElementById("bar-prev").addEventListener("click", function(){
-    if (current > 1) showChapter(current - 1, { scroll: true });
+    if (current > 1) showChapter(current - 1, { scroll: true, focus: true });
   });
   document.getElementById("bar-next").addEventListener("click", function(){
-    if (current < TOTAL) showChapter(current + 1, { scroll: true });
+    if (current < TOTAL) showChapter(current + 1, { scroll: true, focus: true });
   });
   document.getElementById("bar-all").addEventListener("click", function(){
     scrollToEl(listEl);
@@ -1667,16 +1714,57 @@
       var m = /^ch(\d+)$/.exec(id);
       ev.preventDefault();
       if (m && +m[1] >= 1 && +m[1] <= TOTAL){
-        showChapter(+m[1], { scroll: true });
+        showChapter(+m[1], { scroll: true, focus: true });
       } else if (id === "roadmap" || id === "chapters"){
         scrollToEl(listEl);
-        try { history.replaceState(null, "", "#chapters"); } catch(e) {}
+        try { history.pushState(null, "", "#chapters"); } catch(e) {}
       } else {
         var target = document.getElementById(id);
-        if (target) scrollToEl(target);
-        try { history.replaceState(null, "", "#" + id); } catch(e) {}
+        if (target){
+          scrollToEl(target);
+          /* skip-link target and similar: move focus when it is focusable */
+          if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
+        }
+        try { history.pushState(null, "", "#" + id); } catch(e) {}
       }
     });
+  });
+
+  /* ---------- back / forward ----------
+     The interceptor above preventDefaults anchor clicks, so hashchange never
+     fires; popstate is what the back/forward buttons actually trigger. */
+  window.addEventListener("popstate", function(){
+    var hash = (window.location.hash || "").slice(1);
+    var m = /^ch(\d+)$/.exec(hash);
+    if (m && +m[1] >= 1 && +m[1] <= TOTAL){
+      showChapter(+m[1], { scroll: true, focus: true, keepHash: true });
+    } else if (hash === "roadmap" || hash === "chapters"){
+      scrollToEl(listEl);
+    } else if (hash){
+      var target = document.getElementById(hash);
+      if (target) scrollToEl(target);
+    } else {
+      showChapter(LIVE, { keepHash: true }); /* back to the bare URL: same as a fresh load */
+    }
+  });
+
+  /* ---------- keyboard shortcuts ----------
+     Left/Right arrows page through chapters — unless the focused element
+     uses arrows itself (sliders, audio scrubbers, text fields). */
+  document.addEventListener("keydown", function(e){
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t){
+      var tag = t.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" ||
+          tag === "AUDIO" || t.isContentEditable) return;
+    }
+    var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    var next = current + dir;
+    if (next < 1 || next > TOTAL) return;
+    e.preventDefault();
+    showChapter(next, { scroll: true, focus: true });
   });
 
   /* initial selection: deep link (#ch3, #chapters) or Chapter 1 */
